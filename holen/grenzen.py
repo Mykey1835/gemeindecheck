@@ -22,7 +22,7 @@ DATEN = Path(__file__).parent.parent / "daten"
 KOPF = {"User-Agent": "gemeindecheck-generator"}
 SCHWEIZ = (2485000, 1075000, 2834000, 1296000)
 
-GANZ = {"ZH", "LU", "UR", "SZ", "OW", "NW", "GL", "ZG", "SO", "BS", "BL", "SH", "AR", "AI", "SG", "GR", "AG", "TG", "BE"}
+GANZ = {"ZH", "LU", "UR", "SZ", "OW", "NW", "GL", "ZG", "SO", "BS", "BL", "SH", "AR", "AI", "SG", "GR", "AG", "TG", "BE", "JU"}
 # Fremdsprachige Gemeinden in sonst deutsch- oder romanischsprachigen Kantonen, nach Bezirk oder BFS-Nummer
 OHNE_BEZIRK = {"Jura bernois", "Moesa", "Moësa"}
 OHNE = {372,  # Evilard, mehrheitlich französisch
@@ -238,7 +238,7 @@ def main():
             raise SystemExit(f"Keine PLZ für {g['amtlich']}")
         name = vorher.get("name") or re.sub(r" \([A-Z]{2}\)$", "", g["amtlich"])
         s = vorher.get("slug") or slug(g["amtlich"])
-        if s in slugs or s.startswith("kanton-") or s in ("datenschutz", "impressum", "schrift"):
+        if s in slugs or s.startswith("kanton-") or s in ("datenschutz", "impressum", "schrift", "steuern"):
             raise SystemExit(f"Adresse {s} doppelt: {g['amtlich']}, {slugs.get(s)}")
         slugs[s] = g["amtlich"]
         raus[str(nr)] = {"name": name, "amtlich": g["amtlich"], "slug": s, "kanton": g["kanton"],

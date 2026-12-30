@@ -114,58 +114,129 @@ ENDUNGEN = re.compile(r"(wil|wiler|dorf|berg|hausen|husen|thur|bach|münster|fel
                       r"hofen|ried|kirch|see|tal|thal|acker|egg|moos|statt|stetten|buch|büren|bühl|zell|schwand|schwanden|rüti|berge|brunnen|wangen|boden|marbach)$")
 
 
-def zeilen(name):
-    """Der Name auf einer und, mit höchstens einem Umbruch, auf zwei Zeilen."""
-    wahl = [(name[:i + (name[i] == "-")], name[i + 1:]) for i, z in enumerate(name) if z in " -/" and 2 <= i < len(name) - 2]
-    if not wahl:
-        klein = name.lower()
-        if re.match(r"(unter|ober|nieder)(?=[^n].{3})", klein):
-            i = re.match(r"unter|ober|nieder", klein).end()
-            wahl = [(name[:i] + "-", name[i:])]
-        elif re.search(r"[^aeiouäöü]in(gen)$|i(kon|ken)$", klein) and len(klein) > 6:
-            wahl = [(name[:-3] + "-", name[-3:])]
-        elif (m := ENDUNGEN.search(klein)) and m.start() >= 3 and any(v in klein[:m.start()] for v in VOKALE):
-            wahl = [(name[:m.start()] + "-", name[m.start():])]
-        else:
-            for i in range(3, len(name) - 2):
-                # Vor einem einzelnen Mitlaut zwischen Selbstlauten oder zwischen zwei Mitlauten trennen, nie in ch, ck, sch, th, ph
-                if klein[i] not in VOKALE and klein[i + 1] in VOKALE and klein[i - 1:i + 1] not in ("ch", "ck", "th", "ph") and any(v in klein[:i] for v in VOKALE):
-                    wahl.append((name[:i] + "-", name[i:]))
-    return [(name,)] + sorted(wahl, key=lambda z: max(map(len, z)))[:1]
+# Zeichenbreiten der Schrift IBM Plex Sans 600 in Tausendsteln der Schriftgrösse
+BREITE = {" ": 236, "'": 260, "’": 260, "(": 337, ")": 337, "-": 402, ".": 299, "/": 437, "A": 672, "B": 663, "C": 642, "D": 689, "E": 600, "F": 577, "G": 712,
+          "H": 719, "I": 423, "J": 545, "K": 678, "L": 521, "M": 817, "N": 719, "O": 712, "P": 641, "Q": 712, "R": 664, "S": 611, "T": 580, "U": 689, "V": 638,
+          "W": 949, "Z": 599, "a": 559, "b": 600, "c": 513, "d": 600, "e": 558, "f": 350, "g": 545, "h": 588, "i": 275, "j": 275, "k": 562, "l": 294, "m": 888,
+          "n": 588, "o": 563, "p": 600, "q": 600, "r": 393, "s": 499, "t": 374, "u": 588, "v": 524, "w": 819, "x": 544, "y": 524, "z": 502}
 
 
-def platz(rs, name, gr, kasten):
-    """Stelle, an der der Name in Schriftgrösse gr in die Form passt: (x, y, Zeilen) oder None."""
-    kanten = [(a, b) if a[1] < b[1] else (b, a) for r in rs for a, b in zip(r, r[1:] + r[:1]) if a[1] != b[1]]
+def breite(text):
+    return sum(BREITE.get(z, 580) for z in text) / 1000
 
-    @functools.lru_cache(maxsize=None)
-    def strecken(y):
-        xs = sorted(x1 + (y - y1) * (x2 - x1) / (y2 - y1) for (x1, y1), (x2, y2) in kanten if y1 <= y < y2)
-        return [(max(a, kasten[0]), min(b, kasten[2])) for a, b in zip(xs[::2], xs[1::2])]
-    oben, unten = max(kasten[1], min(k[0][1] for k in kanten)), min(kasten[3], max(k[1][1] for k in kanten))
-    for z in zeilen(name):
-        halb, breite = .42 * gr + (len(z) - 1) * .5 * gr, max(map(len, z)) * gr * .56
-        beste, y = (0, 0, 0), oben + halb
-        while y <= unten - halb:
-            for l, r in strecken(round(y, 1)):
-                for h in (-halb, -halb / 2, halb / 2, halb):
-                    if r - l <= beste[0]:
+
+def trenne(wort):
+    """Ein Wort mit genau einem Trennstrich auf zwei Zeilen."""
+    klein = wort.lower()
+    if m := re.match(r"(unter|ober|nieder)(?=[^n].{3})", klein):
+        i = m.end()
+    elif re.search(r"[^aeiouäöü]in(gen)$|i(kon|ken)$", klein) and len(klein) > 6:
+        i = len(wort) - 3
+    elif (m := ENDUNGEN.search(klein)) and m.start() >= 3 and any(v in klein[:m.start()] for v in VOKALE):
+        i = m.start()
+    else:
+        # Vor einem Mitlaut trennen, dem ein Selbstlaut folgt, nie in ch, ck, th, ph
+        wahl = [i for i in range(3, len(wort) - 2) if klein[i] not in VOKALE and klein[i + 1] in VOKALE
+                and klein[i - 1:i + 1] not in ("ch", "ck", "th", "ph") and any(v in klein[:i] for v in VOKALE)]
+        if not wahl:
+            return []
+        i = min(wahl, key=lambda i: abs(i - len(wort) / 2))
+    return [(wort[:i] + "-", wort[i:])]
+
+
+@functools.lru_cache(maxsize=None)
+def fassungen(name):
+    """Schreibweisen in der Reihenfolge, in der sie versucht werden: ganz, umgebrochen, abgekürzt."""
+    teile = [t for t in re.split(r"(?<=[-/])| ", name) if t]
+    if len(teile) > 1:  # mehrere Wörter: bis zu eine Zeile pro Wort, ohne Trennstrich
+        verbinde = lambda l: functools.reduce(lambda a, b: a + b if a[-1] in "-/" else a + " " + b, l)
+        umbruch = []
+        for schnitte in sorted(range(1, 2 ** (len(teile) - 1)), key=lambda n: bin(n).count("1")):
+            zeile, z = [[teile[0]]], []
+            for i, t in enumerate(teile[1:]):
+                if schnitte >> i & 1:
+                    zeile.append([t])
+                else:
+                    zeile[-1].append(t)
+            umbruch.append(tuple(verbinde(l) for l in zeile))
+        umbruch.sort(key=lambda z: (len(z), max(map(breite, z))))
+    else:
+        umbruch = trenne(name)
+    kurz, erstes = [], teile[0].rstrip("-/")
+    if erstes in ("La", "Le", "Les", "Clos", "Val"):  # «La» allein sagt nichts, darum das nächste Wort kürzen
+        kurz = [erstes[0] + ". " + teile[-1]]
+        erstes = teile[-1]
+    elif len(teile) > 1 and " " in name:
+        kurz.append(erstes + " " + " ".join(t.strip("()")[0] + "." for t in teile[1:]))
+        kurz.append(erstes)
+    elif m := re.match(r"(Unter|Ober|Nieder)(?=[^n].{3})", name):
+        kurz.append(name[0] + "’" + name[m.end():])
+    kurz += [erstes[:n] + "." for n in range(len(erstes) - 2, 2, -1) if erstes[n - 1].lower() not in VOKALE]
+    return [(name,)], umbruch, [(k,) for k in kurz]
+
+
+def flaechenmitte(rs):
+    r = max(rs, key=lambda r: abs(sum(a[0] * b[1] - b[0] * a[1] for a, b in zip(r, r[1:] + r[:1]))))
+    f = sum(a[0] * b[1] - b[0] * a[1] for a, b in zip(r, r[1:] + r[:1])) or 1
+    return tuple(sum((a[i] + b[i]) * (a[0] * b[1] - b[0] * a[1]) for a, b in zip(r, r[1:] + r[:1])) / (3 * f) for i in (0, 1))
+
+
+class Platz:
+    """Sucht in einer Form die Stelle für den Namen: möglichst in der Mitte, sonst so nah daran wie möglich."""
+    def __init__(self, rs, kasten):
+        self.kanten = [(a, b) if a[1] < b[1] else (b, a) for r in rs for a, b in zip(r, r[1:] + r[:1]) if a[1] != b[1]]
+        self.kasten, self.mitte, self.merke = kasten, flaechenmitte(rs), {}
+        self.oben = max(kasten[1], min(k[0][1] for k in self.kanten))
+        self.unten = min(kasten[3], max(k[1][1] for k in self.kanten))
+
+    def strecken(self, y):
+        y = round(y, 1)
+        if y not in self.merke:
+            xs = sorted(x1 + (y - y1) * (x2 - x1) / (y2 - y1) for (x1, y1), (x2, y2) in self.kanten if y1 <= y < y2)
+            self.merke[y] = [(max(a, self.kasten[0]), min(b, self.kasten[2])) for a, b in zip(xs[::2], xs[1::2])]
+        return self.merke[y]
+
+    def stelle(self, z, gr):
+        halb, weit = (.5 + (len(z) - 1) * .5) * gr, (max(map(breite, z)) + .5) * gr
+        if self.unten - self.oben < 2 * halb:
+            return None
+        n = max(2, round(2 * halb / (.35 * gr)))
+        versatz = [-halb + 2 * halb * i / n for i in range(n + 1)]
+        beste, mx, my = None, *self.mitte
+        reihen = max(1, int((self.unten - self.oben - 2 * halb) / (gr / 4)))
+        # Reihen von der Mitte nach aussen, damit bald abgebrochen werden kann
+        for y in sorted({min(max(my, self.oben + halb), self.unten - halb), *(self.oben + halb + (self.unten - self.oben - 2 * halb) * i / reihen for i in range(reihen + 1))}, key=lambda y: abs(y - my)):
+            if beste and abs(y - my) >= beste[0]:
+                break
+            for l, r in self.strecken(y):
+                for h in versatz:
+                    if r - l < weit:
                         break
-                    l, r = max(((max(l, a), min(r, b)) for a, b in strecken(round(y + h, 1))), key=lambda t: t[1] - t[0], default=(0, 0))
-                if r - l > beste[0]:
-                    beste = (r - l, (l + r) / 2, y)
-            y += gr / 5
-        if beste[0] >= breite:
-            return beste[1], beste[2], z
-    return None
+                    l, r = max(((max(l, a), min(r, b)) for a, b in self.strecken(y + h)), key=lambda t: t[1] - t[0], default=(0, 0))
+                if r - l >= weit:
+                    x = min(max(mx, l + weit / 2), r - weit / 2)
+                    d = ((x - mx) ** 2 + (y - my) ** 2) ** .5
+                    if not beste or d < beste[0]:
+                        beste = (d, x, y, z)
+        return beste
+
+    def name(self, name, gr):
+        for gruppe in fassungen(name):
+            for z in gruppe:
+                if s := self.stelle(z, gr):
+                    return s
+        return None
 
 
-def schrift(stelle, mehr="", stellen=0):
-    x, y, z = stelle
-    ort = f'x="{x:.{stellen}f}"'
+def zeilen_svg(z, x):
     if len(z) == 1:
-        return f'<text{mehr} {ort} y="{y:.{stellen}f}">{e(z[0])}</text>'
-    return f'<text{mehr} {ort} y="{y:.{stellen}f}" dy="-.5em">{e(z[0])}<tspan {ort} dy="1em">{e(z[1])}</tspan></text>'
+        return e(z[0])
+    return "".join(f'<tspan x="{x}" dy="{-(len(z) - 1) / 2 if i == 0 else 1:g}em">{e(t)}</tspan>' for i, t in enumerate(z))
+
+
+def schrift(stelle, mehr=""):
+    _, x, y, z = stelle
+    return f'<text{mehr} x="{x:.1f}" y="{y:.1f}">{zeilen_svg(z, f"{x:.1f}")}</text>'
 
 
 def pfad(rs):
@@ -200,7 +271,7 @@ def karte(nr, gem):
             flaechen.append(f'<a href="../{gem[n]["slug"]}/" aria-label="{e(name)}">{form}</a>')
         else:
             flaechen.append(form)
-        if t := platz(rs, name, 13, (6, 6, 394, 394)):
+        if (sicht := beschneide(rs, 0, 400)) and (t := Platz(sicht, (4, 4, 396, 396)).name(name, 13)):
             texte.append(schrift(t, ' class="me"' if n == nr else ""))
         elif n != nr:
             ohne.append(name)
@@ -229,9 +300,9 @@ def beschneide(rs, a=-20, b=420):
     return raus
 
 
-def mitte(rs):
-    xs, ys = [p[0] for p in rs[0]], [p[1] for p in rs[0]]
-    return (min(xs) + max(xs)) / 2, (min(ys) + max(ys)) / 2
+# Schrift: 11 Bildpunkte, näher gezoomt bis 16. Dieselbe Formel steht in site.js.
+# Vergrösserungen, für die die Namen einzeln gesetzt werden (Bildpunkte pro Einheit der Karte)
+STUFEN_KARTE = (.4, .55, .75, .95, 1.3, 1.8, 2.5, 3.5, 5, 7, 10)
 
 
 def kantonskarte(kanton, gem):
@@ -239,21 +310,27 @@ def kantonskarte(kanton, gem):
     fein = {nr: umriss(nr) for nr in nummern}
     alle = [p for rs in fein.values() for r in rs for p in r]
     b, h = max(p[0] for p in alle) - min(p[0] for p in alle), max(p[1] for p in alle) - min(p[1] for p in alle)
-    breite = min(800, 900 * b / h)  # hohe Kantone schmaler, damit die Karte auf den Bildschirm passt
-    um, hoehe = abbildung(fein.values(), breite)
-    grob = b / breite * .6  # Punkte unter etwa einem halben Bildpunkt weglassen
+    weite = min(800, 900 * b / h)  # hohe Kantone schmaler, damit die Karte auf den Bildschirm passt
+    um, hoehe = abbildung(fein.values(), weite)
+    grob = b / weite * .6  # Punkte unter etwa einem halben Bildpunkt weglassen
     flaechen, texte = [], []
     for nr in nummern:
         g = gem[nr]
         rs = um(umriss(nr, grob)) or um(fein[nr])
         flaechen.append(f'<a href="../{g["slug"]}/" aria-label="{e(g["name"])}"><path d="{pfad(rs)}"><title>{e(g["name"])}</title></path></a>')
-        # Alle Namen sind auf dem Bildschirm gleich gross. s ist die Vergrösserung, ab der ein Name in seine Gemeinde passt
-        for s in (.41, .7, 1, 1.5, 2.2, 3.3, 5, 7.5):
-            if (t := platz(rs, g["name"], 11 / s, (2, 2, breite - 2, hoehe - 2))) or s == 7.5:
-                x, y, z = t or (*mitte(rs), (g["name"],))
-                texte.append(schrift((x, y, z), f' data-s="{s}"' + (' class="spaet"' if s > 1 else ""), 1))
-                break
-    return (f'<svg viewBox="0 0 {breite:.0f} {hoehe:.0f}" role="group" aria-label="Karte der Gemeinden im Kanton {KANTONE[kanton]}">'
+        # Alle Namen sind auf dem Bildschirm gleich gross. Pro Vergrösserung steht hier die passende Fassung und Stelle
+        platz, stufen, vorher = Platz(rs, (2, 2, weite - 2, hoehe - 2)), [], None
+        for s in STUFEN_KARTE:
+            t = platz.name(g["name"], min(16, max(11, 9.3 + 1.7 * s)) / s)
+            if s == STUFEN_KARTE[-1] and not t:
+                t = (0, *platz.mitte, (g["name"],))
+            if t and (not vorher or t[3] != vorher[3] or abs(t[1] - vorher[1]) + abs(t[2] - vorher[2]) > 6 / s):
+                stufen.append((s, t))
+                vorher = t
+        werte = ";".join(f'{s:g},{t[1]:.1f},{t[2]:.1f},{"|".join(t[3])}' for s, t in stufen)
+        jetzt = [t for s, t in stufen if s < 1]
+        texte.append(schrift(jetzt[-1], f' data-l="{e(werte)}"') if jetzt else f'<text data-l="{e(werte)}"></text>')
+    return (f'<svg viewBox="0 0 {weite:.0f} {hoehe:.0f}" role="group" aria-label="Karte der Gemeinden im Kanton {KANTONE[kanton]}">'
             + "".join(flaechen) + "".join(texte) + "</svg>")
 
 
@@ -321,6 +398,7 @@ class Seite:
         self.orte_stand = min((d["stand"] for d in dateien), key=lambda t: t[6:] + t[3:5] + t[:2], default="")
         self.zusatz = lade("zusatz.json")
         self.wohnen = lade("wohnen.json")
+        self.last = lade("steuerlast.json")
         self.jahr = self.strom["jahr"]
         self.preise = {nr: n[0]["preis"]["H4"] for nr, n in self.strom["gemeinden"].items() if nr in self.gem}
         self.fuss = {nr: w for k in self.steuern.values() for nr, w in k["steuerfuss"].items() if nr in self.gem}
@@ -366,7 +444,7 @@ class Seite:
 </main>
 <footer><div class="wrap">
 <div class="fuss">
-<div><a class="logo" href="{wurzel or "./"}">gemeinde<b>check</b>.ch</a><p>Strompreis, Steuerfuss, Wohnkosten, Fördergelder und Handwerker für {zahl(len(self.gem))} Gemeinden der Deutschschweiz.</p></div>
+<div><a class="logo" href="{wurzel or "./"}">gemeinde<b>check</b>.ch</a><p>Strompreis, Steuerfuss, Wohnkosten, Fördergelder und Handwerker für {zahl(len(self.gem))} Gemeinden in der Deutschschweiz und im Jura.</p></div>
 <nav aria-label="Kantone"><h2>Kantone</h2><ul class="spalten">{"".join(f'<li><a href="{wurzel}{kanton_slug(k)}/">{KANTONE[k]}</a></li>' for k in KANTONE if k in self.kantone)}</ul></nav>
 <nav aria-label="Über die Webseite"><h2>Über die Webseite</h2><ul><li><a href="{wurzel or "./"}">Startseite</a></li>{impressum}<li><a href="{wurzel}datenschutz/">Datenschutz</a></li></ul></nav>
 </div>
@@ -388,7 +466,7 @@ class Seite:
             zeilen.append(f'Fördergelder: {link_liste(f["quellen"])}, Stand {f["stand"]}')
         if kanton:
             m, p = self.wohnen["mieten"], self.wohnen["praemien"]
-            zeilen.append(f'Mieten {m["jahr"]}: <a href="{e(m["url"])}">{e(m["quelle"])}</a>. Krankenkasse {p["jahr"]}: <a href="{e(p["url"])}">{e(p["quelle"])}</a>, abgerufen am {p["stand"]}')
+            zeilen.append(f'Mieten {m["jahr"]}: <a href="{e(m["url"])}">{e(m["quelle"])}</a>. Krankenkasse {p["jahr"]}: <a href="{e(p["url"])}">{e(p["quelle"])}</a>, abgerufen am {p["stand"]}. Steuern {self.last["jahr"]}: <a href="{e(self.last["url"])}">{e(self.last["quelle"])}</a>')
         if self.orte:
             zeilen.append('Schule, Post, Einkaufen und Betriebe: © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap-Mitwirkende</a> (ODbL), '
                           f'abgerufen am {self.orte_stand}, Luftlinie selbst berechnet')
@@ -511,8 +589,9 @@ class Seite:
 <div><label for="w-erw">Erwachsene ab 26</label><input class="field num" id="w-erw" type="number" inputmode="numeric" min="0" max="9" value="2"></div>
 <div><label for="w-jung">Junge von 19 bis 25</label><input class="field num" id="w-jung" type="number" inputmode="numeric" min="0" max="9" value="0"></div>
 <div><label for="w-kind">Kinder bis 18</label><input class="field num" id="w-kind" type="number" inputmode="numeric" min="0" max="9" value="0"></div>
-<div><label for="w-lohn">Bruttolohn pro Jahr, Haushalt</label><input class="field num" id="w-lohn" type="number" inputmode="numeric" min="0" step="1000" value="84300"></div>
-<div><label for="w-kwh">Strom in kWh pro Jahr</label><input class="field num" id="w-kwh" type="number" inputmode="numeric" min="0" step="100" value="2500"></div>
+<div><label for="w-stand">Besteuert als</label><select class="field" id="w-stand"><option value="einzeln">Alleinstehend</option><option value="heirat" selected>Verheiratet</option><option value="paar">Paar ohne Heirat</option></select></div>
+<div><label for="w-lohn">Bruttolohn pro Jahr, ganzer Haushalt</label><input class="field num" id="w-lohn" type="text" inputmode="numeric" autocomplete="off" value="84’300"></div>
+<div><label for="w-kwh">Strom in kWh pro Jahr</label><input class="field num" id="w-kwh" type="text" inputmode="numeric" autocomplete="off" value="2’500"></div>
 </div>
 <div class="zwei">
 <fieldset id="w-a"><legend>Heute</legend></fieldset>
@@ -524,7 +603,9 @@ class Seite:
 <p>Eigentum: Zins auf der Hypothek plus 1 % des Kaufpreises pro Jahr für Unterhalt und Nebenkosten. Die Amortisation ist nicht eingerechnet.</p>
 <p>Krankenkasse: mittlere Prämie {self.wohnen["praemien"]["jahr"]} der Prämienregion über alle Kassen und Franchisen, nur Grundversicherung. Deine Kasse kann günstiger oder teurer sein.</p>
 <p>Strom: Preise {jahr} der ElCom für den günstigsten Netzbetreiber der Gemeinde. Lohn: Als Vorgabe steht der mittlere Lohn einer Vollzeitstelle in der Schweiz, 7’024 Franken pro Monat (Bundesamt für Statistik, 2024).</p>
-<p>Steuern: Trag deinen Betrag aus der Steuerrechnung ein. Vom Bruttolohn gehen zusätzlich die Abzüge für AHV und Pensionskasse weg. Für den neuen Ort hilft der Steuerrechner des Bundes. Er ist zurzeit ausser Betrieb (Stand Dezember 2026).</p></details>
+<p>Steuern: Schätzung für Kanton, Gemeinde, Kirche und Bund nach dem Lohn, mit den üblichen Abzügen, ohne Vermögen. Grundlage ist die letzte amtliche Tabelle für alle Gemeinden, sie ist von {self.last["jahr"]}. Seither haben Kantone und Gemeinden ihre Steuern geändert, der heutige Betrag kann deutlich abweichen. Genauer wird es, wenn du deine Steuerrechnung einträgst.</p>
+<p>«Verheiratet» gilt auch für eingetragene Partnerschaften, gerechnet wird mit einem Lohn. Beim Paar ohne Heirat rechnen wir mit zwei gleichen Löhnen. Kinder senken die Steuern nur bei «Verheiratet».</p>
+<p>Vom Bruttolohn gehen zusätzlich die Abzüge für AHV und Pensionskasse weg.</p></details>
 </div>
 </section>
 <section class="view" data-tab="handwerker">
@@ -588,9 +669,9 @@ class Seite:
                 '<p class="intro">Strompreis, Steuerfuss, Fördergelder und Handwerker auf einen Blick.</p>'
                 + suchfeld(" gross") + "</div>")
         inhalt = ('<h2>Oder wähle deinen Kanton</h2><ul class="kantone">' + "".join(map(eintrag, KANTONE)) + "</ul>"
-                  f'<p class="mute cap">Erfasst sind {zahl(len(self.gem))} Gemeinden der Deutschschweiz. Für die grau geschriebenen Kantone gibt es noch keine Daten.</p>')
+                  f'<p class="mute cap">Erfasst sind {zahl(len(self.gem))} Gemeinden in der Deutschschweiz und im Kanton Jura. Für die grau geschriebenen Kantone gibt es noch keine Daten.</p>')
         return self.rahmen("gemeindecheck.ch: Strompreis, Steuerfuss und Fördergelder deiner Gemeinde",
-                           f"Gemeinde oder PLZ suchen und Strompreis, Fördergelder und Handwerker sehen. {zahl(len(self.gem))} Gemeinden der Deutschschweiz.",
+                           f"Gemeinde oder PLZ suchen und Strompreis, Fördergelder und Handwerker sehen. {zahl(len(self.gem))} Gemeinden in der Deutschschweiz und im Jura.",
                            "", kopf, inhalt, self.quellen({}), suche_oben=False)
 
     def kantonsseite(self, k):
@@ -655,6 +736,11 @@ class Seite:
             preis = netze[0]["preis"] if netze else self.strom["kantone"][g["kanton"]]
             zeilen[g["slug"]] = [g["kanton"], [preis[k] for k in STUFEN], pr[nr]]
         ab("wohnen.js", "window.WOHNEN=" + json.dumps({"mieten": self.wohnen["mieten"]["kantone"], "orte": zeilen}, ensure_ascii=False, separators=(",", ":")) + ";\n")
+        # Steuern je Gemeinde einzeln, damit ein Vergleich nur zwei kleine Dateien lädt
+        l = self.last
+        ab("steuern/bund.json", json.dumps({"lohn": l["lohn"], "bund": l["bund"]}, separators=(",", ":")))
+        for nr, g in self.gem.items():
+            ab(f'steuern/{g["slug"]}.json', json.dumps({"w": l["gemeinden"][nr], "mittel": nr in l["geschaetzt"]}, separators=(",", ":")))
         adr = self.konf["adresse"]
         ab("sitemap.xml", '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'
            + "".join(f"<url><loc>{adr}/{p}</loc></url>" for p in ["", *(kanton_slug(k) + "/" for k in self.kantone)] + [g["slug"] + "/" for g in self.gem.values()]) + "</urlset>\n")
