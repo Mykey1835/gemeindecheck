@@ -236,7 +236,7 @@ class Seite:
         f_gem = f["gemeinden"].get(nr) or ["Noch nicht erfasst. Frag direkt bei der Gemeinde nach."]
         punkte = lambda l: "<ul>" + "".join(f"<li>{x}</li>" for x in l) + "</ul>"
         optionen = "".join(f'<option value="{k}">{t}</option>' for k, t in GEWERKE)
-        daten = json.dumps({"name": g["name"], "kwh": list(STUFEN.values()), "netze": [punkte_kwh(n["preis"]) for n in netze], "schweiz": punkte_kwh(self.strom["schweiz"]), "betriebe": betriebe, "partner": {"name": p["name"], "mail": p["mail"]}},
+        daten = json.dumps({"name": g["name"], "kwh": list(STUFEN.values()), "netze": [punkte_kwh(n["preis"]) for n in netze], "schweiz": punkte_kwh(self.strom["schweiz"]), "betriebe": betriebe, "partner": {"name": p["name"], "kurz": p["kurz"], "mail": p["mail"]}},
                            ensure_ascii=False, separators=(",", ":")).replace("<", "\\u003c")
         kopf = f"""<p class="mute">Kanton Luzern · Wahlkreis {e(g["wahlkreis"])} · {", ".join(g["plz"])}</p>
 <h1>{name}</h1>
@@ -277,16 +277,18 @@ class Seite:
 </section>
 <section class="view" data-tab="handwerker">
 <h2>Offerten von Handwerkern für {name}</h2>
-<p>Du wählst das Vorhaben und deine Wunschbetriebe. Unsere Partnerfirma {firma} ist dein Ansprechpartner, holt die Offerten ein und schickt dir den Vergleich.</p>
+<p>Du wählst das Vorhaben und, wenn du willst, deine Wunschbetriebe. Unsere Partnerfirma {firma} ist dein Ansprechpartner, holt die Offerten ein und schickt dir den Vergleich.</p>
 <div class="steps" aria-hidden="true"><span data-s="1">1 Vorhaben</span><span data-s="2">2 Betriebe</span><span data-s="3">3 Anfrage an {pws}</span></div>
 <div class="calc">
 <noscript>Für das Formular muss JavaScript eingeschaltet sein. Du kannst {pws} auch direkt schreiben oder anrufen.</noscript>
 <div class="pane" data-p="1"><label for="gewerk" style="margin-top:0">Was steht an?</label><select class="field" id="gewerk">{optionen}</select>
 <div class="btns"><button class="btn" type="button" data-go="2">Betriebe anzeigen</button></div></div>
 <div class="pane" data-p="2"><p style="margin:0 0 4px"><strong id="g2"></strong> rund um {name}</p>
-<div id="mit"><p style="margin:0">Bei welchen Betrieben soll {pws} eine Offerte einholen?</p><div id="firms"></div><p class="note">Betriebe aus OpenStreetMap, nach Distanz sortiert. Die Liste ist nicht vollständig, wir haben die Betriebe nicht geprüft.</p></div>
-<p class="note" id="ohne">Für dieses Vorhaben sind in der Nähe noch keine Betriebe erfasst. Du kannst {pws} trotzdem anfragen und Wunschbetriebe im nächsten Schritt selbst nennen.</p>
-<div class="btns"><button class="btn ghost" type="button" data-go="1">Zurück</button><button class="btn" type="button" data-go="3" id="to3">Weiter</button></div></div>
+<div id="mit"><p style="margin:0">Bei welchen Betrieben soll {pws} eine Offerte einholen? Die Auswahl ist freiwillig.</p><div id="firms"></div><p class="note">Betriebe aus OpenStreetMap, nach Distanz sortiert. Die Liste ist nicht vollständig, wir haben die Betriebe nicht geprüft.</p></div>
+<p class="note" id="ohne">Für dieses Vorhaben sind in der Nähe noch keine Betriebe erfasst.</p>
+<label for="eigene">Eigene Handwerker (freiwillig)</label><textarea class="field" id="eigene" rows="2" maxlength="300" placeholder="Name und Ort, ein Betrieb pro Zeile"></textarea>
+<p class="mute cap">Nennst du keinen Betrieb, schlägt {pws} passende Betriebe vor.</p>
+<div class="btns"><button class="btn ghost" type="button" data-go="1">Zurück</button><button class="btn" type="button" data-go="3">Weiter</button></div></div>
 <div class="pane" data-p="3"><p style="margin:0" id="sum"></p>
 <form id="lead"><div class="two">
 <div><label for="vname">Vorname und Name</label><input class="field" id="vname" autocomplete="name" required></div>
@@ -302,7 +304,7 @@ class Seite:
 <p class="mute">Öffnet sich nichts? Kopiere den Text und schicke ihn an {e(p["mail"])}.</p><pre id="text"></pre></div></div>
 </div>
 <h2>So geht es weiter</h2>
-<ol class="ablauf"><li>Deine Anfrage geht per E-Mail an {firma}.</li><li>{pws} fragt die Handwerker an.</li><li>{pws} stellt die Offerten einander gegenüber.</li><li>Der Vergleich wird dir bald per E-Mail zugestellt.</li></ol>
+<ol class="ablauf"><li>Deine Anfrage geht per E-Mail an {firma}.</li><li>{pws} fragt deine Wunschbetriebe an. Hast du keine genannt, schlägt {pws} passende Betriebe vor.</li><li>{pws} stellt die Offerten einander gegenüber.</li><li>Der Vergleich wird dir bald per E-Mail zugestellt.</li></ol>
 <div class="lvl"><h3>Dein Ansprechpartner: {firma}</h3><p>Fragen zu deiner Anfrage oder zu den Offerten beantwortet {pws}, nicht die einzelnen Betriebe.</p><p>{kontakt(p)}</p></div>
 <p class="mute cap">Für viele Vorhaben gibt es Beiträge. <a href="#foerdergelder">Fördergelder ansehen</a></p>
 </section>

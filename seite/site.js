@@ -47,15 +47,16 @@ $("kwh").addEventListener("input",rechne);if(netz)netz.addEventListener("change"
 var gewerk=$("gewerk"),wahl=[];
 function liste(){return G.betriebe[gewerk.value]||[]}
 function gewerkText(){return gewerk.options[gewerk.selectedIndex].text}
+function wunsch(){return wahl.map(function(i){return liste()[i]}).concat($("eigene").value.split("\n").map(function(z){return {name:z.trim()}}).filter(function(f){return f.name}))}
 function schritt(n){
   document.querySelectorAll(".pane").forEach(function(p){p.classList.toggle("on",Number(p.dataset.p)===n)});
   document.querySelectorAll(".steps span").forEach(function(s){s.classList.toggle("on",Number(s.dataset.s)===n)});
   if(n===2)zeigeBetriebe();
-  if(n===3){$("fertig").hidden=true;$("sum").textContent="Anfrage an "+G.partner.name+": "+gewerkText()+(wahl.length?". Wunschbetriebe: "+wahl.map(function(i){return liste()[i].name}).join(", "):"")}}
+  if(n===3){$("fertig").hidden=true;$("sum").textContent="Anfrage an "+G.partner.name+": "+gewerkText()+(wunsch().length?". Wunschbetriebe: "+wunsch().map(function(f){return f.name}).join(", "):". "+G.partner.kurz+" schlägt passende Betriebe vor.")}}
 function zeigeBetriebe(){var box=$("firms"),l=liste();box.textContent="";$("g2").textContent=gewerkText();
-  $("mit").hidden=!l.length;$("ohne").hidden=!!l.length;$("to3").disabled=!!l.length&&!wahl.length;
+  $("mit").hidden=!l.length;$("ohne").hidden=!!l.length;
   l.forEach(function(f,i){var z=el("label","firm"),c=el("input");c.type="checkbox";c.checked=wahl.indexOf(i)>=0;
-    c.addEventListener("change",function(){wahl=c.checked?wahl.concat(i).sort(function(a,b){return a-b}):wahl.filter(function(x){return x!==i});$("to3").disabled=!wahl.length});
+    c.addEventListener("change",function(){wahl=c.checked?wahl.concat(i).sort(function(a,b){return a-b}):wahl.filter(function(x){return x!==i})});
     var t=el("span");t.appendChild(el("strong",null,f.name));t.appendChild(el("span","mute",f.adresse||"Adresse nicht erfasst"));
     z.appendChild(c);z.appendChild(t);z.appendChild(el("span","num",f.km.toFixed(1)+" km"));box.appendChild(z)})}
 gewerk.addEventListener("change",function(){wahl=[]});
@@ -63,7 +64,7 @@ document.querySelectorAll("[data-go]").forEach(function(b){b.addEventListener("c
 $("lead").addEventListener("submit",function(e){e.preventDefault();
   var w=function(i){return $(i).value.trim()},betreff="Offertanfrage: "+gewerkText()+" in "+G.name;
   var text="Guten Tag\n\nBitte holen Sie für mich Offerten ein für: "+gewerkText()+"\n"+(w("vorhaben")?"\n"+w("vorhaben")+"\n":"")+
-    (wahl.length?"\nWunschbetriebe:\n"+wahl.map(function(i){var f=liste()[i];return "- "+f.name+(f.adresse?", "+f.adresse:"")}).join("\n")+"\n":"")+
+    (wunsch().length?"\nWunschbetriebe:\n"+wunsch().map(function(f){return "- "+f.name+(f.adresse?", "+f.adresse:"")}).join("\n")+"\n":"\nIch habe keine Wunschbetriebe. Bitte schlagen Sie passende Betriebe vor.\n")+
     "\nObjekt: "+w("strasse")+", "+w("ort")+"\nE-Mail: "+w("mail")+(w("tel")?"\nTelefon: "+w("tel"):"")+
     "\n\nMeine Angaben dürfen Sie an die angefragten Betriebe weitergeben.\n\nFreundliche Grüsse\n"+w("vname");
   $("text").textContent=text;$("kopieren").textContent="Text kopieren";

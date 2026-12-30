@@ -29,6 +29,6 @@ Auf GitHub läuft das einmal im Monat von selbst (`.github/workflows/webseite.ym
 
 ## Offerten von Handwerkern
 
-Der Besucher wählt Vorhaben und Wunschbetriebe. Die Anfrage geht per E-Mail an die Partnerfirma aus `daten/seite.json`, sie holt die Offerten ein und schickt den Vergleich. Betreiberin der Webseite ist sie nicht, siehe Impressum.
+Der Besucher wählt das Vorhaben und freiwillig Wunschbetriebe, auch eigene Handwerker. Die Anfrage geht per E-Mail an die Partnerfirma aus `daten/seite.json`, sie holt die Offerten ein und schickt den Vergleich. Betreiberin der Webseite ist sie nicht, siehe Impressum.
 
 Die Betriebe stammen aus OpenStreetMap und sind nicht geprüft. Die Anfrage entsteht im Browser und wird über das E-Mail-Programm des Besuchers verschickt. Es gibt keinen Server und keine gespeicherten Anfragen.
