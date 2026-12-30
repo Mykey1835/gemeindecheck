@@ -52,7 +52,7 @@ function schritt(n){
   document.querySelectorAll(".pane").forEach(function(p){p.classList.toggle("on",Number(p.dataset.p)===n)});
   document.querySelectorAll(".steps span").forEach(function(s){s.classList.toggle("on",Number(s.dataset.s)===n)});
   if(n===2)zeigeBetriebe();
-  if(n===3){$("fertig").hidden=true;$("sum").textContent="Anfrage an "+G.partner.name+": "+gewerkText()+(wunsch().length?". Wunschbetriebe: "+wunsch().map(function(f){return f.name}).join(", "):". "+G.partner.kurz+" schlägt passende Betriebe vor.")}}
+  if(n===3){$("fertig").hidden=true;$("sum").textContent="Deine Anfrage: "+gewerkText()+(wunsch().length?". Wunschbetriebe: "+wunsch().map(function(f){return f.name}).join(", "):". Keine Wunschbetriebe gewählt.")}}
 function zeigeBetriebe(){var box=$("firms"),l=liste();box.textContent="";$("g2").textContent=gewerkText();
   $("mit").hidden=!l.length;$("ohne").hidden=!!l.length;
   l.forEach(function(f,i){var z=el("label","firm"),c=el("input");c.type="checkbox";c.checked=wahl.indexOf(i)>=0;
@@ -69,8 +69,8 @@ $("lead").addEventListener("submit",function(e){e.preventDefault();
     "\n\nMeine Angaben dürfen Sie an die angefragten Betriebe weitergeben.\n\nFreundliche Grüsse\n"+w("vname");
   $("text").textContent=text;$("kopieren").textContent="Text kopieren";
   $("senden").href="mailto:"+G.partner.mail+"?subject="+encodeURIComponent(betreff)+"&body="+encodeURIComponent(text.replace(/\n/g,"\r\n"));
-  $("fertig").hidden=false;$("fertig").focus({preventScroll:true});$("fertig").scrollIntoView({block:"start"})});
+  $("fertig").hidden=false;$("fertig").focus({preventScroll:true});$("fertig").scrollIntoView({block:"start"});location.href=$("senden").href});
 $("lead").addEventListener("input",function(){$("fertig").hidden=true});
-$("kopieren").addEventListener("click",function(){var b=this;navigator.clipboard.writeText($("text").textContent).then(function(){b.textContent="Kopiert"},function(){getSelection().selectAllChildren($("text"));b.textContent="Markiert, jetzt kopieren"})});
+$("kopieren").addEventListener("click",function(){var b=this;navigator.clipboard.writeText($("text").textContent).then(function(){b.textContent="Kopiert"},function(){$("text").parentNode.open=true;getSelection().selectAllChildren($("text"));b.textContent="Markiert, jetzt kopieren"})});
 schritt(1);
 })();
