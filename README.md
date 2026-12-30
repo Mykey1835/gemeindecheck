@@ -1,6 +1,6 @@
 # gemeindecheck.ch
 
-Statische Webseite mit Startseite (Suche und Kantonsauswahl), einer Seite pro Kanton (Karte) und einer pro Gemeinde. Erfasst sind die Deutschschweiz und der Kanton Jura, in Bern, Freiburg, Graubünden und Wallis bis zur Sprachgrenze.
+Statische Webseite mit Startseite (Suche und Kantonsauswahl), einer Seite pro Kanton (Karte) und einer pro Gemeinde. Erfasst sind alle Gemeinden der Schweiz.
 
 ## Bauen
 
@@ -29,11 +29,13 @@ Auf GitHub läuft das einmal im Monat von selbst (`.github/workflows/webseite.ym
 
 - `daten/foerderung.json`: Fördergelder nach Kanton, ohne Eintrag gilt `standard`. Beiträge einer Gemeinde kommen unter `gemeinden`, Schlüssel ist die BFS-Nummer, Wert eine Liste von Sätzen.
 - `daten/zusatz.json`: Einwohner, Schulhinweis und Anlässe einzelner Gemeinden. Vergangene Anlässe verschwinden von selbst.
-- `daten/seite.json`: Webadresse, Impressum (Liste von Zeilen) und Partnerfirma für Offerten (`partner`).
+- `daten/seite.json`: Webadresse, Zähler für die Statistik (`zaehler`, Kürzel bei GoatCounter, `null` schaltet sie aus), Impressum (Liste von Zeilen) und Partnerfirma für Offerten (`partner`).
 - `daten/steuern.json`: Steuerfüsse aller Kantone ausser Luzern, bisher Zug.
 - `holen/wohnen.py`: Nummer der Mietpreis-Tabelle, sie ändert mit jeder Ausgabe.
 
 ## Offerten von Handwerkern
+
+In französisch- und italienischsprachigen Gemeinden zeigt die Seite nur Betriebe zum direkten Anfragen, siehe `OHNE_OFFERTEN` in `bauen.py`.
 
 Der Besucher wählt das Vorhaben und freiwillig Wunschbetriebe, auch eigene Handwerker. Die Anfrage geht per E-Mail an die Partnerfirma aus `daten/seite.json`, sie holt die Offerten ein und schickt den Vergleich. Betreiberin der Webseite ist sie nicht, siehe Impressum.
 

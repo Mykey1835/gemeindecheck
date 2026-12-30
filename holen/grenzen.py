@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Holt die Gemeinden der Deutschschweiz: Namen, Grenzen und PLZ von swisstopo, Bezirke von LINDAS.
+"""Holt alle Gemeinden der Schweiz: Namen, Grenzen und PLZ von swisstopo, Bezirke von LINDAS.
 
 Schreibt daten/gemeinden.json und daten/grenzen.json. Einmal im Jahr nötig, wenn Gemeinden fusionieren.
 Die Grenzen sind vereinfacht. Gemeinsame Grenzstücke sind nur einmal gespeichert, darum passen Nachbarn lückenlos aneinander.
@@ -22,19 +22,9 @@ DATEN = Path(__file__).parent.parent / "daten"
 KOPF = {"User-Agent": "gemeindecheck-generator"}
 SCHWEIZ = (2485000, 1075000, 2834000, 1296000)
 
-GANZ = {"ZH", "LU", "UR", "SZ", "OW", "NW", "GL", "ZG", "SO", "BS", "BL", "SH", "AR", "AI", "SG", "GR", "AG", "TG", "BE", "JU"}
-# Fremdsprachige Gemeinden in sonst deutsch- oder romanischsprachigen Kantonen, nach Bezirk oder BFS-Nummer
-OHNE_BEZIRK = {"Jura bernois", "Moesa", "Moësa"}
-OHNE = {372,  # Evilard, mehrheitlich französisch
-        3551, 3561,  # Brusio, Poschiavo
-        3792,  # Bregaglia
-        718}  # Clairval, Berner Jura
-# Zweisprachige Kantone: nur diese Bezirke und Gemeinden sind deutschsprachig
-MIT_BEZIRK = {"Sense", "Brig", "Goms", "Leuk", "Östlich Raron", "Westlich Raron", "Raron", "Visp"}
-MIT_NAMEN = {"Jaun", "Fräschels", "Galmiz", "Gempenach", "Greng", "Gurmels", "Kerzers", "Kleinbösingen", "Meyriez", "Muntelier", "Murten", "Ried bei Kerzers", "Ulmiz"}
-
-
-BEZIRK_DEUTSCH = {"See / Lac": "See", "La Gruyère": "Greyerz", "Küssnacht (SZ)": "Küssnacht", "Maloja / Maloggia": "Maloja", "Engiadina B./Val Müstair": "Engiadina Bassa/Val Müstair"}
+# Gebiete, die zu keiner Gemeinde gehören
+KEINE_GEMEINDE = {2391, 5391}  # Staatswald Galm, Comunanza Cadenazzo/Monteceneri
+BEZIRK_DEUTSCH = {"Jura bernois": "Berner Jura", "See / Lac": "See", "La Gruyère": "Greyerz", "Küssnacht (SZ)": "Küssnacht", "Maloja / Maloggia": "Maloja", "Engiadina B./Val Müstair": "Engiadina Bassa/Val Müstair"}
 
 
 def hole(url, daten=None, art="application/json"):
@@ -174,6 +164,14 @@ def slug(name):
     return re.sub(r"[^a-z0-9]+", "-", s).strip("-")
 
 
+def bezirke_ergaenzen(gemeinden):
+    """Ganz neue Fusionen haben noch keinen Bezirk. Sie erhalten den häufigsten ihrer Nachbarn im selben Kanton."""
+    for g in [g for g in gemeinden.values() if not g["bezirk"]]:
+        nah = [n["bezirk"] for n in map(gemeinden.get, g["nachbarn"]) if n and n["kanton"] == g["kanton"] and n["bezirk"]]
+        if nah:
+            g["bezirk"] = max(set(nah), key=nah.count)
+
+
 def main():
     heute = datetime.date.today()
     jahr = heute.year + (heute.month == 12)  # im Dezember schon der Stand mit den Fusionen des Folgejahrs
@@ -182,7 +180,7 @@ def main():
     frage = """PREFIX s: <http://schema.org/> SELECT ?m ?dn WHERE { ?m a <https://schema.ld.admin.ch/Municipality>; s:isPartOf ?d . ?d s:name ?dn }"""
     bezirke = defaultdict(list)
     for z in csv.DictReader(io.StringIO(hole("https://lindas.admin.ch/query", {"query": frage}, "text/csv"))):
-        if not re.match(r"Kt\.|Cant\.|Bezirksfrei|Région sans", z["dn"]):
+        if not re.match(r"Kt\.|Cant\.|Bezirksfrei|Région sans|Territ\.", z["dn"]):
             bezirke[int(z["m"].split("/")[-1])].append(BEZIRK_DEUTSCH.get(z["dn"], z["dn"]))
 
     formen = [f for f in ebene("ch.swisstopo.swissboundaries3d-gemeinde-flaeche.fill", timeInstant=jahr)
@@ -195,12 +193,7 @@ def main():
         alle[p["gde_nr"]] = {"amtlich": p["gemname"], "kanton": p["kanton"], "ringe": ringe(f)}
     print(len(alle), "Gemeinden bei swisstopo")
 
-    def dabei(nr, g):
-        b = set(bezirke[nr])
-        if g["kanton"] in GANZ:
-            return nr not in OHNE and not b & OHNE_BEZIRK
-        return g["kanton"] in ("FR", "VS") and (bool(b & MIT_BEZIRK) or g["amtlich"] in MIT_NAMEN)
-    wir = {nr for nr, g in alle.items() if dabei(nr, g)}
+    wir = {nr for nr in alle if nr < 7000} - KEINE_GEMEINDE  # ab 7000: Büsingen, Campione und Liechtenstein
     stuecke, umriss, nachbarn = topologie({nr: g["ringe"] for nr, g in alle.items()}, 35)
 
     # PLZ: Ortschaften mit mindestens 15 % der Fläche oder dem grössten Teil der Ortschaft in der Gemeinde
@@ -244,6 +237,7 @@ def main():
         raus[str(nr)] = {"name": name, "amtlich": g["amtlich"], "slug": s, "kanton": g["kanton"],
                          "bezirk": vorher.get("bezirk") or vorher.get("wahlkreis") or (bezirke[nr][0] if bezirke[nr] else ""), "plz": plz,
                          "nachbarn": [str(n) for n in sorted(nachbarn[nr], key=lambda n: alle[n]["amtlich"])]}
+    bezirke_ergaenzen(raus)
     # Nur die Grenzen behalten, die auf einer Karte vorkommen: eigene Gemeinden und ihre Nachbarn
     noetig = wir | {n for nr in wir for n in nachbarn[nr]}
     neu, liste, umrisse = {}, [], {}

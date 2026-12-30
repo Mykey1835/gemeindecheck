@@ -20,23 +20,25 @@ import bauen
 DATEN = Path(__file__).parent.parent / "daten"
 # Server der Schweizer OSM-Community, enthält nur die Schweiz
 OVERPASS = "https://overpass.osm.ch/api/interpreter"
-# Deutschschweiz mit Rand, in Streifen: Eine Abfrage über alles wäre dem Server zu gross
-BOXEN = ["45.8,6.8,46.75,8.0", "46.75,6.8,47.1,8.0", "47.1,6.8,47.9,8.0", "45.8,8.0,46.9,8.6", "46.9,8.0,47.3,8.6",
-         "47.3,8.0,47.9,8.6", "45.8,8.6,47.2,10.6", "47.2,8.6,47.9,9.2", "47.2,9.2,47.9,10.6"]
+# Schweiz in Streifen: Eine Abfrage über alles wäre dem Server zu gross
+BOXEN = ["45.8,5.9,46.45,6.85", "46.45,5.9,47.2,6.85", "45.8,6.85,46.75,8.0", "46.75,6.85,47.1,8.0", "47.1,6.8,47.9,8.0", "45.8,8.0,46.9,8.6",
+         "46.9,8.0,47.3,8.6", "47.3,8.0,47.9,8.6", "45.8,8.6,46.45,10.6", "46.45,8.6,47.2,10.6", "47.2,8.6,47.9,9.2", "47.2,9.2,47.9,10.6"]
 KOPF = {"User-Agent": "gemeindecheck-generator"}
 
-KEINE_VOLKSSCHULE = re.compile(r"berufs|supérieure|école de commerce|auto-?école|stratej|formation|fachschul|klubschul|schulsozial|international|academic|college|seminar|institut|hochschul|universit|business|musik|tanz|fahrschul|sprach|academy|akademie|weiterbildung|"
+KEINE_VOLKSSCHULE = re.compile(r"berufs|club migros|inlingua|conservatoi?r|conservatori|adultes|supsi|commercio|préau|superiore|professionale|di musica|supérieure|école de commerce|auto-?école|stratej|formation|fachschul|klubschul|schulsozial|international|academic|college|seminar|institut|hochschul|universit|business|musik|tanz|fahrschul|sprach|academy|akademie|weiterbildung|"
                                r"kita|spielgruppe|höhere|\bkv\b|bildungszentrum|wirtschaftss?chul|language|bbzn|campus|musée|professionnel|commerciale|mehrzweck|saal|yoga|flugschul|hundeschul|"
                                r"turnhalle|sporthalle|trakt|pavillon|schulleitung|verwaltung|altes schulhaus|ehemalig|aula\b", re.I)
 # Gewerk: (OSM-Werte von craft/shop, Wörter im Namen)
 GEWERKE = {
-    "solar": ({"photovoltaic", "solar_installer"}, r"solar|photovolt|solaire"),
-    "heizung": ({"hvac", "heating_engineer"}, r"heizung|haustechnik|gebäudetechnik|wärmepump|wärmetechnik|chauffage"),
-    "elektro": ({"electrician"}, r"\belektro(?!nik|mobil|velo|geräte)|elektriker|elektroinstall|électricité|électricien"),
-    "huelle": ({"window_construction", "insulation", "roofer"}, r"fenster|bedachung|dachdecker|fassaden|isolier|toiture|fenêtres|ferblanterie"),
-    "sanitaer": ({"plumber", "bathroom_furnishing"}, r"sanitär|spenglerei|badwelt|badezimmer|sanitaire"),
-    "malen": ({"painter", "plasterer"}, r"\bmaler|gipser|gips\b|plâtrerie|peinture"),
+    "solar": ({"photovoltaic", "solar_installer"}, r"solar|photovolt|solaire|solare"),
+    "heizung": ({"hvac", "heating_engineer"}, r"heizung|haustechnik|gebäudetechnik|wärmepump|wärmetechnik|chauffage|riscaldament"),
+    "elektro": ({"electrician"}, r"\belektro(?!nik|mobil|velo|geräte)|elektriker|elektroinstall|électricité|électricien|elettric"),
+    "huelle": ({"window_construction", "insulation", "roofer"}, r"fenster|bedachung|dachdecker|fassaden|isolier|toiture|fenêtres|ferblanterie|serrament|finestre"),
+    "sanitaer": ({"plumber", "bathroom_furnishing"}, r"sanitär|spenglerei|badwelt|badezimmer|sanitaire|sanitari\b"),
+    "malen": ({"painter", "plasterer"}, r"\bmaler|gipser|gips\b|plâtrerie|peinture|pittura|gessat"),
 }
+# In diesen Kantonen steht kein deutsches Wort vor dem Namen einer Schule
+LATEINISCH = {"GE", "JU", "NE", "TI", "VD"}
 KEIN_BETRIEB = re.compile(r"solarium|kunstmaler|solarpark|solaranlage|akustik|elektro-stoffe|haarfenster|schau ?ins ?fenster|schaufenster|ablauf|auto-?elektro|grosshandel|^malerei$", re.I)
 # Elektriker sind auch für Solaranlagen eine gute erste Adresse, Sanitär oft auch für Heizungen
 ERSATZ = {"solar": "elektro", "heizung": "sanitaer"}
@@ -115,7 +117,7 @@ def adresse(t):
 
 def main():
     verz = json.loads((DATEN / "gemeinden.json").read_text(encoding="utf-8"))["gemeinden"]
-    worte = "[Ss]olar|[Pp]hotovolt|[Hh]eizung|[Hh]austechnik|[Gg]ebäudetechnik|[Ee]lektro|[Ff]enster|[Bb]edachung|[Ff]assaden|[Ss]anitär|[Ss]penglerei|[Mm]aler|[Gg]ips|[Ss]olaire|[Cc]hauffage|[Éé]lectricité|[Tt]oiture|[Ff]enêtres|[Ff]erblanterie|[Ss]anitaire|[Pp]lâtrerie|[Pp]einture"
+    worte = "[Ss]olar|[Pp]hotovolt|[Hh]eizung|[Hh]austechnik|[Gg]ebäudetechnik|[Ee]lektro|[Ff]enster|[Bb]edachung|[Ff]assaden|[Ss]anitär|[Ss]penglerei|[Mm]aler|[Gg]ips|[Ss]olaire|[Cc]hauffage|[Éé]lectricité|[Tt]oiture|[Ff]enêtres|[Ff]erblanterie|[Ss]anitaire|[Pp]lâtrerie|[Pp]einture|[Ss]olare|[Rr]iscaldament|[Ee]lettric|[Ss]errament|[Ff]inestre|[Ss]anitari|[Pp]ittura|[Gg]essat"
     # Ortszentren, soweit an der Gemeindegrenze eingetragen
     zentren, punkte = {}, {}
     for x in overpass('area["ISO3166-1"=CH]->.a;rel(area.a)[boundary=administrative][admin_level=8]["swisstopo:BFS_NUMMER"]->.r;.r out body;node(r.r:"admin_centre");out skel;'):
@@ -148,6 +150,7 @@ def main():
         g.setze_zentrum([o for o in orte if g.box[0] <= o["pos"][0] <= g.box[2]])
 
     alle, gesehen = [], set()
+    kanton_von = {g["amtlich"]: g["kanton"] for g in verz.values()}
     for x in roh:
         osm = f'{x["type"]}/{x["id"]}'
         if osm in gesehen:
@@ -156,7 +159,7 @@ def main():
         t, c = x["tags"], x.get("center", x)
         pos = (c["lat"], c["lon"])
         wo = next((g.name for g in felder[int(pos[0] * 10), int(pos[1] * 10)] if g.enthaelt(pos)), None)
-        alle.append({"t": t, "pos": pos, "osm": osm, "wo": wo, "name": " ".join(t.get("name", "").split()), "adresse": adresse(t) or wo or ""})
+        alle.append({"kanton": kanton_von.get(wo), "t": t, "pos": pos, "osm": osm, "wo": wo, "name": " ".join(t.get("name", "").split()), "adresse": adresse(t) or wo or ""})
 
     post = lambda o: o["t"].get("amenity") == "post_office" and not re.search(r"dhl|my ?post|fedex|ups\b|dpd", o["name"], re.I)
     partner = lambda o: o["t"].get("post_office") == "post_partner" or (post(o) and re.search("agentur|partner|volg|spar", o["name"], re.I))
@@ -199,7 +202,7 @@ def main():
         zeile = lambda o, titel: {"titel": titel, "adresse": o["adresse"], "km": o["km"], "osm": o["osm"]}
         s = nah([o for o in schulen if o["name"]], 6, True) or nah(schulen, 1, True)
         mit_wort = lambda o, muster, wort: o["name"] if re.search(muster, o["name"], re.I) else f'{wort} {o["name"]}'.strip()
-        schulname = lambda o: mit_wort(o, "schul|kindergarten|.zentrum|école|collège|centre", "Schulhaus" if o["name"] else "Schule")
+        schulname = lambda o: mit_wort(o, "schul|kindergarten|.zentrum|[ée]cole|collège|cycle|lycée|centre|centro|istituto|palazz|scuol|asilo|gymnase|établissement", ("" if o["kanton"] in LATEINISCH else "Schulhaus") if o["name"] else "Schule")
         schul = [zeile(o, schulname(o)) for o in s]
         if not s:
             schul = [zeile(o, "Nächste erfasste Schule: " + schulname(o)) for o in nah([o for o in schulen if o["name"]], 1)]

@@ -108,6 +108,8 @@ label{display:block;font-size:14px;font-weight:600;margin:14px 0 4px}
 .out .v{font-size:28px;line-height:1.1}
 details{margin-top:14px;font-size:14px}
 summary{cursor:pointer;color:var(--accent)}
+.gewerk{border-bottom:1px solid var(--rule);margin:0;font-size:16px}
+.gewerk summary{padding:12px 0;font-weight:600}
 .steps{display:flex;border:1px solid var(--ink);margin-bottom:16px}
 .steps span{flex:1;padding:8px 10px;font-size:14px;border-right:1px solid var(--ink);color:var(--mute)}
 .steps span:last-child{border-right:0}

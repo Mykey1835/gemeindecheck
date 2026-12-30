@@ -69,7 +69,17 @@ def main():
         if 6 in z and re.fullmatch(r"\d+(\.0)?", str(z.get(0, ""))) and z[0].split(".")[0] in gemeinden:
             praemien[z[0].split(".")[0]] = [round(float(z[i]), 1) for i in (4, 5, 6)]
     fehlt = [g["amtlich"] for nr, g in gemeinden.items() if nr not in praemien]
-    if fehlt or any(not 50 < k < j < e < 900 for k, j, e in praemien.values()):
+    # Ganz neue Fusionen fehlen im Verzeichnis noch. Sie erhalten die häufigste Prämie ihrer Nachbarn im selben Kanton
+    neu = {}
+    for nr, g in gemeinden.items():
+        if nr not in praemien:
+            nah = [tuple(praemien[n]) for n in g["nachbarn"] if n in praemien and gemeinden[n]["kanton"] == g["kanton"]]
+            if nah:
+                neu[nr] = list(max(set(nah), key=nah.count))
+    praemien |= neu
+    if neu:
+        print("Prämie der Nachbarn verwendet für: " + ", ".join(gemeinden[nr]["amtlich"] for nr in neu))
+    if len(fehlt) > 10 or len(praemien) != len(gemeinden) or any(not 50 < k < j < e < 900 for k, j, e in praemien.values()):
         raise SystemExit("Prämien fehlen oder sind unglaubwürdig: " + ", ".join(fehlt[:20]))
 
     norm = lambda s: re.sub(r"[^a-zäöü]", "", s.lower().replace("a.rh.", "ausserrhoden").replace("i.rh.", "innerrhoden"))

@@ -2,6 +2,7 @@
 """Baut aus daten/ und seite/ die fertige Webseite in dist/. Braucht nur Python."""
 import datetime
 import functools
+import hashlib
 import html
 import json
 import re
@@ -31,8 +32,18 @@ KANTONE = {"AG": "Aargau", "AR": "Appenzell Ausserrhoden", "AI": "Appenzell Inne
            "BE": "Bern", "FR": "Freiburg", "GE": "Genf", "GL": "Glarus", "GR": "Graubünden", "JU": "Jura", "LU": "Luzern", "NE": "Neuenburg",
            "NW": "Nidwalden", "OW": "Obwalden", "SH": "Schaffhausen", "SZ": "Schwyz", "SO": "Solothurn", "SG": "St. Gallen", "TI": "Tessin",
            "TG": "Thurgau", "UR": "Uri", "VD": "Waadt", "VS": "Wallis", "ZG": "Zug", "ZH": "Zürich"}
-# Kantone, von denen nur der deutschsprachige Teil erfasst ist
-TEILWEISE = {"BE", "FR", "GR", "VS"}
+# Hier spricht man Französisch oder Italienisch: Offerten über die Partnerfirma gibt es vorerst nicht
+OHNE_OFFERTEN = {"GE", "JU", "NE", "TI", "VD",  # ganze Kantone, danach Bezirke und einzelne Gemeinden
+                 "Berner Jura", "Moësa", "La Broye", "La Glâne", "La Sarine", "La Veveyse", "Conthey", "Entremont", "Hérens", "Martigny", "Monthey",
+                 "Saint-Maurice", "Sierre", "Sion", "Brusio", "Poschiavo", "Bregaglia"}
+# Freiburger Bezirke See und Greyerz: nur diese Gemeinden sind deutschsprachig
+DEUTSCH_FR = {"Jaun", "Fräschels", "Greng", "Gurmels", "Kerzers", "Kleinbösingen", "Meyriez", "Muntelier", "Murten", "Ried bei Kerzers"}
+
+
+def mit_offerten(g):
+    if g["kanton"] == "FR" and g["bezirk"] in ("See", "Greyerz"):
+        return g["amtlich"] in DEUTSCH_FR
+    return not OHNE_OFFERTEN & {g["kanton"], g["bezirk"], g["amtlich"]}
 
 
 def kanton_slug(k):
@@ -380,6 +391,12 @@ def kontakt(p):
             f'<a href="tel:{e(p["tel"].replace(" ", ""))}">{e(p["tel"])}</a> · <a href="{e(p["web"])}">{e(p["web"].split("//")[1])}</a>')
 
 
+@functools.lru_cache(maxsize=None)
+def fassung(datei):
+    """Prüfsumme an der Adresse, damit Browser nach einer Änderung nicht die alte Datei aus dem Zwischenspeicher nehmen."""
+    return hashlib.sha256((HIER / "seite" / datei).read_bytes()).hexdigest()[:8]
+
+
 def suchfeld(klasse, label=""):
     return (f'<form class="find{klasse}" id="findform">{label}<input id="gsuche" list="gliste" placeholder="Gemeinde oder PLZ" aria-label="Gemeinde oder PLZ" autocomplete="off">'
             '<datalist id="gliste"></datalist><button type="submit">Suchen</button></form>\n<p class="mute" id="findmsg" role="status" hidden></p>')
@@ -415,9 +432,10 @@ class Seite:
     def rahmen(self, titel, beschreibung, pfad, kopf, inhalt, fuss_extra="", indexieren=True, suche_oben=True):
         wurzel = "../" if pfad else ""
         impressum = f'<li><a href="{wurzel}impressum/">Impressum</a></li>' if self.konf["impressum"] else ""
+        zaehler = f' data-zaehler="{e(self.konf["zaehler"])}"' if self.konf.get("zaehler") else ""
         robots = "" if indexieren else '<meta name="robots" content="noindex">\n'
         return f"""<!DOCTYPE html>
-<html lang="de-CH" data-wurzel="{wurzel}">
+<html lang="de-CH" data-wurzel="{wurzel}"{zaehler}>
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -429,7 +447,7 @@ class Seite:
 <link rel="icon" href="{wurzel}favicon.svg" type="image/svg+xml">
 <link rel="preload" href="{wurzel}schrift/ibm-plex-sans-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="{wurzel}schrift/ibm-plex-sans-condensed-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="{wurzel}site.css">
+<link rel="stylesheet" href="{wurzel}site.css?{fassung("site.css")}">
 <script>document.documentElement.classList.add("js")</script>
 </head>
 <body>
@@ -444,13 +462,13 @@ class Seite:
 </main>
 <footer><div class="wrap">
 <div class="fuss">
-<div><a class="logo" href="{wurzel or "./"}">gemeinde<b>check</b>.ch</a><p>Strompreis, Steuerfuss, Wohnkosten, Fördergelder und Handwerker für {zahl(len(self.gem))} Gemeinden in der Deutschschweiz und im Jura.</p></div>
+<div><a class="logo" href="{wurzel or "./"}">gemeinde<b>check</b>.ch</a><p>Strompreis, Steuerfuss, Wohnkosten, Fördergelder und Handwerker für {zahl(len(self.gem))} Gemeinden in der ganzen Schweiz.</p></div>
 <nav aria-label="Kantone"><h2>Kantone</h2><ul class="spalten">{"".join(f'<li><a href="{wurzel}{kanton_slug(k)}/">{KANTONE[k]}</a></li>' for k in KANTONE if k in self.kantone)}</ul></nav>
 <nav aria-label="Über die Webseite"><h2>Über die Webseite</h2><ul><li><a href="{wurzel or "./"}">Startseite</a></li>{impressum}<li><a href="{wurzel}datenschutz/">Datenschutz</a></li></ul></nav>
 </div>
 <p class="recht">Alle Angaben ohne Gewähr. gemeindecheck.ch übernimmt keine Haftung für Richtigkeit, Vollständigkeit und Aktualität der Inhalte. Massgebend sind die Angaben der zuständigen Behörden und Anbieter.</p>
 </div></footer>
-<script defer src="{wurzel}site.js"></script>
+<script defer src="{wurzel}site.js?{fassung("site.js")}"></script>
 </body>
 </html>
 """
@@ -550,11 +568,54 @@ class Seite:
         f_gem = self.foerder["gemeinden"].get(nr) or ["Noch nicht erfasst. Frag direkt bei der Gemeinde nach oder such auf <a href=\"https://www.energiefranken.ch\">energiefranken.ch</a>."]
         punkte = lambda l: "<ul>" + "".join(f"<li>{x}</li>" for x in l) + "</ul>"
         optionen = "".join(f'<option value="{k}">{t}</option>' for k, t in GEWERKE)
-        daten = json.dumps({"name": g["name"], "kwh": list(STUFEN.values()), "netze": [punkte_kwh(n["preis"]) for n in netze], "schweiz": punkte_kwh(self.strom["schweiz"]), "betriebe": betriebe, "slug": g["slug"], "partner": {"name": p["name"], "mail": p["mail"]}},
+        daten = json.dumps({"name": g["name"], "kwh": list(STUFEN.values()), "netze": [punkte_kwh(n["preis"]) for n in netze], "schweiz": punkte_kwh(self.strom["schweiz"]), "betriebe": betriebe, "slug": g["slug"], "kanton": kanton, "partner": {"name": p["name"], "mail": p["mail"]}},
                            ensure_ascii=False, separators=(",", ":")).replace("<", "\\u003c")
         kopf = f"""<p class="mute"><a href="{k_url}">Kanton {k_name}</a>{" · " + ("Wahlkreis " if kanton == "LU" else "") + e(g["bezirk"]) if g["bezirk"] else ""} · {plz_text}</p>
 <h1>{name}</h1>
 <nav class="tabs" aria-label="Bereiche"><a href="#ueberblick">Überblick</a><a href="#strom">Strom</a><a href="#wohnkosten">Wohnkosten</a><a href="#handwerker">Handwerker</a><a href="#foerdergelder">Fördergelder</a></nav>"""
+        offerten = mit_offerten(g)
+        if offerten:
+            handwerker = f"""<h2>Offerten von Handwerkern für {name}</h2>
+<p>Du wählst das Vorhaben und, wenn du willst, deine Wunschbetriebe. Unsere Partnerfirma holt die Offerten ein und schickt dir den Vergleich. Dir entstehen dadurch keine Mehrkosten.</p>
+<div class="steps" aria-hidden="true"><span data-s="1">1 Vorhaben</span><span data-s="2">2 Betriebe</span><span data-s="3">3 Anfrage</span></div>
+<div class="calc">
+<noscript>Für das Formular muss JavaScript eingeschaltet sein. Du kannst unsere Partnerfirma auch direkt anfragen: {kontakt(p)}</noscript>
+<div class="pane" data-p="1"><label for="gewerk" style="margin-top:0">Was steht an?</label><select class="field" id="gewerk">{optionen}</select>
+<div class="btns"><button class="btn" type="button" data-go="2">Betriebe anzeigen</button></div></div>
+<div class="pane" data-p="2"><p style="margin:0 0 4px"><strong id="g2"></strong> rund um {name}</p>
+<div id="mit"><p style="margin:0">Von welchen Betrieben möchtest du eine Offerte? Die Auswahl ist freiwillig.</p><div id="firms"></div><p class="note">Betriebe aus OpenStreetMap, nach Distanz sortiert. Die Liste ist nicht vollständig, wir haben die Betriebe nicht geprüft.</p></div>
+<p class="note" id="ohne">Für dieses Vorhaben sind in der Nähe noch keine Betriebe erfasst.</p>
+<label for="eigene">Eigene Handwerker (freiwillig)</label><textarea class="field" id="eigene" rows="2" maxlength="300" placeholder="Name und Ort, ein Betrieb pro Zeile"></textarea>
+<p class="mute cap">Nennst du keinen Betrieb, schlagen wir dir über unsere Partnerfirma passende Betriebe vor.</p>
+<div class="btns"><button class="btn ghost" type="button" data-go="1">Zurück</button><button class="btn" type="button" data-go="3">Weiter</button></div></div>
+<div class="pane" data-p="3"><p style="margin:0" id="sum"></p>
+<form id="lead"><div class="two">
+<div><label for="vname">Vorname und Name</label><input class="field" id="vname" autocomplete="name" required></div>
+<div><label for="tel">Telefon (freiwillig)</label><input class="field" id="tel" type="tel" autocomplete="tel"></div>
+<div><label for="strasse">Strasse und Nummer</label><input class="field" id="strasse" autocomplete="street-address" required></div>
+<div><label for="ort">PLZ und Ort</label><input class="field" id="ort" required value="{(g["plz"][0] + " ") if len(g["plz"]) == 1 else ""}{name}"></div></div>
+<label for="mail">E-Mail</label><input class="field" id="mail" type="email" autocomplete="email" required>
+<label for="vorhaben">Dein Vorhaben in zwei, drei Sätzen</label><textarea class="field" id="vorhaben" rows="3" maxlength="600"></textarea>
+<p class="note">Unsere Partnerfirma {firma} erhält deine Angaben und gibt sie an die angefragten Betriebe weiter, damit diese offerieren können. <a href="../datenschutz/">Datenschutz</a></p>
+<div class="btns"><button class="btn ghost" type="button" data-go="2">Zurück</button><button class="btn" type="submit">Offertanfrage schicken</button></div></form>
+<div id="fertig" tabindex="-1" hidden><h3>Noch auf «Senden» drücken</h3><p>Dein E-Mail-Programm öffnet sich mit der fertigen Anfrage. Sobald du dort auf «Senden» drückst, ist sie unterwegs.</p>
+<div class="btns"><a class="btn" id="senden" href="mailto:{e(p["mail"])}">E-Mail öffnen</a><button class="btn ghost" type="button" id="kopieren">Text kopieren</button></div>
+<p class="mute">Öffnet sich nichts? Kopiere den Text und schicke ihn an {e(p["mail"])}.</p>
+<details><summary>Text der Anfrage</summary><pre id="text"></pre></details>
+<div class="lvl"><h3>Dein Ansprechpartner: {firma}</h3>
+<p>{pws} ist die Partnerfirma von gemeindecheck.ch und bearbeitet deine Anfrage weiter. Dir entstehen dadurch keine Mehrkosten.</p>
+<ol class="ablauf"><li>{pws} fragt deine Wunschbetriebe an. Hast du keine genannt, schlägt {pws} passende Betriebe vor.</li><li>{pws} stellt die Offerten einander gegenüber.</li><li>Der Vergleich wird dir bald per E-Mail zugestellt.</li></ol>
+<p>Hast du weitere Fragen, melde dich direkt bei {pws}:<br>{kontakt(p)}</p></div></div></div>
+</div>"""
+        else:
+            def liste(k):
+                return "".join(f'<div class="shop"><strong>{e(b["name"])}</strong><span class="km num">{b["km"]:.1f} km</span><span class="ad">{e(b.get("adresse", ""))}</span></div>'
+                               for b in betriebe.get(k, [])) or "<p>In der Nähe sind keine Betriebe erfasst.</p>"
+            handwerker = (f'<h2>Handwerker rund um {name}</h2><p>Offerten über unsere Partnerfirma gibt es hier noch nicht. Diese Betriebe kannst du direkt anfragen.</p>'
+                          + "".join(f'<details class="gewerk"><summary>{t}</summary><div class="shops">{liste(k)}</div></details>' for k, t in GEWERKE)
+                          + '<p class="note">Betriebe aus OpenStreetMap, nach Distanz sortiert. Die Liste ist nicht vollständig, wir haben die Betriebe nicht geprüft.</p>')
+            betriebe = {}
+            daten = json.dumps(json.loads(daten) | {"betriebe": {}}, ensure_ascii=False, separators=(",", ":")).replace("<", "\\u003c")
         inhalt = f"""<section class="view" data-tab="ueberblick">
 <div class="facts">{fakten}</div>
 {strom_block}
@@ -609,38 +670,7 @@ class Seite:
 </div>
 </section>
 <section class="view" data-tab="handwerker">
-<h2>Offerten von Handwerkern für {name}</h2>
-<p>Du wählst das Vorhaben und, wenn du willst, deine Wunschbetriebe. Unsere Partnerfirma holt die Offerten ein und schickt dir den Vergleich. Dir entstehen dadurch keine Mehrkosten.</p>
-<div class="steps" aria-hidden="true"><span data-s="1">1 Vorhaben</span><span data-s="2">2 Betriebe</span><span data-s="3">3 Anfrage</span></div>
-<div class="calc">
-<noscript>Für das Formular muss JavaScript eingeschaltet sein. Du kannst unsere Partnerfirma auch direkt anfragen: {kontakt(p)}</noscript>
-<div class="pane" data-p="1"><label for="gewerk" style="margin-top:0">Was steht an?</label><select class="field" id="gewerk">{optionen}</select>
-<div class="btns"><button class="btn" type="button" data-go="2">Betriebe anzeigen</button></div></div>
-<div class="pane" data-p="2"><p style="margin:0 0 4px"><strong id="g2"></strong> rund um {name}</p>
-<div id="mit"><p style="margin:0">Von welchen Betrieben möchtest du eine Offerte? Die Auswahl ist freiwillig.</p><div id="firms"></div><p class="note">Betriebe aus OpenStreetMap, nach Distanz sortiert. Die Liste ist nicht vollständig, wir haben die Betriebe nicht geprüft.</p></div>
-<p class="note" id="ohne">Für dieses Vorhaben sind in der Nähe noch keine Betriebe erfasst.</p>
-<label for="eigene">Eigene Handwerker (freiwillig)</label><textarea class="field" id="eigene" rows="2" maxlength="300" placeholder="Name und Ort, ein Betrieb pro Zeile"></textarea>
-<p class="mute cap">Nennst du keinen Betrieb, schlagen wir dir über unsere Partnerfirma passende Betriebe vor.</p>
-<div class="btns"><button class="btn ghost" type="button" data-go="1">Zurück</button><button class="btn" type="button" data-go="3">Weiter</button></div></div>
-<div class="pane" data-p="3"><p style="margin:0" id="sum"></p>
-<form id="lead"><div class="two">
-<div><label for="vname">Vorname und Name</label><input class="field" id="vname" autocomplete="name" required></div>
-<div><label for="tel">Telefon (freiwillig)</label><input class="field" id="tel" type="tel" autocomplete="tel"></div>
-<div><label for="strasse">Strasse und Nummer</label><input class="field" id="strasse" autocomplete="street-address" required></div>
-<div><label for="ort">PLZ und Ort</label><input class="field" id="ort" required value="{(g["plz"][0] + " ") if len(g["plz"]) == 1 else ""}{name}"></div></div>
-<label for="mail">E-Mail</label><input class="field" id="mail" type="email" autocomplete="email" required>
-<label for="vorhaben">Dein Vorhaben in zwei, drei Sätzen</label><textarea class="field" id="vorhaben" rows="3" maxlength="600"></textarea>
-<p class="note">Unsere Partnerfirma {firma} erhält deine Angaben und gibt sie an die angefragten Betriebe weiter, damit diese offerieren können. <a href="../datenschutz/">Datenschutz</a></p>
-<div class="btns"><button class="btn ghost" type="button" data-go="2">Zurück</button><button class="btn" type="submit">Offertanfrage schicken</button></div></form>
-<div id="fertig" tabindex="-1" hidden><h3>Noch auf «Senden» drücken</h3><p>Dein E-Mail-Programm öffnet sich mit der fertigen Anfrage. Sobald du dort auf «Senden» drückst, ist sie unterwegs.</p>
-<div class="btns"><a class="btn" id="senden" href="mailto:{e(p["mail"])}">E-Mail öffnen</a><button class="btn ghost" type="button" id="kopieren">Text kopieren</button></div>
-<p class="mute">Öffnet sich nichts? Kopiere den Text und schicke ihn an {e(p["mail"])}.</p>
-<details><summary>Text der Anfrage</summary><pre id="text"></pre></details>
-<div class="lvl"><h3>Dein Ansprechpartner: {firma}</h3>
-<p>{pws} ist die Partnerfirma von gemeindecheck.ch und bearbeitet deine Anfrage weiter. Dir entstehen dadurch keine Mehrkosten.</p>
-<ol class="ablauf"><li>{pws} fragt deine Wunschbetriebe an. Hast du keine genannt, schlägt {pws} passende Betriebe vor.</li><li>{pws} stellt die Offerten einander gegenüber.</li><li>Der Vergleich wird dir bald per E-Mail zugestellt.</li></ol>
-<p>Hast du weitere Fragen, melde dich direkt bei {pws}:<br>{kontakt(p)}</p></div></div></div>
-</div>
+{handwerker}
 <p class="mute cap">Für viele Vorhaben gibt es Beiträge. <a href="#foerdergelder">Fördergelder ansehen</a></p>
 </section>
 <section class="view" data-tab="foerdergelder">
@@ -649,7 +679,7 @@ class Seite:
 <div class="lvl"><h3>Bund</h3>{punkte(self.foerder["bund"])}</div>
 <div class="lvl"><h3>Gemeinde {name}</h3>{punkte(f_gem)}</div>
 <p class="note">{f["hinweis"]}</p>
-<div class="btns"><a class="btn" href="#handwerker">Offerten anfragen</a></div>
+<div class="btns"><a class="btn" href="#handwerker">{"Offerten anfragen" if offerten else "Handwerker in der Nähe"}</a></div>
 </section>
 <script type="application/json" id="seitendaten">{daten}</script>"""
         return self.rahmen(
@@ -663,15 +693,13 @@ class Seite:
             if k not in self.kantone:
                 return f"<li>{KANTONE[k]}</li>"
             n = len(self.kantone[k])
-            zusatz = "deutschsprachiger Teil, " if k in TEILWEISE - {"GR"} else ""
-            return f'<li><a href="{kanton_slug(k)}/">{KANTONE[k]}<small>{zusatz}{n} Gemeinde{"n" if n != 1 else ""}</small></a></li>'
+            return f'<li><a href="{kanton_slug(k)}/">{KANTONE[k]}<small>{n} Gemeinde{"n" if n != 1 else ""}</small></a></li>'
         kopf = ('<div class="start"><h1>Was kostet deine Gemeinde?</h1>'
                 '<p class="intro">Strompreis, Steuerfuss, Fördergelder und Handwerker auf einen Blick.</p>'
                 + suchfeld(" gross") + "</div>")
-        inhalt = ('<h2>Oder wähle deinen Kanton</h2><ul class="kantone">' + "".join(map(eintrag, KANTONE)) + "</ul>"
-                  f'<p class="mute cap">Erfasst sind {zahl(len(self.gem))} Gemeinden in der Deutschschweiz und im Kanton Jura. Für die grau geschriebenen Kantone gibt es noch keine Daten.</p>')
+        inhalt = ('<h2>Oder wähle deinen Kanton</h2><ul class="kantone">' + "".join(map(eintrag, KANTONE)) + "</ul>")
         return self.rahmen("gemeindecheck.ch: Strompreis, Steuerfuss und Fördergelder deiner Gemeinde",
-                           f"Gemeinde oder PLZ suchen und Strompreis, Fördergelder und Handwerker sehen. {zahl(len(self.gem))} Gemeinden in der Deutschschweiz und im Jura.",
+                           f"Gemeinde oder PLZ suchen und Strompreis, Fördergelder und Handwerker sehen. {zahl(len(self.gem))} Gemeinden in der ganzen Schweiz.",
                            "", kopf, inhalt, self.quellen({}), suche_oben=False)
 
     def kantonsseite(self, k):
@@ -683,9 +711,7 @@ class Seite:
             + "".join(f'<li><a href="../{g["slug"]}/">{e(g["name"])}</a></li>' for g in sorted(gs, key=lambda g: g["slug"])) + "</ul>"
             for b, gs in sorted(bezirke.items()))
         kopf = f'<p class="mute"><a href="../">Alle Kantone</a></p><h1>Kanton {name}</h1>'
-        teil = {"BE": " Der französischsprachige Berner Jura ist nicht erfasst.", "GR": " Die italienischsprachigen Täler sind nicht erfasst."}.get(
-            k, " Erfasst ist der deutschsprachige Teil." if k in TEILWEISE else "")
-        inhalt = (f'<p class="intro">Tippe auf deine Gemeinde. Kleine Gemeinden siehst du besser, wenn du näher zoomst.{teil}</p><div class="map kanton">{kantonskarte(k, self.gem)}</div>'
+        inhalt = (f'<p class="intro">Tippe auf deine Gemeinde. Kleine Gemeinden siehst du besser, wenn du näher zoomst.</p><div class="map kanton">{kantonskarte(k, self.gem)}</div>'
                   '<p class="mute cap">Gemeindegrenzen vereinfacht. Alle Gemeinden stehen auch in der Liste.</p>'
                   f'<h2>Alle {len(nummern)} Gemeinden</h2>' + listen)
         return self.rahmen(f"Kanton {name}: alle Gemeinden im Vergleich | gemeindecheck.ch",
@@ -695,8 +721,15 @@ class Seite:
     def datenschutz(self):
         p = self.konf["partner"]
         pws = e(p["kurz"])
+        messung, statistik = ", misst keine Besuche und bindet keine fremden Dienste ein", ""
+        if self.konf.get("zaehler"):
+            messung = " und erkennt keine einzelnen Personen"
+            statistik = """<h2>Statistik</h2>
+<p>Wir zählen, welche Seiten und Reiter aufgerufen werden und wie oft jemand eine Offertanfrage startet, dazu das Vorhaben und den Kanton. Die Zahlen nutzen wir, um die Webseite zu verbessern, und zeigen sie zusammengefasst auch Partnerfirmen.</p>
+<p>Dafür nutzen wir den Dienst <a href="https://www.goatcounter.com/help/privacy">GoatCounter</a>. Er arbeitet ohne Cookies und erhält beim Aufruf technische Daten wie die Seite, die Herkunft, den Browser und die Bildschirmgrösse. Die IP-Adresse wird nicht gespeichert. Namen, E-Mail-Adressen und deine Eingaben, zum Beispiel Lohn oder Miete, schicken wir nie mit.</p>
+"""
         return self.rahmen("Datenschutz | gemeindecheck.ch", "Wie gemeindecheck.ch mit Daten umgeht.", "datenschutz/", "<h1>Datenschutz</h1>",
-                           f"""<p>gemeindecheck.ch setzt keine Cookies, misst keine Besuche und bindet keine fremden Dienste ein. Verantwortlich für die Webseite ist der Betreiber gemäss <a href="../impressum/">Impressum</a>.</p>
+                           f"""<p>gemeindecheck.ch setzt keine Cookies{messung}. Verantwortlich für die Webseite ist der Betreiber gemäss <a href="../impressum/">Impressum</a>.</p>
 <h2>Offerten anfragen</h2>
 <p>Was du ins Formular eingibst, bleibt in deinem Browser, bis du die E-Mail selbst abschickst. gemeindecheck.ch speichert nichts davon.</p>
 <p>Die E-Mail geht an unsere Partnerfirma {e(p["name"])}. {pws} erhält deinen Namen, deine Kontaktdaten, die Adresse des Objekts, dein Vorhaben und deine Wunschbetriebe. {pws} braucht diese Angaben, um Offerten einzuholen und dir den Vergleich zu schicken, und gibt sie dafür an die angefragten Betriebe weiter.</p>
@@ -704,7 +737,7 @@ class Seite:
 <p>{kontakt(p)}</p>
 <h2>Wohnkosten</h2>
 <p>Was du im Wohnkosten-Vergleich eingibst, wird nur in deinem Browser gerechnet und nirgends gespeichert oder verschickt.</p>
-<h2>Aufruf der Webseite</h2>
+{statistik}<h2>Aufruf der Webseite</h2>
 <p>Die Seite liegt bei GitHub Pages. GitHub, Inc. (USA) speichert beim Aufruf technische Daten wie die IP-Adresse. Mehr dazu in der <a href="https://docs.github.com/de/site-policy/privacy-policies/github-general-privacy-statement">Datenschutzerklärung von GitHub</a>.</p>
 <p>Links zu anderen Seiten, zum Beispiel OpenStreetMap, führen zu Anbietern mit eigenen Regeln.</p>""", indexieren=False)
 
@@ -757,7 +790,7 @@ def pruefe():
         ids = re.findall(r'\sid="([^"]+)"', text)
         fehler += [f"{datei}: doppelte id {i}" for i in {i for i in ids if ids.count(i) > 1}]
         for ziel in re.findall(r'(?:href|src)="([^"#:]+)"', text):
-            p = (datei.parent / ziel).resolve()
+            p = (datei.parent / ziel.split("?")[0]).resolve()
             if not (p / "index.html" if p.is_dir() else p).exists():
                 fehler.append(f"{datei}: Link {ziel} fehlt")
         if re.search(r">(None|nan)<", text):

@@ -52,6 +52,12 @@
    "H2": 28.958,
    "H1": 32.143
   },
+  "GE": {
+   "H7": 21.618,
+   "H4": 24.432,
+   "H1": 28.218,
+   "H2": 26.118
+  },
   "GL": {
    "H4": 26.55,
    "H1": 31.625,
@@ -75,6 +81,12 @@
    "H4": 24.717,
    "H2": 26.15,
    "H1": 28.288
+  },
+  "NE": {
+   "H4": 28.657,
+   "H2": 31.4205,
+   "H1": 34.999,
+   "H7": 24.7175
   },
   "NW": {
    "H1": 28.738,
@@ -118,11 +130,23 @@
    "H1": 37.198,
    "H4": 28.343
   },
+  "TI": {
+   "H1": 31.32,
+   "H7": 23.285,
+   "H4": 25.911,
+   "H2": 28.044
+  },
   "UR": {
    "H1": 32.705,
    "H4": 24.088,
    "H2": 27.9,
    "H7": 21.519
+  },
+  "VD": {
+   "H2": 31.47,
+   "H1": 34.246,
+   "H4": 29.086,
+   "H7": 26.308
   },
   "VS": {
    "H7": 23.372,
@@ -2754,6 +2778,18 @@
     "vorjahr": 29.536
    }
   ],
+  "372": [
+   {
+    "name": "BKW Energie AG",
+    "preis": {
+     "H1": 34.493,
+     "H2": 29.52,
+     "H4": 25.591,
+     "H7": 21.17
+    },
+    "vorjahr": 27.696
+   }
+  ],
   "381": [
    {
     "name": "Regio Energie Solothurn",
@@ -3151,6 +3187,208 @@
    }
   ],
   "424": [
+   {
+    "name": "BKW Energie AG",
+    "preis": {
+     "H1": 34.493,
+     "H2": 29.52,
+     "H4": 25.591,
+     "H7": 21.17
+    },
+    "vorjahr": 27.696
+   }
+  ],
+  "431": [
+   {
+    "name": "BKW Energie AG",
+    "preis": {
+     "H1": 34.493,
+     "H2": 29.52,
+     "H4": 25.591,
+     "H7": 21.17
+    },
+    "vorjahr": 27.696
+   }
+  ],
+  "432": [
+   {
+    "name": "Société des Forces Électriques de La Goule SA",
+    "preis": {
+     "H1": 37.012,
+     "H2": 32.04,
+     "H4": 28.111,
+     "H7": 23.469
+    },
+    "vorjahr": 30.127
+   }
+  ],
+  "433": [
+   {
+    "name": "Société des Forces Électriques de La Goule SA",
+    "preis": {
+     "H1": 37.212,
+     "H2": 32.24,
+     "H4": 28.311,
+     "H7": 23.669
+    },
+    "vorjahr": 30.327
+   }
+  ],
+  "434": [
+   {
+    "name": "Société des Forces Électriques de La Goule SA",
+    "preis": {
+     "H1": 37.112,
+     "H2": 32.14,
+     "H4": 28.211,
+     "H7": 23.569
+    },
+    "vorjahr": 30.227
+   }
+  ],
+  "435": [
+   {
+    "name": "Société des Forces Électriques de La Goule SA",
+    "preis": {
+     "H1": 36.812,
+     "H2": 31.84,
+     "H4": 27.911,
+     "H7": 23.269
+    },
+    "vorjahr": 29.927
+   }
+  ],
+  "437": [
+   {
+    "name": "Société des Forces Électriques de La Goule SA",
+    "preis": {
+     "H1": 37.012,
+     "H2": 32.04,
+     "H4": 28.111,
+     "H7": 23.469
+    },
+    "vorjahr": 30.127
+   }
+  ],
+  "438": [
+   {
+    "name": "BKW Energie AG",
+    "preis": {
+     "H1": 34.493,
+     "H2": 29.52,
+     "H4": 25.591,
+     "H7": 21.17
+    },
+    "vorjahr": 27.696
+   }
+  ],
+  "441": [
+   {
+    "name": "Société des Forces Électriques de La Goule SA",
+    "preis": {
+     "H1": 37.012,
+     "H2": 32.04,
+     "H4": 28.111,
+     "H7": 23.469
+    },
+    "vorjahr": 30.127
+   }
+  ],
+  "442": [
+   {
+    "name": "BKW Energie AG",
+    "preis": {
+     "H1": 34.493,
+     "H2": 29.52,
+     "H4": 25.591,
+     "H7": 21.17
+    },
+    "vorjahr": 27.696
+   }
+  ],
+  "443": [
+   {
+    "name": "Société des Forces Électriques de La Goule SA",
+    "preis": {
+     "H1": 37.412,
+     "H2": 32.44,
+     "H4": 28.511,
+     "H7": 23.869
+    },
+    "vorjahr": 30.547
+   },
+   {
+    "name": "Commune de Saint-Imier",
+    "preis": {
+     "H1": 43.43,
+     "H2": 38.322,
+     "H4": 33.626,
+     "H7": 30.289
+    },
+    "vorjahr": 34.586
+   }
+  ],
+  "444": [
+   {
+    "name": "BKW Energie AG",
+    "preis": {
+     "H1": 34.493,
+     "H2": 29.52,
+     "H4": 25.591,
+     "H7": 21.17
+    },
+    "vorjahr": 27.696
+   }
+  ],
+  "445": [
+   {
+    "name": "Société des Forces Électriques de La Goule SA",
+    "preis": {
+     "H1": 37.112,
+     "H2": 32.14,
+     "H4": 28.211,
+     "H7": 23.569
+    },
+    "vorjahr": 30.227
+   }
+  ],
+  "446": [
+   {
+    "name": "Commune de Tramelan, électricité",
+    "preis": {
+     "H1": 36.88,
+     "H2": 33.155,
+     "H4": 30.34,
+     "H7": 25.735
+    },
+    "vorjahr": 31.3
+   }
+  ],
+  "448": [
+   {
+    "name": "Société des Forces Électriques de La Goule SA",
+    "preis": {
+     "H1": 37.012,
+     "H2": 32.04,
+     "H4": 28.111,
+     "H7": 23.469
+    },
+    "vorjahr": 30.127
+   }
+  ],
+  "449": [
+   {
+    "name": "BKW Energie AG",
+    "preis": {
+     "H1": 34.493,
+     "H2": 29.52,
+     "H4": 25.591,
+     "H7": 21.17
+    },
+    "vorjahr": 27.696
+   }
+  ],
+  "450": [
    {
     "name": "BKW Energie AG",
     "preis": {
@@ -4288,6 +4526,278 @@
      "H7": 21.17
     },
     "vorjahr": 27.696
+   }
+  ],
+  "681": [
+   {
+    "name": "BKW Energie AG",
+    "preis": {
+     "H1": 34.493,
+     "H2": 29.52,
+     "H4": 25.591,
+     "H7": 21.17
+    },
+    "vorjahr": 27.696
+   }
+  ],
+  "683": [
+   {
+    "name": "BKW Energie AG",
+    "preis": {
+     "H1": 34.493,
+     "H2": 29.52,
+     "H4": 25.591,
+     "H7": 21.17
+    },
+    "vorjahr": 27.696
+   }
+  ],
+  "687": [
+   {
+    "name": "BKW Energie AG",
+    "preis": {
+     "H1": 34.493,
+     "H2": 29.52,
+     "H4": 25.591,
+     "H7": 21.17
+    },
+    "vorjahr": 27.696
+   }
+  ],
+  "690": [
+   {
+    "name": "BKW Energie AG",
+    "preis": {
+     "H1": 34.493,
+     "H2": 29.52,
+     "H4": 25.591,
+     "H7": 21.17
+    },
+    "vorjahr": 27.696
+   }
+  ],
+  "691": [
+   {
+    "name": "BKW Energie AG",
+    "preis": {
+     "H1": 34.493,
+     "H2": 29.52,
+     "H4": 25.591,
+     "H7": 21.17
+    },
+    "vorjahr": 27.696
+   }
+  ],
+  "692": [
+   {
+    "name": "BKW Energie AG",
+    "preis": {
+     "H1": 34.493,
+     "H2": 29.52,
+     "H4": 25.591,
+     "H7": 21.17
+    },
+    "vorjahr": 27.696
+   }
+  ],
+  "694": [
+   {
+    "name": "BKW Energie AG",
+    "preis": {
+     "H1": 34.493,
+     "H2": 29.52,
+     "H4": 25.591,
+     "H7": 21.17
+    },
+    "vorjahr": 27.696
+   }
+  ],
+  "696": [
+   {
+    "name": "BKW Energie AG",
+    "preis": {
+     "H1": 34.493,
+     "H2": 29.52,
+     "H4": 25.591,
+     "H7": 21.17
+    },
+    "vorjahr": 27.696
+   }
+  ],
+  "701": [
+   {
+    "name": "BKW Energie AG",
+    "preis": {
+     "H1": 32.993,
+     "H2": 28.02,
+     "H4": 24.091,
+     "H7": 20.324
+    },
+    "vorjahr": 26.196
+   }
+  ],
+  "704": [
+   {
+    "name": "BKW Energie AG",
+    "preis": {
+     "H1": 34.493,
+     "H2": 29.52,
+     "H4": 25.591,
+     "H7": 21.17
+    },
+    "vorjahr": 27.696
+   }
+  ],
+  "706": [
+   {
+    "name": "BKW Energie AG",
+    "preis": {
+     "H1": 34.493,
+     "H2": 29.52,
+     "H4": 25.591,
+     "H7": 21.17
+    },
+    "vorjahr": 27.696
+   }
+  ],
+  "708": [
+   {
+    "name": "BKW Energie AG",
+    "preis": {
+     "H1": 34.493,
+     "H2": 29.52,
+     "H4": 25.591,
+     "H7": 21.17
+    },
+    "vorjahr": 27.696
+   }
+  ],
+  "709": [
+   {
+    "name": "BKW Energie AG",
+    "preis": {
+     "H1": 34.493,
+     "H2": 29.52,
+     "H4": 25.591,
+     "H7": 21.824
+    },
+    "vorjahr": 27.696
+   }
+  ],
+  "711": [
+   {
+    "name": "BKW Energie AG",
+    "preis": {
+     "H1": 34.493,
+     "H2": 29.52,
+     "H4": 25.591,
+     "H7": 21.17
+    },
+    "vorjahr": 27.696
+   }
+  ],
+  "713": [
+   {
+    "name": "BKW Energie AG",
+    "preis": {
+     "H1": 34.493,
+     "H2": 29.52,
+     "H4": 25.591,
+     "H7": 21.17
+    },
+    "vorjahr": 27.696
+   }
+  ],
+  "715": [
+   {
+    "name": "BKW Energie AG",
+    "preis": {
+     "H1": 34.493,
+     "H2": 29.52,
+     "H4": 25.591,
+     "H7": 21.17
+    },
+    "vorjahr": 27.696
+   }
+  ],
+  "716": [
+   {
+    "name": "BKW Energie AG",
+    "preis": {
+     "H1": 34.493,
+     "H2": 29.52,
+     "H4": 25.591,
+     "H7": 21.17
+    },
+    "vorjahr": 27.696
+   }
+  ],
+  "717": [
+   {
+    "name": "BKW Energie AG",
+    "preis": {
+     "H1": 34.493,
+     "H2": 29.52,
+     "H4": 25.591,
+     "H7": 21.17
+    },
+    "vorjahr": 27.696
+   }
+  ],
+  "723": [
+   {
+    "name": "Municipalité de La Neuveville",
+    "preis": {
+     "H1": 35.882,
+     "H2": 32.98,
+     "H4": 31.784,
+     "H7": 28.097
+    },
+    "vorjahr": 32.444
+   }
+  ],
+  "724": [
+   {
+    "name": "BKW Energie AG",
+    "preis": {
+     "H1": 32.993,
+     "H2": 28.02,
+     "H4": 24.091,
+     "H7": 20.324
+    },
+    "vorjahr": 26.196
+   },
+   {
+    "name": "Commune de Nods, Electricité",
+    "preis": {
+     "H1": 39.15,
+     "H2": 35.37,
+     "H4": 33.991,
+     "H7": 28.359
+    },
+    "vorjahr": 34.951
+   }
+  ],
+  "726": [
+   {
+    "name": "BKW Energie AG",
+    "preis": {
+     "H1": 34.493,
+     "H2": 29.52,
+     "H4": 25.591,
+     "H7": 21.17
+    },
+    "vorjahr": 27.696
+   },
+   {
+    "name": "Commune Mixte de Lamboing, Service Electricité",
+    "preis": {
+     "H1": 40.47,
+     "H2": 36.69,
+     "H4": 33.247,
+     "H7": 30.398
+    },
+    "vorjahr": 34.207
    }
   ],
   "731": [
@@ -7898,7 +8408,1013 @@
     "vorjahr": 21.883
    }
   ],
+  "2008": [
+   {
+    "name": "Groupe E SA",
+    "preis": {
+     "H1": 32.143,
+     "H2": 28.958,
+     "H4": 26.481,
+     "H7": 22.909
+    },
+    "vorjahr": 27.279
+   }
+  ],
+  "2011": [
+   {
+    "name": "Groupe E SA",
+    "preis": {
+     "H1": 32.143,
+     "H2": 28.958,
+     "H4": 26.481,
+     "H7": 22.909
+    },
+    "vorjahr": 27.279
+   }
+  ],
+  "2022": [
+   {
+    "name": "Groupe E SA",
+    "preis": {
+     "H1": 32.143,
+     "H2": 28.958,
+     "H4": 26.481,
+     "H7": 22.909
+    },
+    "vorjahr": 27.279
+   }
+  ],
+  "2025": [
+   {
+    "name": "Groupe E SA",
+    "preis": {
+     "H1": 32.143,
+     "H2": 28.958,
+     "H4": 26.481,
+     "H7": 22.909
+    },
+    "vorjahr": 27.279
+   }
+  ],
+  "2029": [
+   {
+    "name": "Groupe E SA",
+    "preis": {
+     "H1": 32.143,
+     "H2": 28.958,
+     "H4": 26.481,
+     "H7": 22.909
+    },
+    "vorjahr": 27.279
+   }
+  ],
+  "2035": [
+   {
+    "name": "Groupe E SA",
+    "preis": {
+     "H1": 32.143,
+     "H2": 28.958,
+     "H4": 26.481,
+     "H7": 22.909
+    },
+    "vorjahr": 27.279
+   }
+  ],
+  "2038": [
+   {
+    "name": "Romande Energie SA",
+    "preis": {
+     "H1": 32.422,
+     "H2": 29.646,
+     "H4": 27.262,
+     "H7": 24.684
+    },
+    "vorjahr": 28.692
+   }
+  ],
+  "2041": [
+   {
+    "name": "Groupe E SA",
+    "preis": {
+     "H1": 32.143,
+     "H2": 28.958,
+     "H4": 26.481,
+     "H7": 22.909
+    },
+    "vorjahr": 27.279
+   }
+  ],
+  "2043": [
+   {
+    "name": "Groupe E SA",
+    "preis": {
+     "H1": 32.143,
+     "H2": 28.958,
+     "H4": 26.481,
+     "H7": 22.909
+    },
+    "vorjahr": 27.279
+   }
+  ],
+  "2044": [
+   {
+    "name": "Groupe E SA",
+    "preis": {
+     "H1": 32.143,
+     "H2": 28.958,
+     "H4": 26.481,
+     "H7": 22.909
+    },
+    "vorjahr": 27.279
+   }
+  ],
+  "2045": [
+   {
+    "name": "Groupe E SA",
+    "preis": {
+     "H1": 32.143,
+     "H2": 28.958,
+     "H4": 26.481,
+     "H7": 22.909
+    },
+    "vorjahr": 27.279
+   }
+  ],
+  "2050": [
+   {
+    "name": "Groupe E SA",
+    "preis": {
+     "H1": 32.143,
+     "H2": 28.958,
+     "H4": 26.481,
+     "H7": 22.909
+    },
+    "vorjahr": 27.279
+   }
+  ],
+  "2051": [
+   {
+    "name": "Groupe E SA",
+    "preis": {
+     "H1": 32.143,
+     "H2": 28.958,
+     "H4": 26.481,
+     "H7": 22.909
+    },
+    "vorjahr": 27.279
+   }
+  ],
+  "2053": [
+   {
+    "name": "Groupe E SA",
+    "preis": {
+     "H1": 32.143,
+     "H2": 28.958,
+     "H4": 26.481,
+     "H7": 22.909
+    },
+    "vorjahr": 27.279
+   }
+  ],
+  "2054": [
+   {
+    "name": "Groupe E SA",
+    "preis": {
+     "H1": 32.143,
+     "H2": 28.958,
+     "H4": 26.481,
+     "H7": 22.909
+    },
+    "vorjahr": 27.279
+   }
+  ],
+  "2055": [
+   {
+    "name": "Groupe E SA",
+    "preis": {
+     "H1": 32.143,
+     "H2": 28.958,
+     "H4": 26.481,
+     "H7": 22.909
+    },
+    "vorjahr": 27.279
+   }
+  ],
+  "2056": [
+   {
+    "name": "Groupe E SA",
+    "preis": {
+     "H1": 32.143,
+     "H2": 28.958,
+     "H4": 26.481,
+     "H7": 22.909
+    },
+    "vorjahr": null
+   }
+  ],
+  "2063": [
+   {
+    "name": "Groupe E SA",
+    "preis": {
+     "H1": 32.143,
+     "H2": 28.958,
+     "H4": 26.481,
+     "H7": 22.909
+    },
+    "vorjahr": 27.279
+   }
+  ],
+  "2067": [
+   {
+    "name": "Groupe E SA",
+    "preis": {
+     "H1": 32.143,
+     "H2": 28.958,
+     "H4": 26.481,
+     "H7": 22.909
+    },
+    "vorjahr": 27.279
+   }
+  ],
+  "2068": [
+   {
+    "name": "Groupe E SA",
+    "preis": {
+     "H1": 32.143,
+     "H2": 28.958,
+     "H4": 26.481,
+     "H7": 22.909
+    },
+    "vorjahr": 27.279
+   }
+  ],
+  "2079": [
+   {
+    "name": "Groupe E SA",
+    "preis": {
+     "H1": 32.143,
+     "H2": 28.958,
+     "H4": 26.481,
+     "H7": 22.909
+    },
+    "vorjahr": 27.279
+   }
+  ],
+  "2086": [
+   {
+    "name": "Groupe E SA",
+    "preis": {
+     "H1": 32.143,
+     "H2": 28.958,
+     "H4": 26.481,
+     "H7": 22.909
+    },
+    "vorjahr": 27.279
+   }
+  ],
+  "2087": [
+   {
+    "name": "Groupe E SA",
+    "preis": {
+     "H1": 32.143,
+     "H2": 28.958,
+     "H4": 26.481,
+     "H7": 22.909
+    },
+    "vorjahr": 27.279
+   }
+  ],
+  "2096": [
+   {
+    "name": "Groupe E SA",
+    "preis": {
+     "H1": 32.143,
+     "H2": 28.958,
+     "H4": 26.481,
+     "H7": 22.909
+    },
+    "vorjahr": 27.279
+   }
+  ],
+  "2097": [
+   {
+    "name": "Groupe E SA",
+    "preis": {
+     "H1": 32.143,
+     "H2": 28.958,
+     "H4": 26.481,
+     "H7": 22.909
+    },
+    "vorjahr": 27.279
+   }
+  ],
+  "2099": [
+   {
+    "name": "Groupe E SA",
+    "preis": {
+     "H1": 32.143,
+     "H2": 28.958,
+     "H4": 26.481,
+     "H7": 22.909
+    },
+    "vorjahr": 27.279
+   }
+  ],
+  "2102": [
+   {
+    "name": "Groupe E SA",
+    "preis": {
+     "H1": 32.143,
+     "H2": 28.958,
+     "H4": 26.481,
+     "H7": 22.909
+    },
+    "vorjahr": 27.279
+   }
+  ],
+  "2113": [
+   {
+    "name": "Groupe E SA",
+    "preis": {
+     "H1": 32.143,
+     "H2": 28.958,
+     "H4": 26.481,
+     "H7": 22.909
+    },
+    "vorjahr": 27.279
+   }
+  ],
+  "2114": [
+   {
+    "name": "Groupe E SA",
+    "preis": {
+     "H1": 32.143,
+     "H2": 28.958,
+     "H4": 26.481,
+     "H7": 22.909
+    },
+    "vorjahr": 27.279
+   }
+  ],
+  "2115": [
+   {
+    "name": "Groupe E SA",
+    "preis": {
+     "H1": 32.143,
+     "H2": 28.958,
+     "H4": 26.481,
+     "H7": 22.909
+    },
+    "vorjahr": 27.279
+   }
+  ],
+  "2117": [
+   {
+    "name": "Groupe E SA",
+    "preis": {
+     "H1": 32.143,
+     "H2": 28.958,
+     "H4": 26.481,
+     "H7": 22.909
+    },
+    "vorjahr": 27.279
+   }
+  ],
+  "2121": [
+   {
+    "name": "Groupe E SA",
+    "preis": {
+     "H1": 32.143,
+     "H2": 28.958,
+     "H4": 26.481,
+     "H7": 22.909
+    },
+    "vorjahr": 27.279
+   }
+  ],
+  "2122": [
+   {
+    "name": "Groupe E SA",
+    "preis": {
+     "H1": 32.143,
+     "H2": 28.958,
+     "H4": 26.481,
+     "H7": 22.909
+    },
+    "vorjahr": 27.279
+   }
+  ],
+  "2123": [
+   {
+    "name": "Gruyère Energie S.A.",
+    "preis": {
+     "H1": 34.635,
+     "H2": 31.132,
+     "H4": 27.784,
+     "H7": 23.484
+    },
+    "vorjahr": 28.649
+   }
+  ],
+  "2124": [
+   {
+    "name": "Groupe E SA",
+    "preis": {
+     "H1": 32.143,
+     "H2": 28.958,
+     "H4": 26.481,
+     "H7": 22.909
+    },
+    "vorjahr": 27.279
+   }
+  ],
+  "2125": [
+   {
+    "name": "Groupe E SA",
+    "preis": {
+     "H1": 32.143,
+     "H2": 28.958,
+     "H4": 26.481,
+     "H7": 22.909
+    },
+    "vorjahr": 27.279
+   },
+   {
+    "name": "Gruyère Energie S.A.",
+    "preis": {
+     "H1": 33.692,
+     "H2": 30.336,
+     "H4": 27.131,
+     "H7": 23.007
+    },
+    "vorjahr": 27.992
+   }
+  ],
+  "2128": [
+   {
+    "name": "Gruyère Energie S.A.",
+    "preis": {
+     "H1": 34.635,
+     "H2": 31.132,
+     "H4": 27.784,
+     "H7": 23.484
+    },
+    "vorjahr": 28.649
+   }
+  ],
+  "2129": [
+   {
+    "name": "Gruyère Energie S.A.",
+    "preis": {
+     "H1": 34.635,
+     "H2": 31.132,
+     "H4": 27.784,
+     "H7": 23.484
+    },
+    "vorjahr": 28.649
+   }
+  ],
+  "2130": [
+   {
+    "name": "Gruyère Energie S.A.",
+    "preis": {
+     "H1": 34.635,
+     "H2": 31.132,
+     "H4": 27.784,
+     "H7": 23.484
+    },
+    "vorjahr": 28.649
+   }
+  ],
+  "2131": [
+   {
+    "name": "Gruyère Energie S.A.",
+    "preis": {
+     "H1": 34.635,
+     "H2": 31.132,
+     "H4": 27.784,
+     "H7": 23.484
+    },
+    "vorjahr": 28.649
+   }
+  ],
+  "2134": [
+   {
+    "name": "Groupe E SA",
+    "preis": {
+     "H1": 32.143,
+     "H2": 28.958,
+     "H4": 26.481,
+     "H7": 22.909
+    },
+    "vorjahr": 27.279
+   }
+  ],
+  "2135": [
+   {
+    "name": "Groupe E SA",
+    "preis": {
+     "H1": 32.143,
+     "H2": 28.958,
+     "H4": 26.481,
+     "H7": 22.909
+    },
+    "vorjahr": 27.279
+   }
+  ],
+  "2137": [
+   {
+    "name": "Groupe E SA",
+    "preis": {
+     "H1": 32.143,
+     "H2": 28.958,
+     "H4": 26.481,
+     "H7": 22.909
+    },
+    "vorjahr": 27.279
+   }
+  ],
   "2138": [
+   {
+    "name": "Groupe E SA",
+    "preis": {
+     "H1": 32.143,
+     "H2": 28.958,
+     "H4": 26.481,
+     "H7": 22.909
+    },
+    "vorjahr": 27.279
+   }
+  ],
+  "2140": [
+   {
+    "name": "Groupe E SA",
+    "preis": {
+     "H1": 32.143,
+     "H2": 28.958,
+     "H4": 26.481,
+     "H7": 22.909
+    },
+    "vorjahr": 27.279
+   }
+  ],
+  "2143": [
+   {
+    "name": "Gruyère Energie S.A.",
+    "preis": {
+     "H1": 34.635,
+     "H2": 31.132,
+     "H4": 27.784,
+     "H7": 23.484
+    },
+    "vorjahr": 28.649
+   }
+  ],
+  "2145": [
+   {
+    "name": "Groupe E SA",
+    "preis": {
+     "H1": 32.143,
+     "H2": 28.958,
+     "H4": 26.481,
+     "H7": 22.909
+    },
+    "vorjahr": 27.279
+   }
+  ],
+  "2147": [
+   {
+    "name": "Groupe E SA",
+    "preis": {
+     "H1": 32.143,
+     "H2": 28.958,
+     "H4": 26.481,
+     "H7": 22.909
+    },
+    "vorjahr": 27.279
+   }
+  ],
+  "2148": [
+   {
+    "name": "Gruyère Energie S.A.",
+    "preis": {
+     "H1": 34.635,
+     "H2": 31.132,
+     "H4": 27.784,
+     "H7": 23.484
+    },
+    "vorjahr": 28.649
+   }
+  ],
+  "2149": [
+   {
+    "name": "Groupe E SA",
+    "preis": {
+     "H1": 32.143,
+     "H2": 28.958,
+     "H4": 26.481,
+     "H7": 22.909
+    },
+    "vorjahr": 27.279
+   }
+  ],
+  "2152": [
+   {
+    "name": "Groupe E SA",
+    "preis": {
+     "H1": 32.143,
+     "H2": 28.958,
+     "H4": 26.481,
+     "H7": 22.909
+    },
+    "vorjahr": 27.279
+   }
+  ],
+  "2153": [
+   {
+    "name": "Groupe E SA",
+    "preis": {
+     "H1": 32.143,
+     "H2": 28.958,
+     "H4": 26.481,
+     "H7": 22.909
+    },
+    "vorjahr": 27.279
+   }
+  ],
+  "2155": [
+   {
+    "name": "Groupe E SA",
+    "preis": {
+     "H1": 32.143,
+     "H2": 28.958,
+     "H4": 26.481,
+     "H7": 22.909
+    },
+    "vorjahr": 27.279
+   }
+  ],
+  "2160": [
+   {
+    "name": "Groupe E SA",
+    "preis": {
+     "H1": 32.143,
+     "H2": 28.958,
+     "H4": 26.481,
+     "H7": 22.909
+    },
+    "vorjahr": 27.279
+   }
+  ],
+  "2162": [
+   {
+    "name": "Groupe E SA",
+    "preis": {
+     "H1": 32.143,
+     "H2": 28.958,
+     "H4": 26.481,
+     "H7": 22.909
+    },
+    "vorjahr": 27.279
+   }
+  ],
+  "2163": [
+   {
+    "name": "Gruyère Energie S.A.",
+    "preis": {
+     "H1": 34.635,
+     "H2": 31.132,
+     "H4": 27.784,
+     "H7": 23.484
+    },
+    "vorjahr": 28.649
+   }
+  ],
+  "2173": [
+   {
+    "name": "Groupe E SA",
+    "preis": {
+     "H1": 32.143,
+     "H2": 28.958,
+     "H4": 26.481,
+     "H7": 22.909
+    },
+    "vorjahr": 27.279
+   }
+  ],
+  "2174": [
+   {
+    "name": "Groupe E SA",
+    "preis": {
+     "H1": 32.143,
+     "H2": 28.958,
+     "H4": 26.481,
+     "H7": 22.909
+    },
+    "vorjahr": 27.279
+   }
+  ],
+  "2175": [
+   {
+    "name": "Groupe E SA",
+    "preis": {
+     "H1": 32.143,
+     "H2": 28.958,
+     "H4": 26.481,
+     "H7": 22.909
+    },
+    "vorjahr": 27.279
+   }
+  ],
+  "2177": [
+   {
+    "name": "Groupe E SA",
+    "preis": {
+     "H1": 32.143,
+     "H2": 28.958,
+     "H4": 26.481,
+     "H7": 22.909
+    },
+    "vorjahr": 27.279
+   }
+  ],
+  "2183": [
+   {
+    "name": "Groupe E SA",
+    "preis": {
+     "H1": 32.143,
+     "H2": 28.958,
+     "H4": 26.481,
+     "H7": 22.909
+    },
+    "vorjahr": 27.279
+   }
+  ],
+  "2186": [
+   {
+    "name": "Groupe E SA",
+    "preis": {
+     "H1": 32.143,
+     "H2": 28.958,
+     "H4": 26.481,
+     "H7": 22.909
+    },
+    "vorjahr": 27.279
+   }
+  ],
+  "2194": [
+   {
+    "name": "Groupe E SA",
+    "preis": {
+     "H1": 32.143,
+     "H2": 28.958,
+     "H4": 26.481,
+     "H7": 22.909
+    },
+    "vorjahr": 27.279
+   }
+  ],
+  "2196": [
+   {
+    "name": "Groupe E SA",
+    "preis": {
+     "H1": 32.143,
+     "H2": 28.958,
+     "H4": 26.481,
+     "H7": 22.909
+    },
+    "vorjahr": 27.279
+   }
+  ],
+  "2197": [
+   {
+    "name": "Groupe E SA",
+    "preis": {
+     "H1": 32.143,
+     "H2": 28.958,
+     "H4": 26.481,
+     "H7": 22.909
+    },
+    "vorjahr": 27.279
+   }
+  ],
+  "2198": [
+   {
+    "name": "Groupe E SA",
+    "preis": {
+     "H1": 32.143,
+     "H2": 28.958,
+     "H4": 26.481,
+     "H7": 22.909
+    },
+    "vorjahr": 27.279
+   }
+  ],
+  "2206": [
+   {
+    "name": "Groupe E SA",
+    "preis": {
+     "H1": 32.143,
+     "H2": 28.958,
+     "H4": 26.481,
+     "H7": 22.909
+    },
+    "vorjahr": 27.279
+   }
+  ],
+  "2208": [
+   {
+    "name": "Groupe E SA",
+    "preis": {
+     "H1": 32.143,
+     "H2": 28.958,
+     "H4": 26.481,
+     "H7": 22.909
+    },
+    "vorjahr": 27.279
+   }
+  ],
+  "2211": [
+   {
+    "name": "Groupe E SA",
+    "preis": {
+     "H1": 32.143,
+     "H2": 28.958,
+     "H4": 26.481,
+     "H7": 22.909
+    },
+    "vorjahr": 27.279
+   }
+  ],
+  "2216": [
+   {
+    "name": "Groupe E SA",
+    "preis": {
+     "H1": 32.143,
+     "H2": 28.958,
+     "H4": 26.481,
+     "H7": 22.909
+    },
+    "vorjahr": 27.279
+   }
+  ],
+  "2220": [
+   {
+    "name": "Groupe E SA",
+    "preis": {
+     "H1": 32.143,
+     "H2": 28.958,
+     "H4": 26.481,
+     "H7": 22.909
+    },
+    "vorjahr": 27.279
+   }
+  ],
+  "2226": [
+   {
+    "name": "Groupe E SA",
+    "preis": {
+     "H1": 32.143,
+     "H2": 28.958,
+     "H4": 26.481,
+     "H7": 22.909
+    },
+    "vorjahr": 27.279
+   }
+  ],
+  "2228": [
+   {
+    "name": "Groupe E SA",
+    "preis": {
+     "H1": 32.143,
+     "H2": 28.958,
+     "H4": 26.481,
+     "H7": 22.909
+    },
+    "vorjahr": 27.279
+   }
+  ],
+  "2230": [
+   {
+    "name": "Groupe E SA",
+    "preis": {
+     "H1": 32.143,
+     "H2": 28.958,
+     "H4": 26.481,
+     "H7": 22.909
+    },
+    "vorjahr": 27.279
+   }
+  ],
+  "2233": [
+   {
+    "name": "Groupe E SA",
+    "preis": {
+     "H1": 32.143,
+     "H2": 28.958,
+     "H4": 26.481,
+     "H7": 22.909
+    },
+    "vorjahr": 27.279
+   }
+  ],
+  "2234": [
+   {
+    "name": "Groupe E SA",
+    "preis": {
+     "H1": 32.143,
+     "H2": 28.958,
+     "H4": 26.481,
+     "H7": 22.909
+    },
+    "vorjahr": 27.279
+   }
+  ],
+  "2235": [
+   {
+    "name": "Groupe E SA",
+    "preis": {
+     "H1": 32.143,
+     "H2": 28.958,
+     "H4": 26.481,
+     "H7": 22.909
+    },
+    "vorjahr": 27.279
+   }
+  ],
+  "2236": [
+   {
+    "name": "Groupe E SA",
+    "preis": {
+     "H1": 32.143,
+     "H2": 28.958,
+     "H4": 26.481,
+     "H7": 22.909
+    },
+    "vorjahr": 27.279
+   }
+  ],
+  "2237": [
+   {
+    "name": "Groupe E SA",
+    "preis": {
+     "H1": 32.143,
+     "H2": 28.958,
+     "H4": 26.481,
+     "H7": 22.909
+    },
+    "vorjahr": 27.279
+   }
+  ],
+  "2238": [
+   {
+    "name": "Groupe E SA",
+    "preis": {
+     "H1": 32.143,
+     "H2": 28.958,
+     "H4": 26.481,
+     "H7": 22.909
+    },
+    "vorjahr": 27.279
+   }
+  ],
+  "2239": [
+   {
+    "name": "Groupe E SA",
+    "preis": {
+     "H1": 32.143,
+     "H2": 28.958,
+     "H4": 26.481,
+     "H7": 22.909
+    },
+    "vorjahr": 27.279
+   }
+  ],
+  "2250": [
+   {
+    "name": "Groupe E SA",
+    "preis": {
+     "H1": 32.143,
+     "H2": 28.958,
+     "H4": 26.481,
+     "H7": 22.909
+    },
+    "vorjahr": 27.279
+   }
+  ],
+  "2254": [
+   {
+    "name": "Groupe E SA",
+    "preis": {
+     "H1": 32.143,
+     "H2": 28.958,
+     "H4": 26.481,
+     "H7": 22.909
+    },
+    "vorjahr": 27.279
+   }
+  ],
+  "2257": [
    {
     "name": "Groupe E SA",
     "preis": {
@@ -7982,6 +9498,18 @@
     "vorjahr": 26.385
    }
   ],
+  "2272": [
+   {
+    "name": "Groupe E SA",
+    "preis": {
+     "H1": 32.143,
+     "H2": 28.958,
+     "H4": 26.481,
+     "H7": 22.909
+    },
+    "vorjahr": 27.279
+   }
+  ],
   "2274": [
    {
     "name": "Industrielle Betriebe Murten",
@@ -8017,6 +9545,18 @@
    }
   ],
   "2276": [
+   {
+    "name": "Groupe E SA",
+    "preis": {
+     "H1": 32.143,
+     "H2": 28.958,
+     "H4": 26.481,
+     "H7": 22.909
+    },
+    "vorjahr": 27.279
+   }
+  ],
+  "2284": [
    {
     "name": "Groupe E SA",
     "preis": {
@@ -8197,6 +9737,114 @@
    }
   ],
   "2309": [
+   {
+    "name": "Groupe E SA",
+    "preis": {
+     "H1": 32.143,
+     "H2": 28.958,
+     "H4": 26.481,
+     "H7": 22.909
+    },
+    "vorjahr": 27.279
+   }
+  ],
+  "2321": [
+   {
+    "name": "Groupe E SA",
+    "preis": {
+     "H1": 32.143,
+     "H2": 28.958,
+     "H4": 26.481,
+     "H7": 22.909
+    },
+    "vorjahr": 27.279
+   }
+  ],
+  "2323": [
+   {
+    "name": "Groupe E SA",
+    "preis": {
+     "H1": 32.143,
+     "H2": 28.958,
+     "H4": 26.481,
+     "H7": 22.909
+    },
+    "vorjahr": 27.279
+   }
+  ],
+  "2325": [
+   {
+    "name": "Groupe E SA",
+    "preis": {
+     "H1": 32.143,
+     "H2": 28.958,
+     "H4": 26.481,
+     "H7": 22.909
+    },
+    "vorjahr": 27.279
+   }
+  ],
+  "2328": [
+   {
+    "name": "Groupe E SA",
+    "preis": {
+     "H1": 32.143,
+     "H2": 28.958,
+     "H4": 26.481,
+     "H7": 22.909
+    },
+    "vorjahr": 27.279
+   }
+  ],
+  "2333": [
+   {
+    "name": "Groupe E SA",
+    "preis": {
+     "H1": 32.143,
+     "H2": 28.958,
+     "H4": 26.481,
+     "H7": 22.909
+    },
+    "vorjahr": 27.279
+   }
+  ],
+  "2335": [
+   {
+    "name": "Groupe E SA",
+    "preis": {
+     "H1": 32.143,
+     "H2": 28.958,
+     "H4": 26.481,
+     "H7": 22.909
+    },
+    "vorjahr": 27.279
+   }
+  ],
+  "2336": [
+   {
+    "name": "Groupe E SA",
+    "preis": {
+     "H1": 32.143,
+     "H2": 28.958,
+     "H4": 26.481,
+     "H7": 22.909
+    },
+    "vorjahr": 27.279
+   }
+  ],
+  "2337": [
+   {
+    "name": "Groupe E SA",
+    "preis": {
+     "H1": 32.143,
+     "H2": 28.958,
+     "H4": 26.481,
+     "H7": 22.909
+    },
+    "vorjahr": 27.279
+   }
+  ],
+  "2338": [
    {
     "name": "Groupe E SA",
     "preis": {
@@ -12422,6 +14070,30 @@
     "vorjahr": 36.472
    }
   ],
+  "3551": [
+   {
+    "name": "Comune di Brusio, Erogazione d'Energia Elettrica",
+    "preis": {
+     "H1": 16.775,
+     "H2": 14.75,
+     "H4": 13.15,
+     "H7": 11.842
+    },
+    "vorjahr": 13.13
+   }
+  ],
+  "3561": [
+   {
+    "name": "Comune di Poschiavo, Azienda elettrica",
+    "preis": {
+     "H1": 25.55,
+     "H2": 22.85,
+     "H4": 20.717,
+     "H7": 18.973
+    },
+    "vorjahr": 20.697
+   }
+  ],
   "3572": [
    {
     "name": "Repower AG",
@@ -13038,6 +14710,182 @@
      "H7": 27.128
     },
     "vorjahr": 30.697
+   }
+  ],
+  "3792": [
+   {
+    "name": "Comune di Bregaglia, Azienda Elettrica",
+    "preis": {
+     "H1": 24.3,
+     "H2": 21.06,
+     "H4": 18.5,
+     "H7": 16.408
+    },
+    "vorjahr": 18.413
+   }
+  ],
+  "3804": [
+   {
+    "name": "Comune di Buseno, Azienda Elettrica",
+    "preis": {
+     "H1": 36.075,
+     "H2": 31.53,
+     "H4": 27.939,
+     "H7": 25.004
+    },
+    "vorjahr": 30.109
+   }
+  ],
+  "3805": [
+   {
+    "name": "Società Elettrica Sopracenerina SA (Mesolcina)",
+    "preis": {
+     "H1": 36.43,
+     "H2": 32.434,
+     "H4": 27.648,
+     "H7": 24.362
+    },
+    "vorjahr": 29.262
+   }
+  ],
+  "3808": [
+   {
+    "name": "Consorzio Energia Elettrica Calanca",
+    "preis": {
+     "H1": 37.075,
+     "H2": 32.53,
+     "H4": 28.939,
+     "H7": 26.004
+    },
+    "vorjahr": 30.632
+   }
+  ],
+  "3810": [
+   {
+    "name": "Società Elettrica Sopracenerina SA (Mesolcina)",
+    "preis": {
+     "H1": 35.43,
+     "H2": 31.434,
+     "H4": 26.648,
+     "H7": 23.362
+    },
+    "vorjahr": 28.262
+   }
+  ],
+  "3821": [
+   {
+    "name": "Media Mesolcina Energia",
+    "preis": {
+     "H1": 34.475,
+     "H2": 29.93,
+     "H4": 26.339,
+     "H7": 23.404
+    },
+    "vorjahr": 26.609
+   }
+  ],
+  "3822": [
+   {
+    "name": "Comune Politico di Mesocco, Azienda Elettrica",
+    "preis": {
+     "H1": 31.794,
+     "H2": 26.713,
+     "H4": 22.912,
+     "H7": 17.769
+    },
+    "vorjahr": 26.1
+   }
+  ],
+  "3823": [
+   {
+    "name": "Media Mesolcina Energia",
+    "preis": {
+     "H1": 34.475,
+     "H2": 29.93,
+     "H4": 26.339,
+     "H7": 23.404
+    },
+    "vorjahr": 26.609
+   }
+  ],
+  "3831": [
+   {
+    "name": "Comune di Cama, Azienda Elettrica Comunale",
+    "preis": {
+     "H1": 35.25,
+     "H2": 30.642,
+     "H4": 27.026,
+     "H7": 23.739
+    },
+    "vorjahr": 29.646
+   }
+  ],
+  "3832": [
+   {
+    "name": "Media Mesolcina Energia",
+    "preis": {
+     "H1": 34.475,
+     "H2": 29.93,
+     "H4": 26.339,
+     "H7": 23.404
+    },
+    "vorjahr": 26.609
+   },
+   {
+    "name": "Comune di Cama, Azienda Elettrica Comunale",
+    "preis": {
+     "H1": 35.25,
+     "H2": 30.642,
+     "H4": 27.026,
+     "H7": 23.739
+    },
+    "vorjahr": 29.646
+   }
+  ],
+  "3834": [
+   {
+    "name": "Società Elettrica Sopracenerina SA (Mesolcina)",
+    "preis": {
+     "H1": 35.43,
+     "H2": 31.434,
+     "H4": 26.648,
+     "H7": 23.362
+    },
+    "vorjahr": 28.262
+   }
+  ],
+  "3835": [
+   {
+    "name": "Società Semplice Tra I Comuni, Concedenti Elin, Prestazioni di Servizio",
+    "preis": {
+     "H1": 33.475,
+     "H2": 28.93,
+     "H4": 25.339,
+     "H7": 22.404
+    },
+    "vorjahr": 29.259
+   },
+   {
+    "name": "Società Elettrica Sopracenerina SA (Mesolcina)",
+    "preis": {
+     "H1": 36.43,
+     "H2": 32.434,
+     "H4": 27.648,
+     "H7": 24.362
+    },
+    "vorjahr": 29.262
+   }
+  ],
+  "3837": [
+   {
+    "name": "Consorzio Energia Elettrica Calanca",
+    "preis": {
+     "H1": 37.075,
+     "H2": 32.53,
+     "H4": 28.939,
+     "H7": 26.004
+    },
+    "vorjahr": 30.632
    }
   ],
   "3847": [
@@ -16940,6 +18788,4790 @@
     "vorjahr": 28.363
    }
   ],
+  "5001": [
+   {
+    "name": "Azienda Multiservizi Bellinzona (AMB)",
+    "preis": {
+     "H1": 30.52,
+     "H2": 27.55,
+     "H4": 25.203,
+     "H7": 23.285
+    },
+    "vorjahr": 24.226
+   }
+  ],
+  "5002": [
+   {
+    "name": "Azienda Multiservizi Bellinzona (AMB)",
+    "preis": {
+     "H1": 30.52,
+     "H2": 27.55,
+     "H4": 25.203,
+     "H7": 23.285
+    },
+    "vorjahr": 24.226
+   }
+  ],
+  "5003": [
+   {
+    "name": "Azienda Multiservizi Bellinzona (AMB)",
+    "preis": {
+     "H1": 30.52,
+     "H2": 27.55,
+     "H4": 25.203,
+     "H7": 23.285
+    },
+    "vorjahr": 24.226
+   }
+  ],
+  "5009": [
+   {
+    "name": "AZIENDA ELETTRICA DI MASSAGNO (AEM) SA",
+    "preis": {
+     "H1": 32.489,
+     "H2": 30.513,
+     "H4": 28.822,
+     "H7": 28.369
+    },
+    "vorjahr": 29.702
+   }
+  ],
+  "5010": [
+   {
+    "name": "Azienda Multiservizi Bellinzona (AMB)",
+    "preis": {
+     "H1": 30.52,
+     "H2": 27.55,
+     "H4": 25.203,
+     "H7": 23.285
+    },
+    "vorjahr": 24.226
+   }
+  ],
+  "5017": [
+   {
+    "name": "Azienda Multiservizi Bellinzona (AMB)",
+    "preis": {
+     "H1": 30.52,
+     "H2": 27.55,
+     "H4": 25.203,
+     "H7": 23.285
+    },
+    "vorjahr": 24.226
+   }
+  ],
+  "5048": [
+   {
+    "name": "Società Elettrica Sopracenerina SA (Ticino)",
+    "preis": {
+     "H1": 37.57,
+     "H2": 33.574,
+     "H4": 28.788,
+     "H7": 25.502
+    },
+    "vorjahr": 29.952
+   }
+  ],
+  "5049": [
+   {
+    "name": "Società Elettrica Sopracenerina SA (Ticino)",
+    "preis": {
+     "H1": 37.57,
+     "H2": 33.574,
+     "H4": 28.788,
+     "H7": 25.502
+    },
+    "vorjahr": 29.952
+   }
+  ],
+  "5050": [
+   {
+    "name": "Società Elettrica Sopracenerina SA (Ticino)",
+    "preis": {
+     "H1": 37.57,
+     "H2": 33.574,
+     "H4": 28.788,
+     "H7": 25.502
+    },
+    "vorjahr": 29.952
+   }
+  ],
+  "5061": [
+   {
+    "name": "Azienda energia comunale",
+    "preis": {
+     "H1": 30.169,
+     "H2": 27.366,
+     "H4": 25.154,
+     "H7": 23.752
+    },
+    "vorjahr": 25.545
+   }
+  ],
+  "5063": [
+   {
+    "name": "Azienda Elettrica Comunale Bedretto, Commercio Energia Elettrica",
+    "preis": {
+     "H1": 30.507,
+     "H2": 27.65,
+     "H4": 25.392,
+     "H7": 23.547
+    },
+    "vorjahr": 26.761
+   }
+  ],
+  "5071": [
+   {
+    "name": "Società Elettrica Sopracenerina SA (Ticino)",
+    "preis": {
+     "H1": 37.57,
+     "H2": 33.574,
+     "H4": 28.788,
+     "H7": 25.502
+    },
+    "vorjahr": 29.952
+   }
+  ],
+  "5072": [
+   {
+    "name": "Cooperativa Elettrica di Faido (CEF)",
+    "preis": {
+     "H1": 35.595,
+     "H2": 31.481,
+     "H4": 28.845,
+     "H7": 26.407
+    },
+    "vorjahr": 28.325
+   }
+  ],
+  "5073": [
+   {
+    "name": "Società Elettrica Sopracenerina SA (Ticino)",
+    "preis": {
+     "H1": 37.57,
+     "H2": 33.574,
+     "H4": 28.788,
+     "H7": 25.502
+    },
+    "vorjahr": 29.952
+   }
+  ],
+  "5076": [
+   {
+    "name": "Società Elettrica Sopracenerina SA (Ticino)",
+    "preis": {
+     "H1": 37.57,
+     "H2": 33.574,
+     "H4": 28.788,
+     "H7": 25.502
+    },
+    "vorjahr": 29.952
+   }
+  ],
+  "5077": [
+   {
+    "name": "Società Elettrica Sopracenerina SA (Ticino)",
+    "preis": {
+     "H1": 37.57,
+     "H2": 33.574,
+     "H4": 28.788,
+     "H7": 25.502
+    },
+    "vorjahr": 29.952
+   }
+  ],
+  "5079": [
+   {
+    "name": "Società Elettrica Sopracenerina SA (Ticino)",
+    "preis": {
+     "H1": 37.57,
+     "H2": 33.574,
+     "H4": 28.788,
+     "H7": 25.502
+    },
+    "vorjahr": 29.952
+   }
+  ],
+  "5091": [
+   {
+    "name": "Comune di Ascona, Azienda Elettrica Comunale",
+    "preis": {
+     "H1": 29.145,
+     "H2": 26.76,
+     "H4": 24.876,
+     "H7": 21.445
+    },
+    "vorjahr": 28.34
+   }
+  ],
+  "5096": [
+   {
+    "name": "Società Elettrica Sopracenerina SA (Ticino)",
+    "preis": {
+     "H1": 37.57,
+     "H2": 33.574,
+     "H4": 28.788,
+     "H7": 25.502
+    },
+    "vorjahr": 29.952
+   }
+  ],
+  "5097": [
+   {
+    "name": "Società Elettrica Sopracenerina SA (Ticino)",
+    "preis": {
+     "H1": 37.57,
+     "H2": 33.574,
+     "H4": 28.788,
+     "H7": 25.502
+    },
+    "vorjahr": 29.952
+   }
+  ],
+  "5108": [
+   {
+    "name": "Società Elettrica Sopracenerina SA (Ticino)",
+    "preis": {
+     "H1": 37.57,
+     "H2": 33.574,
+     "H4": 28.788,
+     "H7": 25.502
+    },
+    "vorjahr": 29.952
+   }
+  ],
+  "5112": [
+   {
+    "name": "Società Elettrica Sopracenerina SA (Ticino)",
+    "preis": {
+     "H1": 37.57,
+     "H2": 33.574,
+     "H4": 28.788,
+     "H7": 25.502
+    },
+    "vorjahr": 29.952
+   }
+  ],
+  "5113": [
+   {
+    "name": "Società Elettrica Sopracenerina SA (Ticino)",
+    "preis": {
+     "H1": 37.57,
+     "H2": 33.574,
+     "H4": 28.788,
+     "H7": 25.502
+    },
+    "vorjahr": 29.952
+   }
+  ],
+  "5115": [
+   {
+    "name": "Società Elettrica Sopracenerina SA (Ticino)",
+    "preis": {
+     "H1": 37.57,
+     "H2": 33.574,
+     "H4": 28.788,
+     "H7": 25.502
+    },
+    "vorjahr": 29.952
+   }
+  ],
+  "5117": [
+   {
+    "name": "Società Elettrica Sopracenerina SA (Ticino)",
+    "preis": {
+     "H1": 37.57,
+     "H2": 33.574,
+     "H4": 28.788,
+     "H7": 25.502
+    },
+    "vorjahr": 29.952
+   }
+  ],
+  "5118": [
+   {
+    "name": "Società Elettrica Sopracenerina SA (Ticino)",
+    "preis": {
+     "H1": 37.57,
+     "H2": 33.574,
+     "H4": 28.788,
+     "H7": 25.502
+    },
+    "vorjahr": 29.952
+   }
+  ],
+  "5120": [
+   {
+    "name": "Società Elettrica Sopracenerina SA (Ticino)",
+    "preis": {
+     "H1": 37.57,
+     "H2": 33.574,
+     "H4": 28.788,
+     "H7": 25.502
+    },
+    "vorjahr": 29.952
+   }
+  ],
+  "5121": [
+   {
+    "name": "Società Elettrica Sopracenerina SA (Ticino)",
+    "preis": {
+     "H1": 37.57,
+     "H2": 33.574,
+     "H4": 28.788,
+     "H7": 25.502
+    },
+    "vorjahr": 29.952
+   }
+  ],
+  "5125": [
+   {
+    "name": "Società Elettrica Sopracenerina SA (Ticino)",
+    "preis": {
+     "H1": 37.57,
+     "H2": 33.574,
+     "H4": 28.788,
+     "H7": 25.502
+    },
+    "vorjahr": 29.952
+   }
+  ],
+  "5131": [
+   {
+    "name": "Società Elettrica Sopracenerina SA (Ticino)",
+    "preis": {
+     "H1": 37.57,
+     "H2": 33.574,
+     "H4": 28.788,
+     "H7": 25.502
+    },
+    "vorjahr": 29.952
+   }
+  ],
+  "5136": [
+   {
+    "name": "Società Elettrica Sopracenerina SA (Ticino)",
+    "preis": {
+     "H1": 37.57,
+     "H2": 33.574,
+     "H4": 28.788,
+     "H7": 25.502
+    },
+    "vorjahr": 29.952
+   }
+  ],
+  "5138": [
+   {
+    "name": "Società Elettrica Sopracenerina SA (Ticino)",
+    "preis": {
+     "H1": 37.57,
+     "H2": 33.574,
+     "H4": 28.788,
+     "H7": 25.502
+    },
+    "vorjahr": 29.952
+   }
+  ],
+  "5141": [
+   {
+    "name": "Aziende Industriali di Lugano (AIL) SA",
+    "preis": {
+     "H1": 31.32,
+     "H2": 28.044,
+     "H4": 25.911,
+     "H7": 22.678
+    },
+    "vorjahr": 25.133
+   }
+  ],
+  "5143": [
+   {
+    "name": "Aziende Industriali di Lugano (AIL) SA",
+    "preis": {
+     "H1": 31.32,
+     "H2": 28.044,
+     "H4": 25.911,
+     "H7": 22.678
+    },
+    "vorjahr": 25.133
+   }
+  ],
+  "5144": [
+   {
+    "name": "Aziende Industriali di Lugano (AIL) SA",
+    "preis": {
+     "H1": 31.32,
+     "H2": 28.044,
+     "H4": 25.911,
+     "H7": 22.678
+    },
+    "vorjahr": 25.133
+   }
+  ],
+  "5148": [
+   {
+    "name": "Aziende Industriali di Lugano (AIL) SA",
+    "preis": {
+     "H1": 31.32,
+     "H2": 28.044,
+     "H4": 25.911,
+     "H7": 22.678
+    },
+    "vorjahr": 25.133
+   }
+  ],
+  "5151": [
+   {
+    "name": "Aziende Industriali di Lugano (AIL) SA",
+    "preis": {
+     "H1": 31.32,
+     "H2": 28.044,
+     "H4": 25.911,
+     "H7": 22.678
+    },
+    "vorjahr": 25.133
+   }
+  ],
+  "5154": [
+   {
+    "name": "Aziende Industriali di Lugano (AIL) SA",
+    "preis": {
+     "H1": 31.32,
+     "H2": 28.044,
+     "H4": 25.911,
+     "H7": 22.678
+    },
+    "vorjahr": 25.133
+   }
+  ],
+  "5160": [
+   {
+    "name": "Aziende Industriali di Lugano (AIL) SA",
+    "preis": {
+     "H1": 31.32,
+     "H2": 28.044,
+     "H4": 25.911,
+     "H7": 22.678
+    },
+    "vorjahr": 25.133
+   }
+  ],
+  "5161": [
+   {
+    "name": "Aziende Industriali di Lugano (AIL) SA",
+    "preis": {
+     "H1": 31.32,
+     "H2": 28.044,
+     "H4": 25.911,
+     "H7": 22.678
+    },
+    "vorjahr": 25.133
+   }
+  ],
+  "5162": [
+   {
+    "name": "Aziende Industriali di Lugano (AIL) SA",
+    "preis": {
+     "H1": 31.32,
+     "H2": 28.044,
+     "H4": 25.911,
+     "H7": 22.678
+    },
+    "vorjahr": 25.133
+   }
+  ],
+  "5167": [
+   {
+    "name": "Aziende Industriali di Lugano (AIL) SA",
+    "preis": {
+     "H1": 31.32,
+     "H2": 28.044,
+     "H4": 25.911,
+     "H7": 22.678
+    },
+    "vorjahr": 25.133
+   }
+  ],
+  "5171": [
+   {
+    "name": "Aziende Industriali di Lugano (AIL) SA",
+    "preis": {
+     "H1": 31.32,
+     "H2": 28.044,
+     "H4": 25.911,
+     "H7": 22.678
+    },
+    "vorjahr": 25.133
+   }
+  ],
+  "5176": [
+   {
+    "name": "Aziende Industriali di Lugano (AIL) SA",
+    "preis": {
+     "H1": 31.32,
+     "H2": 28.044,
+     "H4": 25.911,
+     "H7": 22.678
+    },
+    "vorjahr": 25.133
+   }
+  ],
+  "5180": [
+   {
+    "name": "Aziende Industriali di Lugano (AIL) SA",
+    "preis": {
+     "H1": 31.32,
+     "H2": 28.044,
+     "H4": 25.911,
+     "H7": 22.678
+    },
+    "vorjahr": 25.133
+   }
+  ],
+  "5186": [
+   {
+    "name": "Aziende Industriali di Lugano (AIL) SA",
+    "preis": {
+     "H1": 31.32,
+     "H2": 28.044,
+     "H4": 25.911,
+     "H7": 22.678
+    },
+    "vorjahr": 25.133
+   }
+  ],
+  "5187": [
+   {
+    "name": "Aziende Industriali di Lugano (AIL) SA",
+    "preis": {
+     "H1": 31.32,
+     "H2": 28.044,
+     "H4": 25.911,
+     "H7": 22.678
+    },
+    "vorjahr": 25.133
+   }
+  ],
+  "5189": [
+   {
+    "name": "Aziende Industriali di Lugano (AIL) SA",
+    "preis": {
+     "H1": 31.32,
+     "H2": 28.044,
+     "H4": 25.911,
+     "H7": 22.678
+    },
+    "vorjahr": 25.133
+   }
+  ],
+  "5192": [
+   {
+    "name": "Aziende Industriali di Lugano (AIL) SA",
+    "preis": {
+     "H1": 31.32,
+     "H2": 28.044,
+     "H4": 25.911,
+     "H7": 22.678
+    },
+    "vorjahr": 25.133
+   }
+  ],
+  "5193": [
+   {
+    "name": "Aziende Industriali di Lugano (AIL) SA",
+    "preis": {
+     "H1": 31.32,
+     "H2": 28.044,
+     "H4": 25.911,
+     "H7": 22.678
+    },
+    "vorjahr": 25.133
+   }
+  ],
+  "5194": [
+   {
+    "name": "Aziende Industriali di Lugano (AIL) SA",
+    "preis": {
+     "H1": 31.32,
+     "H2": 28.044,
+     "H4": 25.911,
+     "H7": 22.678
+    },
+    "vorjahr": 25.133
+   }
+  ],
+  "5196": [
+   {
+    "name": "AZIENDA ELETTRICA DI MASSAGNO (AEM) SA",
+    "preis": {
+     "H1": 32.489,
+     "H2": 30.513,
+     "H4": 28.822,
+     "H7": 28.369
+    },
+    "vorjahr": 29.702
+   }
+  ],
+  "5198": [
+   {
+    "name": "Aziende Industriali di Lugano (AIL) SA",
+    "preis": {
+     "H1": 31.32,
+     "H2": 28.044,
+     "H4": 25.911,
+     "H7": 22.678
+    },
+    "vorjahr": 25.133
+   }
+  ],
+  "5199": [
+   {
+    "name": "Aziende Industriali di Lugano (AIL) SA",
+    "preis": {
+     "H1": 31.32,
+     "H2": 28.044,
+     "H4": 25.911,
+     "H7": 22.678
+    },
+    "vorjahr": 25.133
+   }
+  ],
+  "5203": [
+   {
+    "name": "Aziende Industriali di Lugano (AIL) SA",
+    "preis": {
+     "H1": 31.32,
+     "H2": 28.044,
+     "H4": 25.911,
+     "H7": 22.678
+    },
+    "vorjahr": 25.133
+   }
+  ],
+  "5205": [
+   {
+    "name": "Aziende Industriali di Lugano (AIL) SA",
+    "preis": {
+     "H1": 31.32,
+     "H2": 28.044,
+     "H4": 25.911,
+     "H7": 22.678
+    },
+    "vorjahr": 25.133
+   }
+  ],
+  "5206": [
+   {
+    "name": "Aziende Industriali di Lugano (AIL) SA",
+    "preis": {
+     "H1": 31.32,
+     "H2": 28.044,
+     "H4": 25.911,
+     "H7": 22.678
+    },
+    "vorjahr": 25.133
+   }
+  ],
+  "5208": [
+   {
+    "name": "Aziende Industriali di Lugano (AIL) SA",
+    "preis": {
+     "H1": 31.32,
+     "H2": 28.044,
+     "H4": 25.911,
+     "H7": 22.678
+    },
+    "vorjahr": 25.133
+   }
+  ],
+  "5210": [
+   {
+    "name": "Aziende Industriali di Lugano (AIL) SA",
+    "preis": {
+     "H1": 31.32,
+     "H2": 28.044,
+     "H4": 25.911,
+     "H7": 22.678
+    },
+    "vorjahr": 25.133
+   }
+  ],
+  "5212": [
+   {
+    "name": "Aziende Industriali di Lugano (AIL) SA",
+    "preis": {
+     "H1": 31.32,
+     "H2": 28.044,
+     "H4": 25.911,
+     "H7": 22.678
+    },
+    "vorjahr": 25.133
+   }
+  ],
+  "5214": [
+   {
+    "name": "Aziende Industriali di Lugano (AIL) SA",
+    "preis": {
+     "H1": 31.32,
+     "H2": 28.044,
+     "H4": 25.911,
+     "H7": 22.678
+    },
+    "vorjahr": 25.133
+   }
+  ],
+  "5216": [
+   {
+    "name": "Aziende Industriali di Lugano (AIL) SA",
+    "preis": {
+     "H1": 31.32,
+     "H2": 28.044,
+     "H4": 25.911,
+     "H7": 22.678
+    },
+    "vorjahr": 25.133
+   }
+  ],
+  "5221": [
+   {
+    "name": "Aziende Industriali di Lugano (AIL) SA",
+    "preis": {
+     "H1": 31.32,
+     "H2": 28.044,
+     "H4": 25.911,
+     "H7": 22.678
+    },
+    "vorjahr": 25.133
+   }
+  ],
+  "5225": [
+   {
+    "name": "Aziende Industriali di Lugano (AIL) SA",
+    "preis": {
+     "H1": 31.32,
+     "H2": 28.044,
+     "H4": 25.911,
+     "H7": 22.678
+    },
+    "vorjahr": 25.133
+   }
+  ],
+  "5226": [
+   {
+    "name": "AZIENDA ELETTRICA DI MASSAGNO (AEM) SA",
+    "preis": {
+     "H1": 32.489,
+     "H2": 30.513,
+     "H4": 28.822,
+     "H7": 28.369
+    },
+    "vorjahr": 29.702
+   }
+  ],
+  "5227": [
+   {
+    "name": "Aziende Industriali di Lugano (AIL) SA",
+    "preis": {
+     "H1": 31.32,
+     "H2": 28.044,
+     "H4": 25.911,
+     "H7": 22.678
+    },
+    "vorjahr": 25.133
+   }
+  ],
+  "5230": [
+   {
+    "name": "Aziende Industriali di Lugano (AIL) SA",
+    "preis": {
+     "H1": 31.32,
+     "H2": 28.044,
+     "H4": 25.911,
+     "H7": 22.678
+    },
+    "vorjahr": 25.133
+   }
+  ],
+  "5231": [
+   {
+    "name": "Aziende Industriali di Lugano (AIL) SA",
+    "preis": {
+     "H1": 31.32,
+     "H2": 28.044,
+     "H4": 25.911,
+     "H7": 22.678
+    },
+    "vorjahr": 25.133
+   }
+  ],
+  "5233": [
+   {
+    "name": "Aziende Industriali di Lugano (AIL) SA",
+    "preis": {
+     "H1": 31.32,
+     "H2": 28.044,
+     "H4": 25.911,
+     "H7": 22.678
+    },
+    "vorjahr": 25.133
+   }
+  ],
+  "5236": [
+   {
+    "name": "Aziende Industriali di Lugano (AIL) SA",
+    "preis": {
+     "H1": 31.32,
+     "H2": 28.044,
+     "H4": 25.911,
+     "H7": 22.678
+    },
+    "vorjahr": 25.133
+   }
+  ],
+  "5237": [
+   {
+    "name": "Aziende Industriali di Lugano (AIL) SA",
+    "preis": {
+     "H1": 31.32,
+     "H2": 28.044,
+     "H4": 25.911,
+     "H7": 22.678
+    },
+    "vorjahr": 25.133
+   }
+  ],
+  "5238": [
+   {
+    "name": "Aziende Industriali di Lugano (AIL) SA",
+    "preis": {
+     "H1": 31.32,
+     "H2": 28.044,
+     "H4": 25.911,
+     "H7": 22.678
+    },
+    "vorjahr": 25.133
+   }
+  ],
+  "5239": [
+   {
+    "name": "Aziende Industriali di Lugano (AIL) SA",
+    "preis": {
+     "H1": 31.32,
+     "H2": 28.044,
+     "H4": 25.911,
+     "H7": 22.678
+    },
+    "vorjahr": 25.133
+   }
+  ],
+  "5240": [
+   {
+    "name": "Aziende Industriali di Lugano (AIL) SA",
+    "preis": {
+     "H1": 31.32,
+     "H2": 28.044,
+     "H4": 25.911,
+     "H7": 22.678
+    },
+    "vorjahr": 25.133
+   }
+  ],
+  "5242": [
+   {
+    "name": "AGE SA",
+    "preis": {
+     "H1": 30.617,
+     "H2": 28.107,
+     "H4": 26.198,
+     "H7": 23.624
+    },
+    "vorjahr": 28.069
+   }
+  ],
+  "5249": [
+   {
+    "name": "Aziende Industriali di Lugano (AIL) SA",
+    "preis": {
+     "H1": 31.32,
+     "H2": 28.044,
+     "H4": 25.911,
+     "H7": 22.678
+    },
+    "vorjahr": 25.133
+   }
+  ],
+  "5250": [
+   {
+    "name": "AGE SA",
+    "preis": {
+     "H1": 30.617,
+     "H2": 28.107,
+     "H4": 26.198,
+     "H7": 23.624
+    },
+    "vorjahr": 28.069
+   }
+  ],
+  "5251": [
+   {
+    "name": "Aziende Industriali di Lugano (AIL) SA",
+    "preis": {
+     "H1": 31.32,
+     "H2": 28.044,
+     "H4": 25.911,
+     "H7": 22.678
+    },
+    "vorjahr": 25.133
+   }
+  ],
+  "5254": [
+   {
+    "name": "Aziende Industriali Mendrisio, Sezione Elettricità",
+    "preis": {
+     "H1": 33.817,
+     "H2": 30.799,
+     "H4": 28.432,
+     "H7": 26.339
+    },
+    "vorjahr": 30.413
+   }
+  ],
+  "5257": [
+   {
+    "name": "AGE SA",
+    "preis": {
+     "H1": 30.617,
+     "H2": 28.107,
+     "H4": 26.198,
+     "H7": 23.624
+    },
+    "vorjahr": 28.069
+   }
+  ],
+  "5260": [
+   {
+    "name": "Aziende Industriali di Lugano (AIL) SA",
+    "preis": {
+     "H1": 31.32,
+     "H2": 28.044,
+     "H4": 25.911,
+     "H7": 22.678
+    },
+    "vorjahr": 25.133
+   }
+  ],
+  "5263": [
+   {
+    "name": "Aziende Industriali di Lugano (AIL) SA",
+    "preis": {
+     "H1": 31.32,
+     "H2": 28.044,
+     "H4": 25.911,
+     "H7": 22.678
+    },
+    "vorjahr": 25.133
+   }
+  ],
+  "5266": [
+   {
+    "name": "Comune di Stabio, Elettrica",
+    "preis": {
+     "H1": 30.005,
+     "H2": 27.772,
+     "H4": 26.091,
+     "H7": 23.941
+    },
+    "vorjahr": 26.144
+   }
+  ],
+  "5268": [
+   {
+    "name": "AGE SA",
+    "preis": {
+     "H1": 30.617,
+     "H2": 28.107,
+     "H4": 26.198,
+     "H7": 23.624
+    },
+    "vorjahr": 28.069
+   }
+  ],
+  "5269": [
+   {
+    "name": "Aziende Industriali di Lugano (AIL) SA",
+    "preis": {
+     "H1": 31.32,
+     "H2": 28.044,
+     "H4": 25.911,
+     "H7": 22.678
+    },
+    "vorjahr": 25.133
+   }
+  ],
+  "5281": [
+   {
+    "name": "Società Elettrica Sopracenerina SA (Ticino)",
+    "preis": {
+     "H1": 37.57,
+     "H2": 33.574,
+     "H4": 28.788,
+     "H7": 25.502
+    },
+    "vorjahr": 29.952
+   }
+  ],
+  "5287": [
+   {
+    "name": "Società Elettrica Sopracenerina SA (Ticino)",
+    "preis": {
+     "H1": 37.57,
+     "H2": 33.574,
+     "H4": 28.788,
+     "H7": 25.502
+    },
+    "vorjahr": 29.952
+   }
+  ],
+  "5304": [
+   {
+    "name": "Società Elettrica Sopracenerina SA (Ticino)",
+    "preis": {
+     "H1": 37.57,
+     "H2": 33.574,
+     "H4": 28.788,
+     "H7": 25.502
+    },
+    "vorjahr": 29.952
+   }
+  ],
+  "5307": [
+   {
+    "name": "Società Elettrica Sopracenerina SA (Ticino)",
+    "preis": {
+     "H1": 37.57,
+     "H2": 33.574,
+     "H4": 28.788,
+     "H7": 25.502
+    },
+    "vorjahr": 29.952
+   }
+  ],
+  "5309": [
+   {
+    "name": "Società Elettrica Sopracenerina SA (Ticino)",
+    "preis": {
+     "H1": 37.57,
+     "H2": 33.574,
+     "H4": 28.788,
+     "H7": 25.502
+    },
+    "vorjahr": 29.952
+   }
+  ],
+  "5310": [
+   {
+    "name": "Società Elettrica Sopracenerina SA (Ticino)",
+    "preis": {
+     "H1": 37.57,
+     "H2": 33.574,
+     "H4": 28.788,
+     "H7": 25.502
+    },
+    "vorjahr": 29.952
+   }
+  ],
+  "5315": [
+   {
+    "name": "Società Elettrica Sopracenerina SA (Ticino)",
+    "preis": {
+     "H1": 37.57,
+     "H2": 33.574,
+     "H4": 28.788,
+     "H7": 25.502
+    },
+    "vorjahr": 29.952
+   }
+  ],
+  "5317": [
+   {
+    "name": "Società Elettrica Sopracenerina SA (Ticino)",
+    "preis": {
+     "H1": 37.57,
+     "H2": 33.574,
+     "H4": 28.788,
+     "H7": 25.502
+    },
+    "vorjahr": 29.952
+   }
+  ],
+  "5323": [
+   {
+    "name": "Società Elettrica Sopracenerina SA (Ticino)",
+    "preis": {
+     "H1": 37.57,
+     "H2": 33.574,
+     "H4": 28.788,
+     "H7": 25.502
+    },
+    "vorjahr": 29.952
+   }
+  ],
+  "5324": [
+   {
+    "name": "Società Elettrica Sopracenerina SA (Ticino)",
+    "preis": {
+     "H1": 37.57,
+     "H2": 33.574,
+     "H4": 28.788,
+     "H7": 25.502
+    },
+    "vorjahr": 29.952
+   }
+  ],
+  "5395": [
+   {
+    "name": "Aziende Industriali di Lugano (AIL) SA",
+    "preis": {
+     "H1": 31.32,
+     "H2": 28.044,
+     "H4": 25.911,
+     "H7": 22.678
+    },
+    "vorjahr": null
+   }
+  ],
+  "5396": [
+   {
+    "name": "Società Elettrica Sopracenerina SA (Ticino)",
+    "preis": {
+     "H1": 37.57,
+     "H2": 33.574,
+     "H4": 28.788,
+     "H7": 25.502
+    },
+    "vorjahr": 29.952
+   }
+  ],
+  "5397": [
+   {
+    "name": "Società Elettrica Sopracenerina SA (Ticino)",
+    "preis": {
+     "H1": 37.57,
+     "H2": 33.574,
+     "H4": 28.788,
+     "H7": 25.502
+    },
+    "vorjahr": 29.952
+   }
+  ],
+  "5398": [
+   {
+    "name": "Società Elettrica Sopracenerina SA (Ticino)",
+    "preis": {
+     "H1": 38.82,
+     "H2": 34.374,
+     "H4": 29.232,
+     "H7": 25.656
+    },
+    "vorjahr": 30.397
+   }
+  ],
+  "5399": [
+   {
+    "name": "Società Elettrica Sopracenerina SA (Ticino)",
+    "preis": {
+     "H1": 37.57,
+     "H2": 33.574,
+     "H4": 28.788,
+     "H7": 25.502
+    },
+    "vorjahr": 29.952
+   }
+  ],
+  "5401": [
+   {
+    "name": "Romande Energie SA",
+    "preis": {
+     "H1": 34.346,
+     "H2": 31.57,
+     "H4": 29.186,
+     "H7": 26.608
+    },
+    "vorjahr": 30.616
+   }
+  ],
+  "5402": [
+   {
+    "name": "Forces Motrices de l'Avançon SA",
+    "preis": {
+     "H1": 35.2,
+     "H2": 31.96,
+     "H4": 29.4,
+     "H7": 24.908
+    },
+    "vorjahr": 30.796
+   }
+  ],
+  "5403": [
+   {
+    "name": "Romande Energie SA",
+    "preis": {
+     "H1": 33.046,
+     "H2": 30.27,
+     "H4": 27.886,
+     "H7": 25.308
+    },
+    "vorjahr": 29.316
+   }
+  ],
+  "5404": [
+   {
+    "name": "Romande Energie SA",
+    "preis": {
+     "H1": 33.746,
+     "H2": 30.97,
+     "H4": 28.586,
+     "H7": 26.008
+    },
+    "vorjahr": 30.016
+   }
+  ],
+  "5405": [
+   {
+    "name": "Romande Energie SA",
+    "preis": {
+     "H1": 33.746,
+     "H2": 30.97,
+     "H4": 28.586,
+     "H7": 26.008
+    },
+    "vorjahr": 30.016
+   },
+   {
+    "name": "Forces Motrices de l'Avançon SA",
+    "preis": {
+     "H1": 35.2,
+     "H2": 31.96,
+     "H4": 29.4,
+     "H7": 24.908
+    },
+    "vorjahr": 30.796
+   }
+  ],
+  "5406": [
+   {
+    "name": "Forces Motrices de l'Avançon SA",
+    "preis": {
+     "H1": 35.2,
+     "H2": 31.96,
+     "H4": 29.4,
+     "H7": 24.908
+    },
+    "vorjahr": 30.796
+   }
+  ],
+  "5407": [
+   {
+    "name": "Romande Energie SA",
+    "preis": {
+     "H1": 33.746,
+     "H2": 30.97,
+     "H4": 28.586,
+     "H7": 26.008
+    },
+    "vorjahr": 30.016
+   }
+  ],
+  "5408": [
+   {
+    "name": "Romande Energie SA",
+    "preis": {
+     "H1": 33.746,
+     "H2": 30.97,
+     "H4": 28.586,
+     "H7": 26.008
+    },
+    "vorjahr": 30.016
+   }
+  ],
+  "5409": [
+   {
+    "name": "Romande Energie SA",
+    "preis": {
+     "H1": 33.946,
+     "H2": 31.17,
+     "H4": 28.786,
+     "H7": 26.208
+    },
+    "vorjahr": 30.216
+   },
+   {
+    "name": "Forces Motrices de l'Avançon SA",
+    "preis": {
+     "H1": 35.22,
+     "H2": 31.98,
+     "H4": 29.42,
+     "H7": 24.928
+    },
+    "vorjahr": 30.816
+   }
+  ],
+  "5410": [
+   {
+    "name": "Romande Energie SA",
+    "preis": {
+     "H1": 34.146,
+     "H2": 31.37,
+     "H4": 28.986,
+     "H7": 26.408
+    },
+    "vorjahr": 30.416
+   }
+  ],
+  "5411": [
+   {
+    "name": "Romande Energie SA",
+    "preis": {
+     "H1": 33.946,
+     "H2": 31.17,
+     "H4": 28.786,
+     "H7": 26.208
+    },
+    "vorjahr": 30.216
+   }
+  ],
+  "5412": [
+   {
+    "name": "Romande Energie SA",
+    "preis": {
+     "H1": 33.746,
+     "H2": 30.97,
+     "H4": 28.586,
+     "H7": 26.008
+    },
+    "vorjahr": 30.016
+   }
+  ],
+  "5413": [
+   {
+    "name": "Romande Energie SA",
+    "preis": {
+     "H1": 33.946,
+     "H2": 31.17,
+     "H4": 28.786,
+     "H7": 26.208
+    },
+    "vorjahr": 30.216
+   }
+  ],
+  "5414": [
+   {
+    "name": "Romande Energie SA",
+    "preis": {
+     "H1": 34.146,
+     "H2": 31.37,
+     "H4": 28.986,
+     "H7": 26.408
+    },
+    "vorjahr": 30.416
+   }
+  ],
+  "5415": [
+   {
+    "name": "Romande Energie SA",
+    "preis": {
+     "H1": 34.446,
+     "H2": 31.67,
+     "H4": 29.286,
+     "H7": 26.708
+    },
+    "vorjahr": 30.716
+   }
+  ],
+  "5422": [
+   {
+    "name": "Société Electrique des Forces de l'Aubonne SA (SEFA)",
+    "preis": {
+     "H1": 37.097,
+     "H2": 33.902,
+     "H4": 31.307,
+     "H7": 28.122
+    },
+    "vorjahr": 34.785
+   }
+  ],
+  "5423": [
+   {
+    "name": "Romande Energie SA",
+    "preis": {
+     "H1": 33.746,
+     "H2": 30.97,
+     "H4": 28.586,
+     "H7": 26.008
+    },
+    "vorjahr": 30.016
+   }
+  ],
+  "5424": [
+   {
+    "name": "Romande Energie SA",
+    "preis": {
+     "H1": 33.746,
+     "H2": 30.97,
+     "H4": 28.586,
+     "H7": 26.008
+    },
+    "vorjahr": 30.016
+   }
+  ],
+  "5425": [
+   {
+    "name": "Romande Energie SA",
+    "preis": {
+     "H1": 33.746,
+     "H2": 30.97,
+     "H4": 28.586,
+     "H7": 26.008
+    },
+    "vorjahr": 30.016
+   },
+   {
+    "name": "Société Electrique des Forces de l'Aubonne SA (SEFA)",
+    "preis": {
+     "H1": 37.097,
+     "H2": 33.902,
+     "H4": 31.307,
+     "H7": 28.122
+    },
+    "vorjahr": 34.785
+   }
+  ],
+  "5426": [
+   {
+    "name": "Société Electrique des Forces de l'Aubonne SA (SEFA)",
+    "preis": {
+     "H1": 36.397,
+     "H2": 33.202,
+     "H4": 30.607,
+     "H7": 27.422
+    },
+    "vorjahr": 34.085
+   }
+  ],
+  "5427": [
+   {
+    "name": "Société Electrique des Forces de l'Aubonne SA (SEFA)",
+    "preis": {
+     "H1": 36.397,
+     "H2": 33.202,
+     "H4": 30.607,
+     "H7": 27.422
+    },
+    "vorjahr": 34.085
+   }
+  ],
+  "5428": [
+   {
+    "name": "Romande Energie SA",
+    "preis": {
+     "H1": 33.746,
+     "H2": 30.97,
+     "H4": 28.586,
+     "H7": 26.008
+    },
+    "vorjahr": 30.016
+   }
+  ],
+  "5429": [
+   {
+    "name": "Romande Energie SA",
+    "preis": {
+     "H1": 33.046,
+     "H2": 30.27,
+     "H4": 27.886,
+     "H7": 25.308
+    },
+    "vorjahr": 29.316
+   }
+  ],
+  "5430": [
+   {
+    "name": "Romande Energie SA",
+    "preis": {
+     "H1": 33.046,
+     "H2": 30.27,
+     "H4": 27.886,
+     "H7": 25.308
+    },
+    "vorjahr": 29.316
+   }
+  ],
+  "5431": [
+   {
+    "name": "Romande Energie SA",
+    "preis": {
+     "H1": 33.746,
+     "H2": 30.97,
+     "H4": 28.586,
+     "H7": 26.008
+    },
+    "vorjahr": 30.016
+   }
+  ],
+  "5434": [
+   {
+    "name": "Romande Energie SA",
+    "preis": {
+     "H1": 33.046,
+     "H2": 30.27,
+     "H4": 27.886,
+     "H7": 25.308
+    },
+    "vorjahr": 29.316
+   }
+  ],
+  "5435": [
+   {
+    "name": "Société Electrique des Forces de l'Aubonne SA (SEFA)",
+    "preis": {
+     "H1": 37.097,
+     "H2": 33.902,
+     "H4": 31.307,
+     "H7": 28.122
+    },
+    "vorjahr": 34.781
+   }
+  ],
+  "5451": [
+   {
+    "name": "Groupe E SA",
+    "preis": {
+     "H1": 33.467,
+     "H2": 30.282,
+     "H4": 27.805,
+     "H7": 24.233
+    },
+    "vorjahr": 28.603
+   }
+  ],
+  "5456": [
+   {
+    "name": "Groupe E SA",
+    "preis": {
+     "H1": 32.767,
+     "H2": 29.582,
+     "H4": 27.105,
+     "H7": 23.533
+    },
+    "vorjahr": 27.903
+   }
+  ],
+  "5458": [
+   {
+    "name": "Groupe E SA",
+    "preis": {
+     "H1": 33.467,
+     "H2": 30.282,
+     "H4": 27.805,
+     "H7": 24.233
+    },
+    "vorjahr": 28.603
+   }
+  ],
+  "5464": [
+   {
+    "name": "Groupe E SA",
+    "preis": {
+     "H1": 33.467,
+     "H2": 30.282,
+     "H4": 27.805,
+     "H7": 24.233
+    },
+    "vorjahr": 28.603
+   }
+  ],
+  "5471": [
+   {
+    "name": "Romande Energie SA",
+    "preis": {
+     "H1": 33.246,
+     "H2": 30.47,
+     "H4": 28.086,
+     "H7": 25.508
+    },
+    "vorjahr": 29.516
+   }
+  ],
+  "5472": [
+   {
+    "name": "Romande Energie SA",
+    "preis": {
+     "H1": 33.046,
+     "H2": 30.27,
+     "H4": 27.886,
+     "H7": 25.308
+    },
+    "vorjahr": 29.316
+   }
+  ],
+  "5473": [
+   {
+    "name": "Romande Energie SA",
+    "preis": {
+     "H1": 33.046,
+     "H2": 30.27,
+     "H4": 27.886,
+     "H7": 25.308
+    },
+    "vorjahr": 29.316
+   }
+  ],
+  "5474": [
+   {
+    "name": "Romande Energie SA",
+    "preis": {
+     "H1": 33.046,
+     "H2": 30.27,
+     "H4": 27.886,
+     "H7": 25.308
+    },
+    "vorjahr": 29.316
+   }
+  ],
+  "5475": [
+   {
+    "name": "Romande Energie SA",
+    "preis": {
+     "H1": 33.046,
+     "H2": 30.27,
+     "H4": 27.886,
+     "H7": 25.308
+    },
+    "vorjahr": 29.316
+   }
+  ],
+  "5476": [
+   {
+    "name": "Romande Energie SA",
+    "preis": {
+     "H1": 33.746,
+     "H2": 30.97,
+     "H4": 28.586,
+     "H7": 26.008
+    },
+    "vorjahr": 30.016
+   }
+  ],
+  "5477": [
+   {
+    "name": "Romande Energie SA",
+    "preis": {
+     "H1": 34.046,
+     "H2": 31.27,
+     "H4": 28.886,
+     "H7": 26.308
+    },
+    "vorjahr": 30.316
+   }
+  ],
+  "5479": [
+   {
+    "name": "Romande Energie SA",
+    "preis": {
+     "H1": 33.746,
+     "H2": 30.97,
+     "H4": 28.586,
+     "H7": 26.008
+    },
+    "vorjahr": 30.016
+   }
+  ],
+  "5480": [
+   {
+    "name": "Romande Energie SA",
+    "preis": {
+     "H1": 33.746,
+     "H2": 30.97,
+     "H4": 28.586,
+     "H7": 26.008
+    },
+    "vorjahr": 30.016
+   }
+  ],
+  "5481": [
+   {
+    "name": "Romande Energie SA",
+    "preis": {
+     "H1": 33.746,
+     "H2": 30.97,
+     "H4": 28.586,
+     "H7": 26.008
+    },
+    "vorjahr": 30.016
+   }
+  ],
+  "5482": [
+   {
+    "name": "Romande Energie SA",
+    "preis": {
+     "H1": 33.746,
+     "H2": 30.97,
+     "H4": 28.586,
+     "H7": 26.008
+    },
+    "vorjahr": 30.016
+   }
+  ],
+  "5483": [
+   {
+    "name": "Romande Energie SA",
+    "preis": {
+     "H1": 34.046,
+     "H2": 31.27,
+     "H4": 28.886,
+     "H7": 26.308
+    },
+    "vorjahr": 30.316
+   }
+  ],
+  "5484": [
+   {
+    "name": "Romande Energie SA",
+    "preis": {
+     "H1": 33.746,
+     "H2": 30.97,
+     "H4": 28.586,
+     "H7": 26.008
+    },
+    "vorjahr": 30.016
+   }
+  ],
+  "5485": [
+   {
+    "name": "Romande Energie SA",
+    "preis": {
+     "H1": 33.046,
+     "H2": 30.27,
+     "H4": 27.886,
+     "H7": 25.308
+    },
+    "vorjahr": 29.316
+   }
+  ],
+  "5486": [
+   {
+    "name": "Romande Energie SA",
+    "preis": {
+     "H1": 33.746,
+     "H2": 30.97,
+     "H4": 28.586,
+     "H7": 26.008
+    },
+    "vorjahr": 30.016
+   }
+  ],
+  "5487": [
+   {
+    "name": "Romande Energie SA",
+    "preis": {
+     "H1": 33.746,
+     "H2": 30.97,
+     "H4": 28.586,
+     "H7": 26.008
+    },
+    "vorjahr": 30.016
+   }
+  ],
+  "5488": [
+   {
+    "name": "Romande Energie SA",
+    "preis": {
+     "H1": 33.746,
+     "H2": 30.97,
+     "H4": 28.586,
+     "H7": 26.008
+    },
+    "vorjahr": 30.016
+   }
+  ],
+  "5489": [
+   {
+    "name": "Romande Energie SA",
+    "preis": {
+     "H1": 34.046,
+     "H2": 31.27,
+     "H4": 28.886,
+     "H7": 26.308
+    },
+    "vorjahr": 30.316
+   }
+  ],
+  "5490": [
+   {
+    "name": "Romande Energie SA",
+    "preis": {
+     "H1": 33.746,
+     "H2": 30.97,
+     "H4": 28.586,
+     "H7": 26.008
+    },
+    "vorjahr": 30.016
+   }
+  ],
+  "5491": [
+   {
+    "name": "Romande Energie SA",
+    "preis": {
+     "H1": 33.746,
+     "H2": 30.97,
+     "H4": 28.586,
+     "H7": 26.008
+    },
+    "vorjahr": 30.016
+   }
+  ],
+  "5492": [
+   {
+    "name": "Romande Energie SA",
+    "preis": {
+     "H1": 33.746,
+     "H2": 30.97,
+     "H4": 28.586,
+     "H7": 26.008
+    },
+    "vorjahr": 30.016
+   }
+  ],
+  "5493": [
+   {
+    "name": "Romande Energie SA",
+    "preis": {
+     "H1": 33.046,
+     "H2": 30.27,
+     "H4": 27.886,
+     "H7": 25.308
+    },
+    "vorjahr": 29.316
+   }
+  ],
+  "5495": [
+   {
+    "name": "Romande Energie SA",
+    "preis": {
+     "H1": 33.946,
+     "H2": 31.17,
+     "H4": 28.786,
+     "H7": 26.208
+    },
+    "vorjahr": 30.216
+   }
+  ],
+  "5496": [
+   {
+    "name": "Romande Energie SA",
+    "preis": {
+     "H1": 33.746,
+     "H2": 30.97,
+     "H4": 28.586,
+     "H7": 26.008
+    },
+    "vorjahr": 30.016
+   }
+  ],
+  "5497": [
+   {
+    "name": "Romande Energie SA",
+    "preis": {
+     "H1": 33.746,
+     "H2": 30.97,
+     "H4": 28.586,
+     "H7": 26.008
+    },
+    "vorjahr": 30.016
+   }
+  ],
+  "5498": [
+   {
+    "name": "Romande Energie SA",
+    "preis": {
+     "H1": 34.046,
+     "H2": 31.27,
+     "H4": 28.886,
+     "H7": 26.308
+    },
+    "vorjahr": 30.316
+   }
+  ],
+  "5499": [
+   {
+    "name": "Romande Energie SA",
+    "preis": {
+     "H1": 33.046,
+     "H2": 30.27,
+     "H4": 27.886,
+     "H7": 25.308
+    },
+    "vorjahr": 29.316
+   }
+  ],
+  "5501": [
+   {
+    "name": "Romande Energie SA",
+    "preis": {
+     "H1": 33.046,
+     "H2": 30.27,
+     "H4": 27.886,
+     "H7": 25.308
+    },
+    "vorjahr": 29.316
+   }
+  ],
+  "5503": [
+   {
+    "name": "Romande Energie SA",
+    "preis": {
+     "H1": 33.746,
+     "H2": 30.97,
+     "H4": 28.586,
+     "H7": 26.008
+    },
+    "vorjahr": 30.016
+   }
+  ],
+  "5511": [
+   {
+    "name": "Romande Energie SA",
+    "preis": {
+     "H1": 33.746,
+     "H2": 30.97,
+     "H4": 28.586,
+     "H7": 26.008
+    },
+    "vorjahr": 30.016
+   }
+  ],
+  "5512": [
+   {
+    "name": "Romande Energie SA",
+    "preis": {
+     "H1": 33.796,
+     "H2": 31.02,
+     "H4": 28.636,
+     "H7": 26.058
+    },
+    "vorjahr": 30.066
+   }
+  ],
+  "5514": [
+   {
+    "name": "Romande Energie SA",
+    "preis": {
+     "H1": 33.746,
+     "H2": 30.97,
+     "H4": 28.586,
+     "H7": 26.008
+    },
+    "vorjahr": 30.016
+   }
+  ],
+  "5515": [
+   {
+    "name": "Romande Energie SA",
+    "preis": {
+     "H1": 33.046,
+     "H2": 30.27,
+     "H4": 27.886,
+     "H7": 25.308
+    },
+    "vorjahr": 29.316
+   }
+  ],
+  "5516": [
+   {
+    "name": "Romande Energie SA",
+    "preis": {
+     "H1": 33.746,
+     "H2": 30.97,
+     "H4": 28.586,
+     "H7": 26.008
+    },
+    "vorjahr": 30.016
+   }
+  ],
+  "5518": [
+   {
+    "name": "Romande Energie SA",
+    "preis": {
+     "H1": 33.046,
+     "H2": 30.27,
+     "H4": 27.886,
+     "H7": 25.308
+    },
+    "vorjahr": 29.316
+   }
+  ],
+  "5520": [
+   {
+    "name": "Romande Energie SA",
+    "preis": {
+     "H1": 33.046,
+     "H2": 30.27,
+     "H4": 27.886,
+     "H7": 25.308
+    },
+    "vorjahr": 29.316
+   }
+  ],
+  "5521": [
+   {
+    "name": "Romande Energie SA",
+    "preis": {
+     "H1": 33.746,
+     "H2": 30.97,
+     "H4": 28.586,
+     "H7": 26.008
+    },
+    "vorjahr": 30.016
+   }
+  ],
+  "5522": [
+   {
+    "name": "Romande Energie SA",
+    "preis": {
+     "H1": 33.046,
+     "H2": 30.27,
+     "H4": 27.886,
+     "H7": 25.308
+    },
+    "vorjahr": 29.316
+   }
+  ],
+  "5523": [
+   {
+    "name": "Romande Energie SA",
+    "preis": {
+     "H1": 33.746,
+     "H2": 30.97,
+     "H4": 28.586,
+     "H7": 26.008
+    },
+    "vorjahr": 30.016
+   }
+  ],
+  "5527": [
+   {
+    "name": "Romande Energie SA",
+    "preis": {
+     "H1": 33.746,
+     "H2": 30.97,
+     "H4": 28.586,
+     "H7": 26.008
+    },
+    "vorjahr": 30.016
+   }
+  ],
+  "5529": [
+   {
+    "name": "Romande Energie SA",
+    "preis": {
+     "H1": 33.046,
+     "H2": 30.27,
+     "H4": 27.886,
+     "H7": 25.308
+    },
+    "vorjahr": 29.316
+   }
+  ],
+  "5530": [
+   {
+    "name": "Romande Energie SA",
+    "preis": {
+     "H1": 33.046,
+     "H2": 30.27,
+     "H4": 27.886,
+     "H7": 25.308
+    },
+    "vorjahr": 29.316
+   }
+  ],
+  "5531": [
+   {
+    "name": "Romande Energie SA",
+    "preis": {
+     "H1": 33.746,
+     "H2": 30.97,
+     "H4": 28.586,
+     "H7": 26.008
+    },
+    "vorjahr": 30.016
+   }
+  ],
+  "5533": [
+   {
+    "name": "Romande Energie SA",
+    "preis": {
+     "H1": 33.046,
+     "H2": 30.27,
+     "H4": 27.886,
+     "H7": 25.308
+    },
+    "vorjahr": 29.316
+   }
+  ],
+  "5534": [
+   {
+    "name": "Romande Energie SA",
+    "preis": {
+     "H1": 34.446,
+     "H2": 31.67,
+     "H4": 29.286,
+     "H7": 26.708
+    },
+    "vorjahr": 30.716
+   }
+  ],
+  "5535": [
+   {
+    "name": "Romande Energie SA",
+    "preis": {
+     "H1": 33.046,
+     "H2": 30.27,
+     "H4": 27.886,
+     "H7": 25.308
+    },
+    "vorjahr": 29.316
+   }
+  ],
+  "5537": [
+   {
+    "name": "Romande Energie SA",
+    "preis": {
+     "H1": 33.046,
+     "H2": 30.27,
+     "H4": 27.886,
+     "H7": 25.308
+    },
+    "vorjahr": 29.316
+   }
+  ],
+  "5539": [
+   {
+    "name": "Romande Energie SA",
+    "preis": {
+     "H1": 33.746,
+     "H2": 30.97,
+     "H4": 28.586,
+     "H7": 26.008
+    },
+    "vorjahr": 30.016
+   }
+  ],
+  "5540": [
+   {
+    "name": "Romande Energie SA",
+    "preis": {
+     "H1": 33.046,
+     "H2": 30.27,
+     "H4": 27.886,
+     "H7": 25.308
+    },
+    "vorjahr": 29.316
+   }
+  ],
+  "5541": [
+   {
+    "name": "Romande Energie SA",
+    "preis": {
+     "H1": 33.046,
+     "H2": 30.27,
+     "H4": 27.886,
+     "H7": 25.308
+    },
+    "vorjahr": 29.316
+   }
+  ],
+  "5551": [
+   {
+    "name": "Romande Energie SA",
+    "preis": {
+     "H1": 33.746,
+     "H2": 30.97,
+     "H4": 28.586,
+     "H7": 26.008
+    },
+    "vorjahr": 30.016
+   }
+  ],
+  "5552": [
+   {
+    "name": "Romande Energie SA",
+    "preis": {
+     "H1": 33.746,
+     "H2": 30.97,
+     "H4": 28.586,
+     "H7": 26.008
+    },
+    "vorjahr": 30.016
+   }
+  ],
+  "5553": [
+   {
+    "name": "Romande Energie SA",
+    "preis": {
+     "H1": 33.746,
+     "H2": 30.97,
+     "H4": 28.586,
+     "H7": 26.008
+    },
+    "vorjahr": 30.016
+   }
+  ],
+  "5554": [
+   {
+    "name": "Romande Energie SA",
+    "preis": {
+     "H1": 33.746,
+     "H2": 30.97,
+     "H4": 28.586,
+     "H7": 26.008
+    },
+    "vorjahr": 30.016
+   }
+  ],
+  "5555": [
+   {
+    "name": "Romande Energie SA",
+    "preis": {
+     "H1": 33.746,
+     "H2": 30.97,
+     "H4": 28.586,
+     "H7": 26.008
+    },
+    "vorjahr": 30.016
+   }
+  ],
+  "5556": [
+   {
+    "name": "Romande Energie SA",
+    "preis": {
+     "H1": 33.746,
+     "H2": 30.97,
+     "H4": 28.586,
+     "H7": 26.008
+    },
+    "vorjahr": 30.016
+   }
+  ],
+  "5557": [
+   {
+    "name": "Romande Energie SA",
+    "preis": {
+     "H1": 33.746,
+     "H2": 30.97,
+     "H4": 28.586,
+     "H7": 26.008
+    },
+    "vorjahr": 30.016
+   }
+  ],
+  "5559": [
+   {
+    "name": "Romande Energie SA",
+    "preis": {
+     "H1": 34.046,
+     "H2": 31.27,
+     "H4": 28.886,
+     "H7": 26.308
+    },
+    "vorjahr": 30.316
+   }
+  ],
+  "5560": [
+   {
+    "name": "Romande Energie SA",
+    "preis": {
+     "H1": 33.046,
+     "H2": 30.27,
+     "H4": 27.886,
+     "H7": 25.308
+    },
+    "vorjahr": 29.316
+   }
+  ],
+  "5561": [
+   {
+    "name": "Romande Energie SA",
+    "preis": {
+     "H1": 34.046,
+     "H2": 31.27,
+     "H4": 28.886,
+     "H7": 26.308
+    },
+    "vorjahr": 30.316
+   }
+  ],
+  "5562": [
+   {
+    "name": "Romande Energie SA",
+    "preis": {
+     "H1": 33.046,
+     "H2": 30.27,
+     "H4": 27.886,
+     "H7": 25.308
+    },
+    "vorjahr": 29.316
+   }
+  ],
+  "5563": [
+   {
+    "name": "Romande Energie SA",
+    "preis": {
+     "H1": 33.046,
+     "H2": 30.27,
+     "H4": 27.886,
+     "H7": 25.308
+    },
+    "vorjahr": 29.316
+   }
+  ],
+  "5564": [
+   {
+    "name": "Romande Energie SA",
+    "preis": {
+     "H1": 33.046,
+     "H2": 30.27,
+     "H4": 27.886,
+     "H7": 25.308
+    },
+    "vorjahr": 29.316
+   }
+  ],
+  "5565": [
+   {
+    "name": "Romande Energie SA",
+    "preis": {
+     "H1": 33.746,
+     "H2": 30.97,
+     "H4": 28.586,
+     "H7": 26.008
+    },
+    "vorjahr": 30.016
+   }
+  ],
+  "5566": [
+   {
+    "name": "Romande Energie SA",
+    "preis": {
+     "H1": 33.046,
+     "H2": 30.27,
+     "H4": 27.886,
+     "H7": 25.308
+    },
+    "vorjahr": 29.316
+   }
+  ],
+  "5568": [
+   {
+    "name": "Romande Energie SA",
+    "preis": {
+     "H1": 33.746,
+     "H2": 30.97,
+     "H4": 28.586,
+     "H7": 26.008
+    },
+    "vorjahr": 30.016
+   }
+  ],
+  "5571": [
+   {
+    "name": "Romande Energie SA",
+    "preis": {
+     "H1": 33.746,
+     "H2": 30.97,
+     "H4": 28.586,
+     "H7": 26.008
+    },
+    "vorjahr": 30.016
+   }
+  ],
+  "5581": [
+   {
+    "name": "Commune de Belmont, Electricité",
+    "preis": {
+     "H1": 40.139,
+     "H2": 37.412,
+     "H4": 35.257,
+     "H7": 30.909
+    },
+    "vorjahr": 36.037
+   }
+  ],
+  "5582": [
+   {
+    "name": "Romande Energie SA",
+    "preis": {
+     "H1": 33.996,
+     "H2": 31.22,
+     "H4": 28.836,
+     "H7": 26.258
+    },
+    "vorjahr": 30.266
+   }
+  ],
+  "5583": [
+   {
+    "name": "SIE SA",
+    "preis": {
+     "H1": 36.049,
+     "H2": 32.944,
+     "H4": 30.491,
+     "H7": 28.008
+    },
+    "vorjahr": 30.881
+   }
+  ],
+  "5584": [
+   {
+    "name": "Services Industriels de Lausanne",
+    "preis": {
+     "H1": 31.913,
+     "H2": 29.735,
+     "H4": 28.018,
+     "H7": 25.673
+    },
+    "vorjahr": 28.103
+   }
+  ],
+  "5585": [
+   {
+    "name": "Services Industriels de Lausanne",
+    "preis": {
+     "H1": 30.013,
+     "H2": 27.835,
+     "H4": 26.118,
+     "H7": 23.773
+    },
+    "vorjahr": 26.203
+   }
+  ],
+  "5586": [
+   {
+    "name": "Services Industriels de Lausanne",
+    "preis": {
+     "H1": 34.313,
+     "H2": 32.135,
+     "H4": 30.418,
+     "H7": 28.073
+    },
+    "vorjahr": 30.503
+   }
+  ],
+  "5587": [
+   {
+    "name": "Services Industriels de Lausanne",
+    "preis": {
+     "H1": 31.413,
+     "H2": 29.735,
+     "H4": 28.018,
+     "H7": 25.673
+    },
+    "vorjahr": 28.103
+   }
+  ],
+  "5588": [
+   {
+    "name": "Commune de Paudex, Electricité",
+    "preis": {
+     "H1": 28.064,
+     "H2": 25.958,
+     "H4": 22.711,
+     "H7": 20.225
+    },
+    "vorjahr": 23.469
+   }
+  ],
+  "5589": [
+   {
+    "name": "Services Industriels de Lausanne",
+    "preis": {
+     "H1": 31.513,
+     "H2": 29.335,
+     "H4": 27.618,
+     "H7": 25.273
+    },
+    "vorjahr": 27.703
+   }
+  ],
+  "5590": [
+   {
+    "name": "Service Industriel de la Commune, Pully",
+    "preis": {
+     "H1": 34.744,
+     "H2": 32.044,
+     "H4": 29.911,
+     "H7": 27.422
+    },
+    "vorjahr": 32.841
+   }
+  ],
+  "5591": [
+   {
+    "name": "SIE SA",
+    "preis": {
+     "H1": 37.549,
+     "H2": 34.444,
+     "H4": 31.991,
+     "H7": 29.508
+    },
+    "vorjahr": 32.381
+   }
+  ],
+  "5592": [
+   {
+    "name": "Romande Energie SA",
+    "preis": {
+     "H1": 34.946,
+     "H2": 32.17,
+     "H4": 29.786,
+     "H7": 27.208
+    },
+    "vorjahr": 31.216
+   }
+  ],
+  "5601": [
+   {
+    "name": "Romande Energie SA",
+    "preis": {
+     "H1": 33.746,
+     "H2": 30.97,
+     "H4": 28.586,
+     "H7": 26.008
+    },
+    "vorjahr": 30.016
+   }
+  ],
+  "5604": [
+   {
+    "name": "Romande Energie SA",
+    "preis": {
+     "H1": 33.046,
+     "H2": 30.27,
+     "H4": 27.886,
+     "H7": 25.308
+    },
+    "vorjahr": 29.316
+   }
+  ],
+  "5606": [
+   {
+    "name": "Commune de Lutry, Electricité",
+    "preis": {
+     "H1": 27.493,
+     "H2": 26.191,
+     "H4": 25.217,
+     "H7": 22.724
+    },
+    "vorjahr": 26.872
+   },
+   {
+    "name": "Romande Energie SA",
+    "preis": {
+     "H1": 34.446,
+     "H2": 31.67,
+     "H4": 29.286,
+     "H7": 26.708
+    },
+    "vorjahr": 30.716
+   }
+  ],
+  "5607": [
+   {
+    "name": "Romande Energie SA",
+    "preis": {
+     "H1": 33.746,
+     "H2": 30.97,
+     "H4": 28.586,
+     "H7": 26.008
+    },
+    "vorjahr": 30.016
+   }
+  ],
+  "5609": [
+   {
+    "name": "Romande Energie SA",
+    "preis": {
+     "H1": 33.746,
+     "H2": 30.97,
+     "H4": 28.586,
+     "H7": 26.008
+    },
+    "vorjahr": 30.016
+   }
+  ],
+  "5610": [
+   {
+    "name": "Romande Energie SA",
+    "preis": {
+     "H1": 33.746,
+     "H2": 30.97,
+     "H4": 28.586,
+     "H7": 26.008
+    },
+    "vorjahr": 30.016
+   }
+  ],
+  "5611": [
+   {
+    "name": "Romande Energie SA",
+    "preis": {
+     "H1": 33.046,
+     "H2": 30.27,
+     "H4": 27.886,
+     "H7": 25.308
+    },
+    "vorjahr": 29.316
+   }
+  ],
+  "5613": [
+   {
+    "name": "Romande Energie SA",
+    "preis": {
+     "H1": 33.746,
+     "H2": 30.97,
+     "H4": 28.586,
+     "H7": 26.008
+    },
+    "vorjahr": 30.016
+   }
+  ],
+  "5621": [
+   {
+    "name": "Romande Energie SA",
+    "preis": {
+     "H1": 33.746,
+     "H2": 30.97,
+     "H4": 28.586,
+     "H7": 26.008
+    },
+    "vorjahr": 30.016
+   }
+  ],
+  "5622": [
+   {
+    "name": "Romande Energie SA",
+    "preis": {
+     "H1": 33.046,
+     "H2": 30.27,
+     "H4": 27.886,
+     "H7": 25.308
+    },
+    "vorjahr": 29.316
+   }
+  ],
+  "5623": [
+   {
+    "name": "Romande Energie SA",
+    "preis": {
+     "H1": 33.046,
+     "H2": 30.27,
+     "H4": 27.886,
+     "H7": 25.308
+    },
+    "vorjahr": 29.316
+   }
+  ],
+  "5624": [
+   {
+    "name": "Romande Energie SA",
+    "preis": {
+     "H1": 34.446,
+     "H2": 31.67,
+     "H4": 29.286,
+     "H7": 26.708
+    },
+    "vorjahr": 30.716
+   }
+  ],
+  "5627": [
+   {
+    "name": "SIE SA",
+    "preis": {
+     "H1": 36.249,
+     "H2": 33.144,
+     "H4": 30.691,
+     "H7": 28.208
+    },
+    "vorjahr": 31.081
+   }
+  ],
+  "5628": [
+   {
+    "name": "Romande Energie SA",
+    "preis": {
+     "H1": 33.746,
+     "H2": 30.97,
+     "H4": 28.586,
+     "H7": 26.008
+    },
+    "vorjahr": 30.016
+   }
+  ],
+  "5629": [
+   {
+    "name": "Romande Energie SA",
+    "preis": {
+     "H1": 33.046,
+     "H2": 30.27,
+     "H4": 27.886,
+     "H7": 25.308
+    },
+    "vorjahr": 29.316
+   }
+  ],
+  "5631": [
+   {
+    "name": "Romande Energie SA",
+    "preis": {
+     "H1": 33.046,
+     "H2": 30.27,
+     "H4": 27.886,
+     "H7": 25.308
+    },
+    "vorjahr": 29.316
+   }
+  ],
+  "5632": [
+   {
+    "name": "Romande Energie SA",
+    "preis": {
+     "H1": 33.746,
+     "H2": 30.97,
+     "H4": 28.586,
+     "H7": 26.008
+    },
+    "vorjahr": 30.016
+   }
+  ],
+  "5633": [
+   {
+    "name": "Romande Energie SA",
+    "preis": {
+     "H1": 33.046,
+     "H2": 30.27,
+     "H4": 27.886,
+     "H7": 25.308
+    },
+    "vorjahr": 29.316
+   }
+  ],
+  "5634": [
+   {
+    "name": "Romande Energie SA",
+    "preis": {
+     "H1": 33.046,
+     "H2": 30.27,
+     "H4": 27.886,
+     "H7": 25.308
+    },
+    "vorjahr": 29.316
+   }
+  ],
+  "5635": [
+   {
+    "name": "SIE SA",
+    "preis": {
+     "H1": 36.499,
+     "H2": 33.394,
+     "H4": 30.941,
+     "H7": 28.458
+    },
+    "vorjahr": 31.331
+   }
+  ],
+  "5636": [
+   {
+    "name": "Société Electrique des Forces de l'Aubonne SA (SEFA)",
+    "preis": {
+     "H1": 37.097,
+     "H2": 33.902,
+     "H4": 31.307,
+     "H7": 28.122
+    },
+    "vorjahr": 34.781
+   }
+  ],
+  "5637": [
+   {
+    "name": "Romande Energie SA",
+    "preis": {
+     "H1": 33.746,
+     "H2": 30.97,
+     "H4": 28.586,
+     "H7": 26.008
+    },
+    "vorjahr": 30.016
+   }
+  ],
+  "5638": [
+   {
+    "name": "Romande Energie SA",
+    "preis": {
+     "H1": 33.046,
+     "H2": 30.27,
+     "H4": 27.886,
+     "H7": 25.308
+    },
+    "vorjahr": 29.316
+   }
+  ],
+  "5639": [
+   {
+    "name": "Romande Energie SA",
+    "preis": {
+     "H1": 33.046,
+     "H2": 30.27,
+     "H4": 27.886,
+     "H7": 25.308
+    },
+    "vorjahr": 29.316
+   }
+  ],
+  "5640": [
+   {
+    "name": "Romande Energie SA",
+    "preis": {
+     "H1": 33.046,
+     "H2": 30.27,
+     "H4": 27.886,
+     "H7": 25.308
+    },
+    "vorjahr": 29.316
+   }
+  ],
+  "5642": [
+   {
+    "name": "Romande Energie SA",
+    "preis": {
+     "H1": 33.996,
+     "H2": 31.22,
+     "H4": 28.836,
+     "H7": 26.258
+    },
+    "vorjahr": 30.266
+   }
+  ],
+  "5643": [
+   {
+    "name": "Romande Energie SA",
+    "preis": {
+     "H1": 33.746,
+     "H2": 30.97,
+     "H4": 28.586,
+     "H7": 26.008
+    },
+    "vorjahr": 30.016
+   }
+  ],
+  "5645": [
+   {
+    "name": "Romande Energie SA",
+    "preis": {
+     "H1": 33.746,
+     "H2": 30.97,
+     "H4": 28.586,
+     "H7": 26.008
+    },
+    "vorjahr": 30.016
+   }
+  ],
+  "5646": [
+   {
+    "name": "Romande Energie SA",
+    "preis": {
+     "H1": 33.046,
+     "H2": 30.27,
+     "H4": 27.886,
+     "H7": 25.308
+    },
+    "vorjahr": 29.316
+   }
+  ],
+  "5648": [
+   {
+    "name": "Services Industriels de Lausanne",
+    "preis": {
+     "H1": 31.713,
+     "H2": 29.535,
+     "H4": 27.818,
+     "H7": 25.473
+    },
+    "vorjahr": 27.903
+   }
+  ],
+  "5649": [
+   {
+    "name": "Romande Energie SA",
+    "preis": {
+     "H1": 33.746,
+     "H2": 30.97,
+     "H4": 28.586,
+     "H7": 26.008
+    },
+    "vorjahr": 30.016
+   }
+  ],
+  "5650": [
+   {
+    "name": "Romande Energie SA",
+    "preis": {
+     "H1": 33.046,
+     "H2": 30.27,
+     "H4": 27.886,
+     "H7": 25.308
+    },
+    "vorjahr": 29.316
+   }
+  ],
+  "5651": [
+   {
+    "name": "Romande Energie SA",
+    "preis": {
+     "H1": 33.746,
+     "H2": 30.97,
+     "H4": 28.586,
+     "H7": 26.008
+    },
+    "vorjahr": 30.016
+   }
+  ],
+  "5652": [
+   {
+    "name": "Romande Energie SA",
+    "preis": {
+     "H1": 33.046,
+     "H2": 30.27,
+     "H4": 27.886,
+     "H7": 25.308
+    },
+    "vorjahr": 29.316
+   }
+  ],
+  "5653": [
+   {
+    "name": "Romande Energie SA",
+    "preis": {
+     "H1": 33.046,
+     "H2": 30.27,
+     "H4": 27.886,
+     "H7": 25.308
+    },
+    "vorjahr": 29.316
+   }
+  ],
+  "5654": [
+   {
+    "name": "Romande Energie SA",
+    "preis": {
+     "H1": 33.746,
+     "H2": 30.97,
+     "H4": 28.586,
+     "H7": 26.008
+    },
+    "vorjahr": 30.016
+   }
+  ],
+  "5655": [
+   {
+    "name": "Romande Energie SA",
+    "preis": {
+     "H1": 33.046,
+     "H2": 30.27,
+     "H4": 27.886,
+     "H7": 25.308
+    },
+    "vorjahr": 29.316
+   }
+  ],
+  "5656": [
+   {
+    "name": "Romande Energie SA",
+    "preis": {
+     "H1": 33.746,
+     "H2": 30.97,
+     "H4": 28.586,
+     "H7": 26.008
+    },
+    "vorjahr": 30.016
+   }
+  ],
+  "5661": [
+   {
+    "name": "Romande Energie SA",
+    "preis": {
+     "H1": 33.046,
+     "H2": 30.27,
+     "H4": 27.886,
+     "H7": 25.308
+    },
+    "vorjahr": 29.316
+   }
+  ],
+  "5663": [
+   {
+    "name": "Romande Energie SA",
+    "preis": {
+     "H1": 33.046,
+     "H2": 30.27,
+     "H4": 27.886,
+     "H7": 25.308
+    },
+    "vorjahr": 29.316
+   }
+  ],
+  "5665": [
+   {
+    "name": "Romande Energie SA",
+    "preis": {
+     "H1": 33.046,
+     "H2": 30.27,
+     "H4": 27.886,
+     "H7": 25.308
+    },
+    "vorjahr": 29.316
+   }
+  ],
+  "5671": [
+   {
+    "name": "Romande Energie SA",
+    "preis": {
+     "H1": 33.046,
+     "H2": 30.27,
+     "H4": 27.886,
+     "H7": 25.308
+    },
+    "vorjahr": 29.316
+   }
+  ],
+  "5673": [
+   {
+    "name": "Romande Energie SA",
+    "preis": {
+     "H1": 33.046,
+     "H2": 30.27,
+     "H4": 27.886,
+     "H7": 25.308
+    },
+    "vorjahr": 29.316
+   }
+  ],
+  "5674": [
+   {
+    "name": "Romande Energie SA",
+    "preis": {
+     "H1": 33.746,
+     "H2": 30.97,
+     "H4": 28.586,
+     "H7": 26.008
+    },
+    "vorjahr": 30.016
+   }
+  ],
+  "5675": [
+   {
+    "name": "Romande Energie SA",
+    "preis": {
+     "H1": 33.746,
+     "H2": 30.97,
+     "H4": 28.586,
+     "H7": 26.008
+    },
+    "vorjahr": 30.016
+   }
+  ],
+  "5678": [
+   {
+    "name": "Romande Energie SA",
+    "preis": {
+     "H1": 33.746,
+     "H2": 30.97,
+     "H4": 28.586,
+     "H7": 26.008
+    },
+    "vorjahr": 30.016
+   }
+  ],
+  "5680": [
+   {
+    "name": "Romande Energie SA",
+    "preis": {
+     "H1": 33.746,
+     "H2": 30.97,
+     "H4": 28.586,
+     "H7": 26.008
+    },
+    "vorjahr": 30.016
+   }
+  ],
+  "5683": [
+   {
+    "name": "Romande Energie SA",
+    "preis": {
+     "H1": 33.046,
+     "H2": 30.27,
+     "H4": 27.886,
+     "H7": 25.308
+    },
+    "vorjahr": 29.316
+   }
+  ],
+  "5684": [
+   {
+    "name": "Romande Energie SA",
+    "preis": {
+     "H1": 33.046,
+     "H2": 30.27,
+     "H4": 27.886,
+     "H7": 25.308
+    },
+    "vorjahr": 29.316
+   }
+  ],
+  "5688": [
+   {
+    "name": "Romande Energie SA",
+    "preis": {
+     "H1": 33.046,
+     "H2": 30.27,
+     "H4": 27.886,
+     "H7": 25.308
+    },
+    "vorjahr": 29.316
+   }
+  ],
+  "5690": [
+   {
+    "name": "Romande Energie SA",
+    "preis": {
+     "H1": 33.046,
+     "H2": 30.27,
+     "H4": 27.886,
+     "H7": 25.308
+    },
+    "vorjahr": 29.316
+   }
+  ],
+  "5692": [
+   {
+    "name": "Romande Energie SA",
+    "preis": {
+     "H1": 33.346,
+     "H2": 30.57,
+     "H4": 28.186,
+     "H7": 25.608
+    },
+    "vorjahr": 29.616
+   }
+  ],
+  "5693": [
+   {
+    "name": "Romande Energie SA",
+    "preis": {
+     "H1": 33.746,
+     "H2": 30.97,
+     "H4": 28.586,
+     "H7": 26.008
+    },
+    "vorjahr": 30.016
+   }
+  ],
+  "5701": [
+   {
+    "name": "Romande Energie SA",
+    "preis": {
+     "H1": 33.046,
+     "H2": 30.27,
+     "H4": 27.886,
+     "H7": 25.308
+    },
+    "vorjahr": 29.316
+   }
+  ],
+  "5702": [
+   {
+    "name": "Romande Energie SA",
+    "preis": {
+     "H1": 33.746,
+     "H2": 30.97,
+     "H4": 28.586,
+     "H7": 26.008
+    },
+    "vorjahr": 30.016
+   }
+  ],
+  "5703": [
+   {
+    "name": "Romande Energie SA",
+    "preis": {
+     "H1": 33.746,
+     "H2": 30.97,
+     "H4": 28.586,
+     "H7": 26.008
+    },
+    "vorjahr": 30.016
+   }
+  ],
+  "5704": [
+   {
+    "name": "Romande Energie SA",
+    "preis": {
+     "H1": 34.146,
+     "H2": 31.37,
+     "H4": 28.986,
+     "H7": 26.408
+    },
+    "vorjahr": 30.416
+   },
+   {
+    "name": "Société Electrique Intercommunale de la Côte SA",
+    "preis": {
+     "H1": 36.307,
+     "H2": 34.116,
+     "H4": 32.527,
+     "H7": 29.291
+    },
+    "vorjahr": 30.439
+   }
+  ],
+  "5705": [
+   {
+    "name": "Romande Energie SA",
+    "preis": {
+     "H1": 33.746,
+     "H2": 30.97,
+     "H4": 28.586,
+     "H7": 26.008
+    },
+    "vorjahr": 30.016
+   }
+  ],
+  "5706": [
+   {
+    "name": "Romande Energie SA",
+    "preis": {
+     "H1": 33.746,
+     "H2": 30.97,
+     "H4": 28.586,
+     "H7": 26.008
+    },
+    "vorjahr": 30.016
+   }
+  ],
+  "5707": [
+   {
+    "name": "Romande Energie SA",
+    "preis": {
+     "H1": 33.746,
+     "H2": 30.97,
+     "H4": 28.586,
+     "H7": 26.008
+    },
+    "vorjahr": 30.016
+   }
+  ],
+  "5708": [
+   {
+    "name": "Romande Energie SA",
+    "preis": {
+     "H1": 33.046,
+     "H2": 30.27,
+     "H4": 27.886,
+     "H7": 25.308
+    },
+    "vorjahr": 29.316
+   }
+  ],
+  "5709": [
+   {
+    "name": "Romande Energie SA",
+    "preis": {
+     "H1": 33.046,
+     "H2": 30.27,
+     "H4": 27.886,
+     "H7": 25.308
+    },
+    "vorjahr": 29.316
+   }
+  ],
+  "5710": [
+   {
+    "name": "Société Electrique Intercommunale de la Côte SA",
+    "preis": {
+     "H1": 35.907,
+     "H2": 33.716,
+     "H4": 32.127,
+     "H7": 28.891
+    },
+    "vorjahr": 30.039
+   }
+  ],
+  "5711": [
+   {
+    "name": "Romande Energie SA",
+    "preis": {
+     "H1": 33.046,
+     "H2": 30.27,
+     "H4": 27.886,
+     "H7": 25.308
+    },
+    "vorjahr": 29.316
+   }
+  ],
+  "5712": [
+   {
+    "name": "Romande Energie SA",
+    "preis": {
+     "H1": 33.746,
+     "H2": 30.97,
+     "H4": 28.586,
+     "H7": 26.008
+    },
+    "vorjahr": 30.016
+   }
+  ],
+  "5713": [
+   {
+    "name": "Romande Energie SA",
+    "preis": {
+     "H1": 33.746,
+     "H2": 30.97,
+     "H4": 28.586,
+     "H7": 26.008
+    },
+    "vorjahr": 30.016
+   }
+  ],
+  "5714": [
+   {
+    "name": "Romande Energie SA",
+    "preis": {
+     "H1": 33.746,
+     "H2": 30.97,
+     "H4": 28.586,
+     "H7": 26.008
+    },
+    "vorjahr": 30.016
+   }
+  ],
+  "5715": [
+   {
+    "name": "Société Electrique Intercommunale de la Côte SA",
+    "preis": {
+     "H1": 35.907,
+     "H2": 33.716,
+     "H4": 32.127,
+     "H7": 28.891
+    },
+    "vorjahr": 30.039
+   }
+  ],
+  "5716": [
+   {
+    "name": "Romande Energie SA",
+    "preis": {
+     "H1": 34.746,
+     "H2": 31.97,
+     "H4": 29.586,
+     "H7": 27.008
+    },
+    "vorjahr": 31.016
+   }
+  ],
+  "5717": [
+   {
+    "name": "Romande Energie SA",
+    "preis": {
+     "H1": 33.746,
+     "H2": 30.97,
+     "H4": 28.586,
+     "H7": 26.008
+    },
+    "vorjahr": 30.016
+   }
+  ],
+  "5718": [
+   {
+    "name": "Romande Energie SA",
+    "preis": {
+     "H1": 33.746,
+     "H2": 30.97,
+     "H4": 28.586,
+     "H7": 26.008
+    },
+    "vorjahr": 30.016
+   }
+  ],
+  "5719": [
+   {
+    "name": "Romande Energie SA",
+    "preis": {
+     "H1": 33.046,
+     "H2": 30.27,
+     "H4": 27.886,
+     "H7": 25.308
+    },
+    "vorjahr": 29.316
+   }
+  ],
+  "5720": [
+   {
+    "name": "Romande Energie SA",
+    "preis": {
+     "H1": 33.046,
+     "H2": 30.27,
+     "H4": 27.886,
+     "H7": 25.308
+    },
+    "vorjahr": 29.316
+   }
+  ],
+  "5721": [
+   {
+    "name": "Société Electrique Intercommunale de la Côte SA",
+    "preis": {
+     "H1": 37.507,
+     "H2": 35.316,
+     "H4": 33.727,
+     "H7": 30.491
+    },
+    "vorjahr": 31.639
+   }
+  ],
+  "5722": [
+   {
+    "name": "Romande Energie SA",
+    "preis": {
+     "H1": 33.746,
+     "H2": 30.97,
+     "H4": 28.586,
+     "H7": 26.008
+    },
+    "vorjahr": 30.016
+   }
+  ],
+  "5723": [
+   {
+    "name": "Romande Energie SA",
+    "preis": {
+     "H1": 33.746,
+     "H2": 30.97,
+     "H4": 28.586,
+     "H7": 26.008
+    },
+    "vorjahr": 30.016
+   }
+  ],
+  "5724": [
+   {
+    "name": "Services industriels de la Ville de Nyon",
+    "preis": {
+     "H1": 34.659,
+     "H2": 32.018,
+     "H4": 29.932,
+     "H7": 26.813
+    },
+    "vorjahr": 33.202
+   }
+  ],
+  "5725": [
+   {
+    "name": "Société Electrique Intercommunale de la Côte SA",
+    "preis": {
+     "H1": 35.907,
+     "H2": 33.716,
+     "H4": 32.127,
+     "H7": 28.891
+    },
+    "vorjahr": 30.039
+   }
+  ],
+  "5726": [
+   {
+    "name": "Romande Energie SA",
+    "preis": {
+     "H1": 33.046,
+     "H2": 30.27,
+     "H4": 27.886,
+     "H7": 25.308
+    },
+    "vorjahr": 29.316
+   }
+  ],
+  "5727": [
+   {
+    "name": "Romande Energie SA",
+    "preis": {
+     "H1": 33.746,
+     "H2": 30.97,
+     "H4": 28.586,
+     "H7": 26.008
+    },
+    "vorjahr": 30.016
+   }
+  ],
+  "5728": [
+   {
+    "name": "Romande Energie SA",
+    "preis": {
+     "H1": 33.746,
+     "H2": 30.97,
+     "H4": 28.586,
+     "H7": 26.008
+    },
+    "vorjahr": 30.016
+   }
+  ],
+  "5729": [
+   {
+    "name": "Romande Energie SA",
+    "preis": {
+     "H1": 33.046,
+     "H2": 30.27,
+     "H4": 27.886,
+     "H7": 25.308
+    },
+    "vorjahr": 29.316
+   }
+  ],
+  "5730": [
+   {
+    "name": "Romande Energie SA",
+    "preis": {
+     "H1": 33.046,
+     "H2": 30.27,
+     "H4": 27.886,
+     "H7": 25.308
+    },
+    "vorjahr": 29.316
+   }
+  ],
+  "5731": [
+   {
+    "name": "Romande Energie SA",
+    "preis": {
+     "H1": 33.046,
+     "H2": 30.27,
+     "H4": 27.886,
+     "H7": 25.308
+    },
+    "vorjahr": 29.316
+   }
+  ],
+  "5732": [
+   {
+    "name": "Société Electrique Intercommunale de la Côte SA",
+    "preis": {
+     "H1": 35.907,
+     "H2": 33.716,
+     "H4": 32.127,
+     "H7": 28.891
+    },
+    "vorjahr": 30.039
+   }
+  ],
+  "5741": [
+   {
+    "name": "Romande Energie SA",
+    "preis": {
+     "H1": 33.746,
+     "H2": 30.97,
+     "H4": 28.586,
+     "H7": 26.008
+    },
+    "vorjahr": 30.016
+   }
+  ],
+  "5742": [
+   {
+    "name": "Romande Energie SA",
+    "preis": {
+     "H1": 33.746,
+     "H2": 30.97,
+     "H4": 28.586,
+     "H7": 26.008
+    },
+    "vorjahr": 30.016
+   }
+  ],
+  "5743": [
+   {
+    "name": "Romande Energie SA",
+    "preis": {
+     "H1": 33.746,
+     "H2": 30.97,
+     "H4": 28.586,
+     "H7": 26.008
+    },
+    "vorjahr": 30.016
+   }
+  ],
+  "5744": [
+   {
+    "name": "VOé distribution SA",
+    "preis": {
+     "H1": 40.799,
+     "H2": 37.058,
+     "H4": 33.519,
+     "H7": 27.0
+    },
+    "vorjahr": 35.252
+   }
+  ],
+  "5745": [
+   {
+    "name": "Romande Energie SA",
+    "preis": {
+     "H1": 33.746,
+     "H2": 30.97,
+     "H4": 28.586,
+     "H7": 26.008
+    },
+    "vorjahr": 30.016
+   }
+  ],
+  "5746": [
+   {
+    "name": "Romande Energie SA",
+    "preis": {
+     "H1": 33.746,
+     "H2": 30.97,
+     "H4": 28.586,
+     "H7": 26.008
+    },
+    "vorjahr": 30.016
+   }
+  ],
+  "5747": [
+   {
+    "name": "Romande Energie SA",
+    "preis": {
+     "H1": 33.746,
+     "H2": 30.97,
+     "H4": 28.586,
+     "H7": 26.008
+    },
+    "vorjahr": 30.016
+   }
+  ],
+  "5748": [
+   {
+    "name": "Romande Energie SA",
+    "preis": {
+     "H1": 33.746,
+     "H2": 30.97,
+     "H4": 28.586,
+     "H7": 26.008
+    },
+    "vorjahr": 30.016
+   }
+  ],
+  "5749": [
+   {
+    "name": "Romande Energie SA",
+    "preis": {
+     "H1": 33.746,
+     "H2": 30.97,
+     "H4": 28.586,
+     "H7": 26.008
+    },
+    "vorjahr": 30.016
+   }
+  ],
+  "5750": [
+   {
+    "name": "Romande Energie SA",
+    "preis": {
+     "H1": 33.746,
+     "H2": 30.97,
+     "H4": 28.586,
+     "H7": 26.008
+    },
+    "vorjahr": 30.016
+   }
+  ],
+  "5752": [
+   {
+    "name": "Romande Energie SA",
+    "preis": {
+     "H1": 33.746,
+     "H2": 30.97,
+     "H4": 28.586,
+     "H7": 26.008
+    },
+    "vorjahr": 30.016
+   }
+  ],
+  "5754": [
+   {
+    "name": "Romande Energie SA",
+    "preis": {
+     "H1": 33.746,
+     "H2": 30.97,
+     "H4": 28.586,
+     "H7": 26.008
+    },
+    "vorjahr": 30.016
+   }
+  ],
+  "5755": [
+   {
+    "name": "Romande Energie SA",
+    "preis": {
+     "H1": 33.046,
+     "H2": 30.27,
+     "H4": 27.886,
+     "H7": 25.308
+    },
+    "vorjahr": 29.316
+   },
+   {
+    "name": "VOé distribution SA",
+    "preis": {
+     "H1": 40.099,
+     "H2": 36.358,
+     "H4": 32.819,
+     "H7": 26.3
+    },
+    "vorjahr": 34.552
+   }
+  ],
+  "5756": [
+   {
+    "name": "Romande Energie SA",
+    "preis": {
+     "H1": 33.746,
+     "H2": 30.97,
+     "H4": 28.586,
+     "H7": 26.008
+    },
+    "vorjahr": 30.016
+   },
+   {
+    "name": "VOé distribution SA",
+    "preis": {
+     "H1": 40.799,
+     "H2": 37.058,
+     "H4": 33.519,
+     "H7": 27.0
+    },
+    "vorjahr": 35.252
+   }
+  ],
+  "5757": [
+   {
+    "name": "Romande Energie SA",
+    "preis": {
+     "H1": 33.746,
+     "H2": 30.97,
+     "H4": 28.586,
+     "H7": 26.008
+    },
+    "vorjahr": 30.046
+   },
+   {
+    "name": "VOé distribution SA",
+    "preis": {
+     "H1": 40.829,
+     "H2": 37.088,
+     "H4": 33.549,
+     "H7": 27.03
+    },
+    "vorjahr": 35.282
+   }
+  ],
+  "5758": [
+   {
+    "name": "Romande Energie SA",
+    "preis": {
+     "H1": 33.746,
+     "H2": 30.97,
+     "H4": 28.586,
+     "H7": 26.008
+    },
+    "vorjahr": 30.016
+   }
+  ],
+  "5759": [
+   {
+    "name": "Romande Energie SA",
+    "preis": {
+     "H1": 33.746,
+     "H2": 30.97,
+     "H4": 28.586,
+     "H7": 26.008
+    },
+    "vorjahr": 30.016
+   }
+  ],
+  "5760": [
+   {
+    "name": "Romande Energie SA",
+    "preis": {
+     "H1": 33.046,
+     "H2": 30.27,
+     "H4": 27.886,
+     "H7": 25.308
+    },
+    "vorjahr": 29.316
+   }
+  ],
+  "5761": [
+   {
+    "name": "Romande Energie SA",
+    "preis": {
+     "H1": 33.746,
+     "H2": 30.97,
+     "H4": 28.586,
+     "H7": 26.008
+    },
+    "vorjahr": 30.016
+   }
+  ],
+  "5762": [
+   {
+    "name": "Romande Energie SA",
+    "preis": {
+     "H1": 33.046,
+     "H2": 30.27,
+     "H4": 27.886,
+     "H7": 25.308
+    },
+    "vorjahr": 29.316
+   }
+  ],
+  "5763": [
+   {
+    "name": "Romande Energie SA",
+    "preis": {
+     "H1": 33.746,
+     "H2": 30.97,
+     "H4": 28.586,
+     "H7": 26.008
+    },
+    "vorjahr": 30.016
+   }
+  ],
+  "5764": [
+   {
+    "name": "VOé distribution SA",
+    "preis": {
+     "H1": 40.799,
+     "H2": 37.058,
+     "H4": 33.519,
+     "H7": 27.0
+    },
+    "vorjahr": 35.252
+   }
+  ],
+  "5765": [
+   {
+    "name": "VOé distribution SA",
+    "preis": {
+     "H1": 40.799,
+     "H2": 37.058,
+     "H4": 33.519,
+     "H7": 27.0
+    },
+    "vorjahr": 35.252
+   }
+  ],
+  "5766": [
+   {
+    "name": "Romande Energie SA",
+    "preis": {
+     "H1": 33.746,
+     "H2": 30.97,
+     "H4": 28.586,
+     "H7": 26.008
+    },
+    "vorjahr": 30.016
+   }
+  ],
+  "5785": [
+   {
+    "name": "Romande Energie SA",
+    "preis": {
+     "H1": 33.046,
+     "H2": 30.27,
+     "H4": 27.886,
+     "H7": 25.308
+    },
+    "vorjahr": 29.316
+   }
+  ],
+  "5790": [
+   {
+    "name": "Groupe E SA",
+    "preis": {
+     "H1": 33.467,
+     "H2": 30.282,
+     "H4": 27.805,
+     "H7": 24.233
+    },
+    "vorjahr": 28.603
+   }
+  ],
+  "5792": [
+   {
+    "name": "Romande Energie SA",
+    "preis": {
+     "H1": 34.246,
+     "H2": 31.47,
+     "H4": 29.086,
+     "H7": 26.508
+    },
+    "vorjahr": 30.016
+   }
+  ],
+  "5798": [
+   {
+    "name": "Romande Energie SA",
+    "preis": {
+     "H1": 33.046,
+     "H2": 30.27,
+     "H4": 27.886,
+     "H7": 25.308
+    },
+    "vorjahr": 29.316
+   }
+  ],
+  "5799": [
+   {
+    "name": "Romande Energie SA",
+    "preis": {
+     "H1": 33.746,
+     "H2": 30.97,
+     "H4": 28.586,
+     "H7": 26.008
+    },
+    "vorjahr": 30.016
+   }
+  ],
+  "5803": [
+   {
+    "name": "Romande Energie SA",
+    "preis": {
+     "H1": 33.046,
+     "H2": 30.27,
+     "H4": 27.886,
+     "H7": 25.308
+    },
+    "vorjahr": 29.316
+   }
+  ],
+  "5804": [
+   {
+    "name": "Romande Energie SA",
+    "preis": {
+     "H1": 33.746,
+     "H2": 30.97,
+     "H4": 28.586,
+     "H7": 26.008
+    },
+    "vorjahr": 30.016
+   }
+  ],
+  "5805": [
+   {
+    "name": "Romande Energie SA",
+    "preis": {
+     "H1": 33.746,
+     "H2": 30.97,
+     "H4": 28.586,
+     "H7": 26.008
+    },
+    "vorjahr": 30.016
+   }
+  ],
+  "5806": [
+   {
+    "name": "Romande Energie SA",
+    "preis": {
+     "H1": 33.046,
+     "H2": 30.27,
+     "H4": 27.886,
+     "H7": 25.308
+    },
+    "vorjahr": 29.316
+   }
+  ],
+  "5812": [
+   {
+    "name": "Romande Energie SA",
+    "preis": {
+     "H1": 33.746,
+     "H2": 30.97,
+     "H4": 28.586,
+     "H7": 26.008
+    },
+    "vorjahr": 30.016
+   }
+  ],
+  "5813": [
+   {
+    "name": "Groupe E SA",
+    "preis": {
+     "H1": 33.467,
+     "H2": 30.282,
+     "H4": 27.805,
+     "H7": 24.233
+    },
+    "vorjahr": 28.603
+   }
+  ],
+  "5816": [
+   {
+    "name": "Groupe E SA",
+    "preis": {
+     "H1": 33.467,
+     "H2": 30.282,
+     "H4": 27.805,
+     "H7": 24.233
+    },
+    "vorjahr": 28.603
+   }
+  ],
+  "5817": [
+   {
+    "name": "Groupe E SA",
+    "preis": {
+     "H1": 33.467,
+     "H2": 30.282,
+     "H4": 27.805,
+     "H7": 24.233
+    },
+    "vorjahr": 28.603
+   }
+  ],
+  "5819": [
+   {
+    "name": "Romande Energie SA",
+    "preis": {
+     "H1": 33.746,
+     "H2": 30.97,
+     "H4": 28.586,
+     "H7": 26.008
+    },
+    "vorjahr": 30.016
+   }
+  ],
+  "5821": [
+   {
+    "name": "Groupe E SA",
+    "preis": {
+     "H1": 32.767,
+     "H2": 29.582,
+     "H4": 27.105,
+     "H7": 23.533
+    },
+    "vorjahr": 27.903
+   }
+  ],
+  "5822": [
+   {
+    "name": "Groupe E SA",
+    "preis": {
+     "H1": 33.467,
+     "H2": 30.282,
+     "H4": 27.805,
+     "H7": 24.233
+    },
+    "vorjahr": 28.603
+   }
+  ],
+  "5827": [
+   {
+    "name": "Groupe E SA",
+    "preis": {
+     "H1": 33.467,
+     "H2": 30.282,
+     "H4": 27.805,
+     "H7": 24.233
+    },
+    "vorjahr": 28.603
+   }
+  ],
+  "5828": [
+   {
+    "name": "Romande Energie SA",
+    "preis": {
+     "H1": 33.746,
+     "H2": 30.97,
+     "H4": 28.586,
+     "H7": 26.008
+    },
+    "vorjahr": 30.016
+   }
+  ],
+  "5830": [
+   {
+    "name": "Romande Energie SA",
+    "preis": {
+     "H1": 33.046,
+     "H2": 30.27,
+     "H4": 27.886,
+     "H7": 25.308
+    },
+    "vorjahr": 29.316
+   }
+  ],
+  "5831": [
+   {
+    "name": "Romande Energie SA",
+    "preis": {
+     "H1": 33.746,
+     "H2": 30.97,
+     "H4": 28.586,
+     "H7": 26.008
+    },
+    "vorjahr": 30.016
+   }
+  ],
+  "5841": [
+   {
+    "name": "Groupe E SA",
+    "preis": {
+     "H1": 33.467,
+     "H2": 30.282,
+     "H4": 27.805,
+     "H7": 24.233
+    },
+    "vorjahr": 28.603
+   }
+  ],
+  "5842": [
+   {
+    "name": "Groupe E SA",
+    "preis": {
+     "H1": 33.467,
+     "H2": 30.282,
+     "H4": 27.805,
+     "H7": 24.233
+    },
+    "vorjahr": 28.603
+   }
+  ],
+  "5843": [
+   {
+    "name": "Groupe E SA",
+    "preis": {
+     "H1": 33.467,
+     "H2": 30.282,
+     "H4": 27.805,
+     "H7": 24.233
+    },
+    "vorjahr": 28.603
+   }
+  ],
+  "5851": [
+   {
+    "name": "Société Electrique des Forces de l'Aubonne SA (SEFA)",
+    "preis": {
+     "H1": 37.097,
+     "H2": 33.902,
+     "H4": 31.307,
+     "H7": 28.122
+    },
+    "vorjahr": 34.785
+   }
+  ],
+  "5852": [
+   {
+    "name": "Romande Energie SA",
+    "preis": {
+     "H1": 33.046,
+     "H2": 30.27,
+     "H4": 27.886,
+     "H7": 25.308
+    },
+    "vorjahr": 29.316
+   }
+  ],
+  "5853": [
+   {
+    "name": "Romande Energie SA",
+    "preis": {
+     "H1": 33.746,
+     "H2": 30.97,
+     "H4": 28.586,
+     "H7": 26.008
+    },
+    "vorjahr": 30.016
+   }
+  ],
+  "5854": [
+   {
+    "name": "Romande Energie SA",
+    "preis": {
+     "H1": 33.746,
+     "H2": 30.97,
+     "H4": 28.586,
+     "H7": 26.008
+    },
+    "vorjahr": 30.016
+   }
+  ],
+  "5855": [
+   {
+    "name": "Romande Energie SA",
+    "preis": {
+     "H1": 33.046,
+     "H2": 30.27,
+     "H4": 27.886,
+     "H7": 25.308
+    },
+    "vorjahr": 29.316
+   }
+  ],
+  "5856": [
+   {
+    "name": "Romande Energie SA",
+    "preis": {
+     "H1": 33.046,
+     "H2": 30.27,
+     "H4": 27.886,
+     "H7": 25.308
+    },
+    "vorjahr": 29.316
+   }
+  ],
+  "5857": [
+   {
+    "name": "Romande Energie SA",
+    "preis": {
+     "H1": 33.746,
+     "H2": 30.97,
+     "H4": 28.586,
+     "H7": 26.008
+    },
+    "vorjahr": 30.016
+   }
+  ],
+  "5858": [
+   {
+    "name": "Romande Energie SA",
+    "preis": {
+     "H1": 33.746,
+     "H2": 30.97,
+     "H4": 28.586,
+     "H7": 26.008
+    },
+    "vorjahr": 30.016
+   }
+  ],
+  "5859": [
+   {
+    "name": "Romande Energie SA",
+    "preis": {
+     "H1": 33.746,
+     "H2": 30.97,
+     "H4": 28.586,
+     "H7": 26.008
+    },
+    "vorjahr": 30.016
+   }
+  ],
+  "5860": [
+   {
+    "name": "Romande Energie SA",
+    "preis": {
+     "H1": 33.046,
+     "H2": 30.27,
+     "H4": 27.886,
+     "H7": 25.308
+    },
+    "vorjahr": 29.316
+   }
+  ],
+  "5861": [
+   {
+    "name": "Romande Energie SA",
+    "preis": {
+     "H1": 33.746,
+     "H2": 30.97,
+     "H4": 28.586,
+     "H7": 26.008
+    },
+    "vorjahr": 30.016
+   }
+  ],
+  "5862": [
+   {
+    "name": "Romande Energie SA",
+    "preis": {
+     "H1": 33.746,
+     "H2": 30.97,
+     "H4": 28.586,
+     "H7": 26.008
+    },
+    "vorjahr": 30.016
+   }
+  ],
+  "5863": [
+   {
+    "name": "Romande Energie SA",
+    "preis": {
+     "H1": 33.746,
+     "H2": 30.97,
+     "H4": 28.586,
+     "H7": 26.008
+    },
+    "vorjahr": 30.016
+   }
+  ],
+  "5882": [
+   {
+    "name": "Romande Energie SA",
+    "preis": {
+     "H1": 34.246,
+     "H2": 31.47,
+     "H4": 29.086,
+     "H7": 26.508
+    },
+    "vorjahr": 30.516
+   }
+  ],
+  "5883": [
+   {
+    "name": "Romande Energie SA",
+    "preis": {
+     "H1": 33.746,
+     "H2": 30.97,
+     "H4": 28.586,
+     "H7": 26.008
+    },
+    "vorjahr": 30.016
+   }
+  ],
+  "5884": [
+   {
+    "name": "Romande Energie SA",
+    "preis": {
+     "H1": 33.946,
+     "H2": 31.17,
+     "H4": 28.786,
+     "H7": 26.208
+    },
+    "vorjahr": 30.216
+   }
+  ],
+  "5885": [
+   {
+    "name": "Romande Energie SA",
+    "preis": {
+     "H1": 33.746,
+     "H2": 30.97,
+     "H4": 28.586,
+     "H7": 26.008
+    },
+    "vorjahr": 30.016
+   }
+  ],
+  "5886": [
+   {
+    "name": "Romande Energie SA",
+    "preis": {
+     "H1": 34.246,
+     "H2": 31.47,
+     "H4": 29.086,
+     "H7": 26.508
+    },
+    "vorjahr": 30.516
+   }
+  ],
+  "5889": [
+   {
+    "name": "Romande Energie SA",
+    "preis": {
+     "H1": 34.046,
+     "H2": 31.27,
+     "H4": 28.886,
+     "H7": 26.308
+    },
+    "vorjahr": 30.316
+   }
+  ],
+  "5890": [
+   {
+    "name": "Romande Energie SA",
+    "preis": {
+     "H1": 34.596,
+     "H2": 31.82,
+     "H4": 29.436,
+     "H7": 26.858
+    },
+    "vorjahr": 30.866
+   }
+  ],
+  "5891": [
+   {
+    "name": "Romande Energie SA",
+    "preis": {
+     "H1": 33.946,
+     "H2": 31.17,
+     "H4": 28.786,
+     "H7": 26.208
+    },
+    "vorjahr": 30.216
+   }
+  ],
+  "5892": [
+   {
+    "name": "Romande Energie SA",
+    "preis": {
+     "H1": 33.746,
+     "H2": 30.97,
+     "H4": 28.586,
+     "H7": 26.008
+    },
+    "vorjahr": 30.016
+   }
+  ],
+  "5902": [
+   {
+    "name": "Romande Energie SA",
+    "preis": {
+     "H1": 33.046,
+     "H2": 30.27,
+     "H4": 27.886,
+     "H7": 25.308
+    },
+    "vorjahr": 29.316
+   }
+  ],
+  "5903": [
+   {
+    "name": "Romande Energie SA",
+    "preis": {
+     "H1": 33.746,
+     "H2": 30.97,
+     "H4": 28.586,
+     "H7": 26.008
+    },
+    "vorjahr": 30.016
+   }
+  ],
+  "5904": [
+   {
+    "name": "Romande Energie SA",
+    "preis": {
+     "H1": 33.746,
+     "H2": 30.97,
+     "H4": 28.586,
+     "H7": 26.008
+    },
+    "vorjahr": 30.016
+   }
+  ],
+  "5905": [
+   {
+    "name": "Romande Energie SA",
+    "preis": {
+     "H1": 33.046,
+     "H2": 30.27,
+     "H4": 27.886,
+     "H7": 25.308
+    },
+    "vorjahr": 29.316
+   }
+  ],
+  "5907": [
+   {
+    "name": "Romande Energie SA",
+    "preis": {
+     "H1": 33.046,
+     "H2": 30.27,
+     "H4": 27.886,
+     "H7": 25.308
+    },
+    "vorjahr": 29.316
+   }
+  ],
+  "5908": [
+   {
+    "name": "Romande Energie SA",
+    "preis": {
+     "H1": 33.746,
+     "H2": 30.97,
+     "H4": 28.586,
+     "H7": 26.008
+    },
+    "vorjahr": 30.016
+   }
+  ],
+  "5909": [
+   {
+    "name": "Romande Energie SA",
+    "preis": {
+     "H1": 33.046,
+     "H2": 30.27,
+     "H4": 27.886,
+     "H7": 25.308
+    },
+    "vorjahr": 29.316
+   }
+  ],
+  "5910": [
+   {
+    "name": "Romande Energie SA",
+    "preis": {
+     "H1": 33.746,
+     "H2": 30.97,
+     "H4": 28.586,
+     "H7": 26.008
+    },
+    "vorjahr": 30.016
+   }
+  ],
+  "5911": [
+   {
+    "name": "Romande Energie SA",
+    "preis": {
+     "H1": 33.046,
+     "H2": 30.27,
+     "H4": 27.886,
+     "H7": 25.308
+    },
+    "vorjahr": 29.316
+   }
+  ],
+  "5912": [
+   {
+    "name": "Romande Energie SA",
+    "preis": {
+     "H1": 33.746,
+     "H2": 30.97,
+     "H4": 28.586,
+     "H7": 26.008
+    },
+    "vorjahr": 30.016
+   }
+  ],
+  "5913": [
+   {
+    "name": "Romande Energie SA",
+    "preis": {
+     "H1": 33.746,
+     "H2": 30.97,
+     "H4": 28.586,
+     "H7": 26.008
+    },
+    "vorjahr": 30.016
+   }
+  ],
+  "5914": [
+   {
+    "name": "Romande Energie SA",
+    "preis": {
+     "H1": 33.046,
+     "H2": 30.27,
+     "H4": 27.886,
+     "H7": 25.308
+    },
+    "vorjahr": 29.316
+   }
+  ],
+  "5921": [
+   {
+    "name": "Romande Energie SA",
+    "preis": {
+     "H1": 33.046,
+     "H2": 30.27,
+     "H4": 27.886,
+     "H7": 25.308
+    },
+    "vorjahr": 29.316
+   }
+  ],
+  "5922": [
+   {
+    "name": "Romande Energie SA",
+    "preis": {
+     "H1": 33.746,
+     "H2": 30.97,
+     "H4": 28.586,
+     "H7": 26.008
+    },
+    "vorjahr": 30.016
+   }
+  ],
+  "5923": [
+   {
+    "name": "Romande Energie SA",
+    "preis": {
+     "H1": 33.046,
+     "H2": 30.27,
+     "H4": 27.886,
+     "H7": 25.308
+    },
+    "vorjahr": 29.316
+   }
+  ],
+  "5924": [
+   {
+    "name": "Romande Energie SA",
+    "preis": {
+     "H1": 33.046,
+     "H2": 30.27,
+     "H4": 27.886,
+     "H7": 25.308
+    },
+    "vorjahr": 29.316
+   }
+  ],
+  "5925": [
+   {
+    "name": "Romande Energie SA",
+    "preis": {
+     "H1": 33.046,
+     "H2": 30.27,
+     "H4": 27.886,
+     "H7": 25.308
+    },
+    "vorjahr": 29.316
+   }
+  ],
+  "5926": [
+   {
+    "name": "Romande Energie SA",
+    "preis": {
+     "H1": 33.746,
+     "H2": 30.97,
+     "H4": 28.586,
+     "H7": 26.008
+    },
+    "vorjahr": 30.016
+   }
+  ],
+  "5928": [
+   {
+    "name": "Romande Energie SA",
+    "preis": {
+     "H1": 33.046,
+     "H2": 30.27,
+     "H4": 27.886,
+     "H7": 25.308
+    },
+    "vorjahr": 29.316
+   }
+  ],
+  "5929": [
+   {
+    "name": "Romande Energie SA",
+    "preis": {
+     "H1": 33.746,
+     "H2": 30.97,
+     "H4": 28.586,
+     "H7": 26.008
+    },
+    "vorjahr": 30.016
+   }
+  ],
+  "5931": [
+   {
+    "name": "Romande Energie SA",
+    "preis": {
+     "H1": 33.746,
+     "H2": 30.97,
+     "H4": 28.586,
+     "H7": 26.008
+    },
+    "vorjahr": 30.016
+   }
+  ],
+  "5932": [
+   {
+    "name": "Romande Energie SA",
+    "preis": {
+     "H1": 33.046,
+     "H2": 30.27,
+     "H4": 27.886,
+     "H7": 25.308
+    },
+    "vorjahr": 29.316
+   }
+  ],
+  "5933": [
+   {
+    "name": "Romande Energie SA",
+    "preis": {
+     "H1": 33.746,
+     "H2": 30.97,
+     "H4": 28.586,
+     "H7": 26.008
+    },
+    "vorjahr": 30.016
+   }
+  ],
+  "5934": [
+   {
+    "name": "Romande Energie SA",
+    "preis": {
+     "H1": 33.046,
+     "H2": 30.27,
+     "H4": 27.886,
+     "H7": 25.308
+    },
+    "vorjahr": 29.316
+   }
+  ],
+  "5935": [
+   {
+    "name": "Romande Energie SA",
+    "preis": {
+     "H1": 33.046,
+     "H2": 30.27,
+     "H4": 27.886,
+     "H7": 25.308
+    },
+    "vorjahr": 29.316
+   }
+  ],
+  "5937": [
+   {
+    "name": "Romande Energie SA",
+    "preis": {
+     "H1": 33.046,
+     "H2": 30.27,
+     "H4": 27.886,
+     "H7": 25.308
+    },
+    "vorjahr": 29.316
+   }
+  ],
+  "5938": [
+   {
+    "name": "Service des Energies, Commune d'Yverdon-les-Bains",
+    "preis": {
+     "H1": 37.734,
+     "H2": 35.844,
+     "H4": 31.953,
+     "H7": 29.764
+    },
+    "vorjahr": 33.394
+   }
+  ],
+  "5939": [
+   {
+    "name": "Romande Energie SA",
+    "preis": {
+     "H1": 34.346,
+     "H2": 31.57,
+     "H4": 29.186,
+     "H7": 26.608
+    },
+    "vorjahr": 30.016
+   }
+  ],
   "6002": [
    {
     "name": "EnBAG Netze AG",
@@ -17012,6 +23644,126 @@
     "vorjahr": 9.643
    }
   ],
+  "6021": [
+   {
+    "name": "Genedis SA",
+    "preis": {
+     "H1": 34.238,
+     "H2": 29.102,
+     "H4": 25.044,
+     "H7": 21.729
+    },
+    "vorjahr": 25.772
+   }
+  ],
+  "6022": [
+   {
+    "name": "Genedis SA",
+    "preis": {
+     "H1": 34.238,
+     "H2": 29.102,
+     "H4": 25.044,
+     "H7": 21.729
+    },
+    "vorjahr": 25.772
+   }
+  ],
+  "6023": [
+   {
+    "name": "OIKEN SA",
+    "preis": {
+     "H1": 35.37,
+     "H2": 30.448,
+     "H4": 26.557,
+     "H7": 23.372
+    },
+    "vorjahr": 26.867
+   }
+  ],
+  "6024": [
+   {
+    "name": "Genedis SA",
+    "preis": {
+     "H1": 34.238,
+     "H2": 29.102,
+     "H4": 25.044,
+     "H7": 21.729
+    },
+    "vorjahr": 25.772
+   }
+  ],
+  "6025": [
+   {
+    "name": "OIKEN SA",
+    "preis": {
+     "H1": 35.37,
+     "H2": 30.448,
+     "H4": 26.557,
+     "H7": 23.372
+    },
+    "vorjahr": 26.867
+   }
+  ],
+  "6032": [
+   {
+    "name": "DransGrid SA",
+    "preis": {
+     "H1": 31.659,
+     "H2": 29.013,
+     "H4": 26.922,
+     "H7": 24.098
+    },
+    "vorjahr": 29.187
+   }
+  ],
+  "6033": [
+   {
+    "name": "DransGrid SA",
+    "preis": {
+     "H1": 31.659,
+     "H2": 29.013,
+     "H4": 26.922,
+     "H7": 24.098
+    },
+    "vorjahr": 29.187
+   }
+  ],
+  "6034": [
+   {
+    "name": "DransGrid SA",
+    "preis": {
+     "H1": 31.659,
+     "H2": 29.013,
+     "H4": 26.922,
+     "H7": 24.098
+    },
+    "vorjahr": 29.187
+   }
+  ],
+  "6035": [
+   {
+    "name": "SEDRE SA",
+    "preis": {
+     "H1": 35.3,
+     "H2": 30.494,
+     "H4": 27.363,
+     "H7": 23.719
+    },
+    "vorjahr": 30.703
+   }
+  ],
+  "6037": [
+   {
+    "name": "SEDRE SA",
+    "preis": {
+     "H1": 35.3,
+     "H2": 30.494,
+     "H4": 27.363,
+     "H7": 23.719
+    },
+    "vorjahr": 30.423
+   }
+  ],
   "6054": [
    {
     "name": "Elektrizitätsgenossenschaft Binn",
@@ -17080,6 +23832,78 @@
      "H7": 24.506
     },
     "vorjahr": 28.516
+   }
+  ],
+  "6082": [
+   {
+    "name": "OIKEN SA",
+    "preis": {
+     "H1": 35.37,
+     "H2": 30.448,
+     "H4": 26.557,
+     "H7": 23.372
+    },
+    "vorjahr": 26.867
+   }
+  ],
+  "6083": [
+   {
+    "name": "OIKEN SA",
+    "preis": {
+     "H1": 35.37,
+     "H2": 30.448,
+     "H4": 26.557,
+     "H7": 23.372
+    },
+    "vorjahr": 26.867
+   }
+  ],
+  "6084": [
+   {
+    "name": "OIKEN SA",
+    "preis": {
+     "H1": 35.37,
+     "H2": 30.448,
+     "H4": 26.557,
+     "H7": 23.372
+    },
+    "vorjahr": 26.867
+   }
+  ],
+  "6087": [
+   {
+    "name": "OIKEN SA",
+    "preis": {
+     "H1": 35.37,
+     "H2": 30.448,
+     "H4": 26.557,
+     "H7": 23.372
+    },
+    "vorjahr": 26.867
+   }
+  ],
+  "6089": [
+   {
+    "name": "OIKEN SA",
+    "preis": {
+     "H1": 35.37,
+     "H2": 30.448,
+     "H4": 26.557,
+     "H7": 23.372
+    },
+    "vorjahr": 26.867
+   }
+  ],
+  "6090": [
+   {
+    "name": "OIKEN SA",
+    "preis": {
+     "H1": 35.37,
+     "H2": 30.448,
+     "H4": 26.557,
+     "H7": 23.372
+    },
+    "vorjahr": 26.867
    }
   ],
   "6101": [
@@ -17224,6 +24048,234 @@
      "H7": 20.474
     },
     "vorjahr": 24.584
+   }
+  ],
+  "6131": [
+   {
+    "name": "SEDRE SA",
+    "preis": {
+     "H1": 35.3,
+     "H2": 30.494,
+     "H4": 27.363,
+     "H7": 23.719
+    },
+    "vorjahr": 30.703
+   }
+  ],
+  "6133": [
+   {
+    "name": "Commune de Fully, Services industriels",
+    "preis": {
+     "H1": 38.889,
+     "H2": 33.792,
+     "H4": 29.766,
+     "H7": 24.092
+    },
+    "vorjahr": 31.65
+   }
+  ],
+  "6134": [
+   {
+    "name": "Genedis SA",
+    "preis": {
+     "H1": 34.238,
+     "H2": 29.102,
+     "H4": 25.044,
+     "H7": 21.729
+    },
+    "vorjahr": 25.772
+   }
+  ],
+  "6135": [
+   {
+    "name": "Genedis SA",
+    "preis": {
+     "H1": 34.238,
+     "H2": 29.102,
+     "H4": 25.044,
+     "H7": 21.729
+    },
+    "vorjahr": 25.772
+   }
+  ],
+  "6136": [
+   {
+    "name": "Sinergy Infrastructure SA",
+    "preis": {
+     "H1": 29.4,
+     "H2": 26.106,
+     "H4": 23.503,
+     "H7": 21.376
+    },
+    "vorjahr": 25.643
+   }
+  ],
+  "6137": [
+   {
+    "name": "Sinergy Infrastructure SA",
+    "preis": {
+     "H1": 28.6,
+     "H2": 25.306,
+     "H4": 22.703,
+     "H7": 20.576
+    },
+    "vorjahr": 24.843
+   }
+  ],
+  "6139": [
+   {
+    "name": "Genedis SA",
+    "preis": {
+     "H1": 34.238,
+     "H2": 29.102,
+     "H4": 25.044,
+     "H7": 21.729
+    },
+    "vorjahr": 25.772
+   }
+  ],
+  "6140": [
+   {
+    "name": "Genedis SA",
+    "preis": {
+     "H1": 34.238,
+     "H2": 29.102,
+     "H4": 25.044,
+     "H7": 21.729
+    },
+    "vorjahr": 25.772
+   }
+  ],
+  "6141": [
+   {
+    "name": "Genedis SA",
+    "preis": {
+     "H1": 34.238,
+     "H2": 29.102,
+     "H4": 25.044,
+     "H7": 21.729
+    },
+    "vorjahr": 25.772
+   }
+  ],
+  "6142": [
+   {
+    "name": "Genedis SA",
+    "preis": {
+     "H1": 34.238,
+     "H2": 29.102,
+     "H4": 25.044,
+     "H7": 21.729
+    },
+    "vorjahr": 25.772
+   }
+  ],
+  "6151": [
+   {
+    "name": "Romande Energie SA",
+    "preis": {
+     "H1": 33.422,
+     "H2": 30.646,
+     "H4": 28.262,
+     "H7": 25.684
+    },
+    "vorjahr": 29.692
+   }
+  ],
+  "6152": [
+   {
+    "name": "Romande Energie SA",
+    "preis": {
+     "H1": 33.422,
+     "H2": 30.646,
+     "H4": 28.262,
+     "H7": 25.684
+    },
+    "vorjahr": 29.692
+   }
+  ],
+  "6153": [
+   {
+    "name": "Monthey Energies SA",
+    "preis": {
+     "H1": 29.9,
+     "H2": 28.064,
+     "H4": 26.613,
+     "H7": 24.337
+    },
+    "vorjahr": 26.613
+   }
+  ],
+  "6154": [
+   {
+    "name": "Romande Energie SA",
+    "preis": {
+     "H1": 33.422,
+     "H2": 30.646,
+     "H4": 28.262,
+     "H7": 25.684
+    },
+    "vorjahr": 29.692
+   }
+  ],
+  "6155": [
+   {
+    "name": "Romande Energie SA",
+    "preis": {
+     "H1": 33.422,
+     "H2": 30.646,
+     "H4": 28.262,
+     "H7": 25.684
+    },
+    "vorjahr": 29.692
+   }
+  ],
+  "6156": [
+   {
+    "name": "Romande Energie SA",
+    "preis": {
+     "H1": 32.422,
+     "H2": 29.646,
+     "H4": 27.262,
+     "H7": 24.684
+    },
+    "vorjahr": 28.692
+   }
+  ],
+  "6157": [
+   {
+    "name": "Romande Energie SA",
+    "preis": {
+     "H1": 33.422,
+     "H2": 30.646,
+     "H4": 28.262,
+     "H7": 25.684
+    },
+    "vorjahr": 29.692
+   }
+  ],
+  "6158": [
+   {
+    "name": "Romande Energie SA",
+    "preis": {
+     "H1": 33.422,
+     "H2": 30.646,
+     "H4": 28.262,
+     "H7": 25.684
+    },
+    "vorjahr": 29.692
+   }
+  ],
+  "6159": [
+   {
+    "name": "Romande Energie SA",
+    "preis": {
+     "H1": 33.422,
+     "H2": 30.646,
+     "H4": 28.262,
+     "H7": 25.684
+    },
+    "vorjahr": 29.692
    }
   ],
   "6172": [
@@ -17428,6 +24480,294 @@
      "H7": 24.506
     },
     "vorjahr": 28.516
+   }
+  ],
+  "6211": [
+   {
+    "name": "Services Industriels de Lausanne",
+    "preis": {
+     "H1": 30.089,
+     "H2": 27.911,
+     "H4": 26.194,
+     "H7": 23.849
+    },
+    "vorjahr": 26.279
+   }
+  ],
+  "6212": [
+   {
+    "name": "Genedis SA",
+    "preis": {
+     "H1": 34.238,
+     "H2": 29.102,
+     "H4": 25.044,
+     "H7": 21.729
+    },
+    "vorjahr": 25.772
+   }
+  ],
+  "6213": [
+   {
+    "name": "Genedis SA",
+    "preis": {
+     "H1": 34.238,
+     "H2": 29.102,
+     "H4": 25.044,
+     "H7": 21.729
+    },
+    "vorjahr": 25.772
+   }
+  ],
+  "6214": [
+   {
+    "name": "Genedis SA",
+    "preis": {
+     "H1": 34.238,
+     "H2": 29.102,
+     "H4": 25.044,
+     "H7": 21.729
+    },
+    "vorjahr": 25.772
+   }
+  ],
+  "6215": [
+   {
+    "name": "Genedis SA",
+    "preis": {
+     "H1": 34.238,
+     "H2": 29.102,
+     "H4": 25.044,
+     "H7": 21.729
+    },
+    "vorjahr": 25.772
+   }
+  ],
+  "6217": [
+   {
+    "name": "Genedis SA",
+    "preis": {
+     "H1": 34.238,
+     "H2": 29.102,
+     "H4": 25.044,
+     "H7": 21.729
+    },
+    "vorjahr": 25.772
+   }
+  ],
+  "6218": [
+   {
+    "name": "Genedis SA",
+    "preis": {
+     "H1": 34.238,
+     "H2": 29.102,
+     "H4": 25.044,
+     "H7": 21.729
+    },
+    "vorjahr": 25.772
+   }
+  ],
+  "6219": [
+   {
+    "name": "Genedis SA",
+    "preis": {
+     "H1": 34.238,
+     "H2": 29.102,
+     "H4": 25.044,
+     "H7": 21.729
+    },
+    "vorjahr": 25.772
+   }
+  ],
+  "6220": [
+   {
+    "name": "Genedis SA",
+    "preis": {
+     "H1": 34.238,
+     "H2": 29.102,
+     "H4": 25.044,
+     "H7": 21.729
+    },
+    "vorjahr": 25.772
+   }
+  ],
+  "6232": [
+   {
+    "name": "OIKEN SA",
+    "preis": {
+     "H1": 35.37,
+     "H2": 30.448,
+     "H4": 26.557,
+     "H7": 23.372
+    },
+    "vorjahr": 26.867
+   }
+  ],
+  "6235": [
+   {
+    "name": "OIKEN SA",
+    "preis": {
+     "H1": 35.37,
+     "H2": 30.448,
+     "H4": 26.557,
+     "H7": 23.372
+    },
+    "vorjahr": 26.867
+   }
+  ],
+  "6238": [
+   {
+    "name": "OIKEN SA",
+    "preis": {
+     "H1": 35.37,
+     "H2": 30.448,
+     "H4": 26.557,
+     "H7": 23.372
+    },
+    "vorjahr": 26.867
+   }
+  ],
+  "6239": [
+   {
+    "name": "OIKEN SA",
+    "preis": {
+     "H1": 35.37,
+     "H2": 30.448,
+     "H4": 26.557,
+     "H7": 23.372
+    },
+    "vorjahr": 26.867
+   }
+  ],
+  "6240": [
+   {
+    "name": "OIKEN SA",
+    "preis": {
+     "H1": 35.37,
+     "H2": 30.448,
+     "H4": 26.557,
+     "H7": 23.372
+    },
+    "vorjahr": 26.867
+   }
+  ],
+  "6246": [
+   {
+    "name": "OIKEN SA",
+    "preis": {
+     "H1": 35.37,
+     "H2": 30.448,
+     "H4": 26.557,
+     "H7": 23.372
+    },
+    "vorjahr": 26.867
+   }
+  ],
+  "6248": [
+   {
+    "name": "OIKEN SA",
+    "preis": {
+     "H1": 35.37,
+     "H2": 30.448,
+     "H4": 26.557,
+     "H7": 23.372
+    },
+    "vorjahr": 26.867
+   }
+  ],
+  "6252": [
+   {
+    "name": "OIKEN SA",
+    "preis": {
+     "H1": 35.37,
+     "H2": 30.448,
+     "H4": 26.557,
+     "H7": 23.372
+    },
+    "vorjahr": 26.867
+   }
+  ],
+  "6253": [
+   {
+    "name": "OIKEN SA",
+    "preis": {
+     "H1": 35.37,
+     "H2": 30.448,
+     "H4": 26.557,
+     "H7": 23.372
+    },
+    "vorjahr": 26.867
+   }
+  ],
+  "6254": [
+   {
+    "name": "OIKEN SA",
+    "preis": {
+     "H1": 35.37,
+     "H2": 30.448,
+     "H4": 26.557,
+     "H7": 23.372
+    },
+    "vorjahr": 26.867
+   }
+  ],
+  "6261": [
+   {
+    "name": "OIKEN SA",
+    "preis": {
+     "H1": 35.37,
+     "H2": 30.448,
+     "H4": 26.557,
+     "H7": 23.372
+    },
+    "vorjahr": 26.867
+   }
+  ],
+  "6263": [
+   {
+    "name": "OIKEN SA",
+    "preis": {
+     "H1": 35.37,
+     "H2": 30.448,
+     "H4": 26.557,
+     "H7": 23.372
+    },
+    "vorjahr": 26.867
+   }
+  ],
+  "6265": [
+   {
+    "name": "OIKEN SA",
+    "preis": {
+     "H1": 35.37,
+     "H2": 30.448,
+     "H4": 26.557,
+     "H7": 23.372
+    },
+    "vorjahr": 26.867
+   }
+  ],
+  "6266": [
+   {
+    "name": "OIKEN SA",
+    "preis": {
+     "H1": 35.37,
+     "H2": 30.448,
+     "H4": 26.557,
+     "H7": 23.372
+    },
+    "vorjahr": 26.867
+   }
+  ],
+  "6267": [
+   {
+    "name": "OIKEN SA",
+    "preis": {
+     "H1": 35.37,
+     "H2": 30.448,
+     "H4": 26.557,
+     "H7": 23.372
+    },
+    "vorjahr": 26.867
    }
   ],
   "6282": [
@@ -17674,6 +25014,884 @@
      "H7": 18.35
     },
     "vorjahr": 22.32
+   }
+  ],
+  "6404": [
+   {
+    "name": "Eli10 SA",
+    "preis": {
+     "H1": 40.262,
+     "H2": 36.766,
+     "H4": 34.003,
+     "H7": 28.244
+    },
+    "vorjahr": 34.513
+   }
+  ],
+  "6408": [
+   {
+    "name": "Eli10 SA",
+    "preis": {
+     "H1": 40.262,
+     "H2": 36.766,
+     "H4": 34.003,
+     "H7": 28.244
+    },
+    "vorjahr": 34.513
+   }
+  ],
+  "6413": [
+   {
+    "name": "Groupe E SA",
+    "preis": {
+     "H1": 33.743,
+     "H2": 30.558,
+     "H4": 28.081,
+     "H7": 24.509
+    },
+    "vorjahr": 28.879
+   }
+  ],
+  "6416": [
+   {
+    "name": "Groupe E SA",
+    "preis": {
+     "H1": 33.743,
+     "H2": 30.558,
+     "H4": 28.081,
+     "H7": 24.509
+    },
+    "vorjahr": 28.879
+   },
+   {
+    "name": "Eli10 SA",
+    "preis": {
+     "H1": 40.262,
+     "H2": 36.766,
+     "H4": 34.003,
+     "H7": 28.244
+    },
+    "vorjahr": 34.513
+   }
+  ],
+  "6417": [
+   {
+    "name": "Groupe E SA",
+    "preis": {
+     "H1": 33.743,
+     "H2": 30.558,
+     "H4": 28.081,
+     "H7": 24.509
+    },
+    "vorjahr": 28.879
+   }
+  ],
+  "6421": [
+   {
+    "name": "Viteos SA",
+    "preis": {
+     "H1": 36.255,
+     "H2": 32.283,
+     "H4": 29.233,
+     "H7": 24.926
+    },
+    "vorjahr": 31.149
+   }
+  ],
+  "6422": [
+   {
+    "name": "Viteos SA",
+    "preis": {
+     "H1": 36.255,
+     "H2": 32.283,
+     "H4": 29.233,
+     "H7": 24.926
+    },
+    "vorjahr": 31.149
+   }
+  ],
+  "6423": [
+   {
+    "name": "Groupe E SA",
+    "preis": {
+     "H1": 33.743,
+     "H2": 30.558,
+     "H4": 28.081,
+     "H7": 24.509
+    },
+    "vorjahr": 28.879
+   }
+  ],
+  "6432": [
+   {
+    "name": "Groupe E SA",
+    "preis": {
+     "H1": 33.743,
+     "H2": 30.558,
+     "H4": 28.081,
+     "H7": 24.509
+    },
+    "vorjahr": 28.879
+   }
+  ],
+  "6433": [
+   {
+    "name": "Groupe E SA",
+    "preis": {
+     "H1": 33.543,
+     "H2": 30.358,
+     "H4": 27.881,
+     "H7": 24.309
+    },
+    "vorjahr": 28.679
+   }
+  ],
+  "6434": [
+   {
+    "name": "Groupe E SA",
+    "preis": {
+     "H1": 33.743,
+     "H2": 30.558,
+     "H4": 28.081,
+     "H7": 24.509
+    },
+    "vorjahr": 28.879
+   }
+  ],
+  "6435": [
+   {
+    "name": "Groupe E SA",
+    "preis": {
+     "H1": 33.743,
+     "H2": 30.558,
+     "H4": 28.081,
+     "H7": 24.509
+    },
+    "vorjahr": 28.879
+   }
+  ],
+  "6436": [
+   {
+    "name": "Société des Forces Électriques de La Goule SA",
+    "preis": {
+     "H1": 37.412,
+     "H2": 32.44,
+     "H4": 28.511,
+     "H7": 23.869
+    },
+    "vorjahr": 30.527
+   },
+   {
+    "name": "Viteos SA",
+    "preis": {
+     "H1": 36.255,
+     "H2": 32.283,
+     "H4": 29.233,
+     "H7": 24.926
+    },
+    "vorjahr": 31.149
+   }
+  ],
+  "6437": [
+   {
+    "name": "Groupe E SA",
+    "preis": {
+     "H1": 33.673,
+     "H2": 30.488,
+     "H4": 28.011,
+     "H7": 24.439
+    },
+    "vorjahr": 28.809
+   }
+  ],
+  "6451": [
+   {
+    "name": "Groupe E SA",
+    "preis": {
+     "H1": 33.043,
+     "H2": 29.858,
+     "H4": 27.381,
+     "H7": 23.809
+    },
+    "vorjahr": 28.179
+   }
+  ],
+  "6452": [
+   {
+    "name": "Groupe E SA",
+    "preis": {
+     "H1": 33.743,
+     "H2": 30.558,
+     "H4": 28.081,
+     "H7": 24.509
+    },
+    "vorjahr": 28.879
+   }
+  ],
+  "6455": [
+   {
+    "name": "Eli10 SA",
+    "preis": {
+     "H1": 40.262,
+     "H2": 36.766,
+     "H4": 34.003,
+     "H7": 28.244
+    },
+    "vorjahr": 34.513
+   }
+  ],
+  "6456": [
+   {
+    "name": "Groupe E SA",
+    "preis": {
+     "H1": 33.743,
+     "H2": 30.558,
+     "H4": 28.081,
+     "H7": 24.509
+    },
+    "vorjahr": 28.879
+   }
+  ],
+  "6458": [
+   {
+    "name": "Groupe E SA",
+    "preis": {
+     "H1": 33.743,
+     "H2": 30.558,
+     "H4": 28.081,
+     "H7": 24.509
+    },
+    "vorjahr": 28.879
+   },
+   {
+    "name": "Viteos SA",
+    "preis": {
+     "H1": 36.255,
+     "H2": 32.283,
+     "H4": 29.233,
+     "H7": 24.926
+    },
+    "vorjahr": 31.149
+   }
+  ],
+  "6487": [
+   {
+    "name": "Groupe E SA",
+    "preis": {
+     "H1": 33.743,
+     "H2": 30.558,
+     "H4": 28.081,
+     "H7": 24.509
+    },
+    "vorjahr": 28.879
+   }
+  ],
+  "6504": [
+   {
+    "name": "Groupe E SA",
+    "preis": {
+     "H1": 33.743,
+     "H2": 30.558,
+     "H4": 28.081,
+     "H7": 24.509
+    },
+    "vorjahr": 28.879
+   }
+  ],
+  "6511": [
+   {
+    "name": "Groupe E SA",
+    "preis": {
+     "H1": 33.743,
+     "H2": 30.558,
+     "H4": 28.081,
+     "H7": 24.509
+    },
+    "vorjahr": 28.879
+   }
+  ],
+  "6512": [
+   {
+    "name": "Groupe E SA",
+    "preis": {
+     "H1": 33.743,
+     "H2": 30.558,
+     "H4": 28.081,
+     "H7": 24.509
+    },
+    "vorjahr": 28.879
+   }
+  ],
+  "6513": [
+   {
+    "name": "Groupe E SA",
+    "preis": {
+     "H1": 33.743,
+     "H2": 30.558,
+     "H4": 28.081,
+     "H7": 24.509
+    },
+    "vorjahr": 28.879
+   },
+   {
+    "name": "Viteos SA",
+    "preis": {
+     "H1": 36.255,
+     "H2": 32.283,
+     "H4": 29.233,
+     "H7": 24.926
+    },
+    "vorjahr": 31.149
+   },
+   {
+    "name": "Eli10 SA",
+    "preis": {
+     "H1": 39.262,
+     "H2": 35.766,
+     "H4": 33.003,
+     "H7": 27.244
+    },
+    "vorjahr": 33.513
+   }
+  ],
+  "6601": [
+   {
+    "name": "Services industriels de Genève",
+    "preis": {
+     "H1": 28.218,
+     "H2": 26.118,
+     "H4": 24.432,
+     "H7": 21.618
+    },
+    "vorjahr": 24.88
+   }
+  ],
+  "6602": [
+   {
+    "name": "Services industriels de Genève",
+    "preis": {
+     "H1": 28.218,
+     "H2": 26.118,
+     "H4": 24.432,
+     "H7": 21.618
+    },
+    "vorjahr": 24.88
+   }
+  ],
+  "6603": [
+   {
+    "name": "Services industriels de Genève",
+    "preis": {
+     "H1": 28.218,
+     "H2": 26.118,
+     "H4": 24.432,
+     "H7": 21.618
+    },
+    "vorjahr": 24.88
+   }
+  ],
+  "6604": [
+   {
+    "name": "Services industriels de Genève",
+    "preis": {
+     "H1": 28.218,
+     "H2": 26.118,
+     "H4": 24.432,
+     "H7": 21.618
+    },
+    "vorjahr": 24.88
+   }
+  ],
+  "6605": [
+   {
+    "name": "Services industriels de Genève",
+    "preis": {
+     "H1": 28.218,
+     "H2": 26.118,
+     "H4": 24.432,
+     "H7": 21.618
+    },
+    "vorjahr": 24.88
+   }
+  ],
+  "6606": [
+   {
+    "name": "Services industriels de Genève",
+    "preis": {
+     "H1": 28.218,
+     "H2": 26.118,
+     "H4": 24.432,
+     "H7": 21.618
+    },
+    "vorjahr": 24.88
+   }
+  ],
+  "6607": [
+   {
+    "name": "Services industriels de Genève",
+    "preis": {
+     "H1": 28.218,
+     "H2": 26.118,
+     "H4": 24.432,
+     "H7": 21.618
+    },
+    "vorjahr": 24.88
+   }
+  ],
+  "6608": [
+   {
+    "name": "Services industriels de Genève",
+    "preis": {
+     "H1": 28.218,
+     "H2": 26.118,
+     "H4": 24.432,
+     "H7": 21.618
+    },
+    "vorjahr": 24.88
+   }
+  ],
+  "6609": [
+   {
+    "name": "Services industriels de Genève",
+    "preis": {
+     "H1": 28.218,
+     "H2": 26.118,
+     "H4": 24.432,
+     "H7": 21.618
+    },
+    "vorjahr": 24.88
+   }
+  ],
+  "6610": [
+   {
+    "name": "Romande Energie SA",
+    "preis": {
+     "H1": 32.422,
+     "H2": 29.646,
+     "H4": 27.262,
+     "H7": 24.684
+    },
+    "vorjahr": 28.692
+   }
+  ],
+  "6611": [
+   {
+    "name": "Services industriels de Genève",
+    "preis": {
+     "H1": 28.218,
+     "H2": 26.118,
+     "H4": 24.432,
+     "H7": 21.618
+    },
+    "vorjahr": 24.88
+   }
+  ],
+  "6612": [
+   {
+    "name": "Services industriels de Genève",
+    "preis": {
+     "H1": 28.218,
+     "H2": 26.118,
+     "H4": 24.432,
+     "H7": 21.618
+    },
+    "vorjahr": 24.88
+   }
+  ],
+  "6613": [
+   {
+    "name": "Services industriels de Genève",
+    "preis": {
+     "H1": 28.218,
+     "H2": 26.118,
+     "H4": 24.432,
+     "H7": 21.618
+    },
+    "vorjahr": 24.88
+   }
+  ],
+  "6614": [
+   {
+    "name": "Services industriels de Genève",
+    "preis": {
+     "H1": 28.218,
+     "H2": 26.118,
+     "H4": 24.432,
+     "H7": 21.618
+    },
+    "vorjahr": 24.88
+   }
+  ],
+  "6615": [
+   {
+    "name": "Services industriels de Genève",
+    "preis": {
+     "H1": 28.218,
+     "H2": 26.118,
+     "H4": 24.432,
+     "H7": 21.618
+    },
+    "vorjahr": 24.88
+   }
+  ],
+  "6616": [
+   {
+    "name": "Services industriels de Genève",
+    "preis": {
+     "H1": 28.218,
+     "H2": 26.118,
+     "H4": 24.432,
+     "H7": 21.618
+    },
+    "vorjahr": 24.88
+   }
+  ],
+  "6617": [
+   {
+    "name": "Services industriels de Genève",
+    "preis": {
+     "H1": 28.218,
+     "H2": 26.118,
+     "H4": 24.432,
+     "H7": 21.618
+    },
+    "vorjahr": 24.88
+   }
+  ],
+  "6618": [
+   {
+    "name": "Services industriels de Genève",
+    "preis": {
+     "H1": 28.218,
+     "H2": 26.118,
+     "H4": 24.432,
+     "H7": 21.618
+    },
+    "vorjahr": 24.88
+   }
+  ],
+  "6619": [
+   {
+    "name": "Services industriels de Genève",
+    "preis": {
+     "H1": 28.218,
+     "H2": 26.118,
+     "H4": 24.432,
+     "H7": 21.618
+    },
+    "vorjahr": 24.88
+   }
+  ],
+  "6620": [
+   {
+    "name": "Services industriels de Genève",
+    "preis": {
+     "H1": 28.218,
+     "H2": 26.118,
+     "H4": 24.432,
+     "H7": 21.618
+    },
+    "vorjahr": 24.88
+   }
+  ],
+  "6621": [
+   {
+    "name": "Services industriels de Genève",
+    "preis": {
+     "H1": 28.218,
+     "H2": 26.118,
+     "H4": 24.432,
+     "H7": 21.618
+    },
+    "vorjahr": 24.88
+   }
+  ],
+  "6622": [
+   {
+    "name": "Services industriels de Genève",
+    "preis": {
+     "H1": 28.218,
+     "H2": 26.118,
+     "H4": 24.432,
+     "H7": 21.618
+    },
+    "vorjahr": 24.88
+   }
+  ],
+  "6623": [
+   {
+    "name": "Services industriels de Genève",
+    "preis": {
+     "H1": 28.218,
+     "H2": 26.118,
+     "H4": 24.432,
+     "H7": 21.618
+    },
+    "vorjahr": 24.88
+   }
+  ],
+  "6624": [
+   {
+    "name": "Services industriels de Genève",
+    "preis": {
+     "H1": 28.218,
+     "H2": 26.118,
+     "H4": 24.432,
+     "H7": 21.618
+    },
+    "vorjahr": 24.88
+   }
+  ],
+  "6625": [
+   {
+    "name": "Services industriels de Genève",
+    "preis": {
+     "H1": 28.218,
+     "H2": 26.118,
+     "H4": 24.432,
+     "H7": 21.618
+    },
+    "vorjahr": 24.88
+   }
+  ],
+  "6626": [
+   {
+    "name": "Services industriels de Genève",
+    "preis": {
+     "H1": 28.218,
+     "H2": 26.118,
+     "H4": 24.432,
+     "H7": 21.618
+    },
+    "vorjahr": 24.88
+   }
+  ],
+  "6627": [
+   {
+    "name": "Services industriels de Genève",
+    "preis": {
+     "H1": 28.218,
+     "H2": 26.118,
+     "H4": 24.432,
+     "H7": 21.618
+    },
+    "vorjahr": 24.88
+   }
+  ],
+  "6628": [
+   {
+    "name": "Services industriels de Genève",
+    "preis": {
+     "H1": 28.218,
+     "H2": 26.118,
+     "H4": 24.432,
+     "H7": 21.618
+    },
+    "vorjahr": 24.88
+   }
+  ],
+  "6629": [
+   {
+    "name": "Services industriels de Genève",
+    "preis": {
+     "H1": 28.218,
+     "H2": 26.118,
+     "H4": 24.432,
+     "H7": 21.618
+    },
+    "vorjahr": 24.88
+   }
+  ],
+  "6630": [
+   {
+    "name": "Services industriels de Genève",
+    "preis": {
+     "H1": 28.218,
+     "H2": 26.118,
+     "H4": 24.432,
+     "H7": 21.618
+    },
+    "vorjahr": 24.88
+   }
+  ],
+  "6631": [
+   {
+    "name": "Services industriels de Genève",
+    "preis": {
+     "H1": 28.218,
+     "H2": 26.118,
+     "H4": 24.432,
+     "H7": 21.618
+    },
+    "vorjahr": 24.88
+   }
+  ],
+  "6632": [
+   {
+    "name": "Services industriels de Genève",
+    "preis": {
+     "H1": 28.218,
+     "H2": 26.118,
+     "H4": 24.432,
+     "H7": 21.618
+    },
+    "vorjahr": 24.88
+   }
+  ],
+  "6633": [
+   {
+    "name": "Services industriels de Genève",
+    "preis": {
+     "H1": 28.218,
+     "H2": 26.118,
+     "H4": 24.432,
+     "H7": 21.618
+    },
+    "vorjahr": 24.88
+   }
+  ],
+  "6634": [
+   {
+    "name": "Services industriels de Genève",
+    "preis": {
+     "H1": 28.218,
+     "H2": 26.118,
+     "H4": 24.432,
+     "H7": 21.618
+    },
+    "vorjahr": 24.88
+   }
+  ],
+  "6635": [
+   {
+    "name": "Services industriels de Genève",
+    "preis": {
+     "H1": 28.218,
+     "H2": 26.118,
+     "H4": 24.432,
+     "H7": 21.618
+    },
+    "vorjahr": 24.88
+   }
+  ],
+  "6636": [
+   {
+    "name": "Services industriels de Genève",
+    "preis": {
+     "H1": 28.218,
+     "H2": 26.118,
+     "H4": 24.432,
+     "H7": 21.618
+    },
+    "vorjahr": 24.88
+   }
+  ],
+  "6637": [
+   {
+    "name": "Services industriels de Genève",
+    "preis": {
+     "H1": 28.218,
+     "H2": 26.118,
+     "H4": 24.432,
+     "H7": 21.618
+    },
+    "vorjahr": 24.88
+   }
+  ],
+  "6638": [
+   {
+    "name": "Services industriels de Genève",
+    "preis": {
+     "H1": 28.218,
+     "H2": 26.118,
+     "H4": 24.432,
+     "H7": 21.618
+    },
+    "vorjahr": 24.88
+   }
+  ],
+  "6639": [
+   {
+    "name": "Services industriels de Genève",
+    "preis": {
+     "H1": 28.218,
+     "H2": 26.118,
+     "H4": 24.432,
+     "H7": 21.618
+    },
+    "vorjahr": 24.88
+   }
+  ],
+  "6640": [
+   {
+    "name": "Services industriels de Genève",
+    "preis": {
+     "H1": 28.218,
+     "H2": 26.118,
+     "H4": 24.432,
+     "H7": 21.618
+    },
+    "vorjahr": 24.88
+   }
+  ],
+  "6641": [
+   {
+    "name": "Services industriels de Genève",
+    "preis": {
+     "H1": 28.218,
+     "H2": 26.118,
+     "H4": 24.432,
+     "H7": 21.618
+    },
+    "vorjahr": 24.88
+   }
+  ],
+  "6642": [
+   {
+    "name": "Services industriels de Genève",
+    "preis": {
+     "H1": 28.218,
+     "H2": 26.118,
+     "H4": 24.432,
+     "H7": 21.618
+    },
+    "vorjahr": 24.88
+   }
+  ],
+  "6643": [
+   {
+    "name": "Services industriels de Genève",
+    "preis": {
+     "H1": 28.218,
+     "H2": 26.118,
+     "H4": 24.432,
+     "H7": 21.618
+    },
+    "vorjahr": 24.88
+   }
+  ],
+  "6644": [
+   {
+    "name": "Services industriels de Genève",
+    "preis": {
+     "H1": 28.218,
+     "H2": 26.118,
+     "H4": 24.432,
+     "H7": 21.618
+    },
+    "vorjahr": 24.88
+   }
+  ],
+  "6645": [
+   {
+    "name": "Services industriels de Genève",
+    "preis": {
+     "H1": 28.218,
+     "H2": 26.118,
+     "H4": 24.432,
+     "H7": 21.618
+    },
+    "vorjahr": 24.88
    }
   ],
   "6702": [

@@ -4,6 +4,12 @@ function $(i){return document.getElementById(i)}
 function el(tag,cls,txt){var e=document.createElement(tag);if(cls)e.className=cls;if(txt!=null)e.textContent=txt;return e}
 function link(href,txt,cls){var a=el("a",cls,txt);a.href=href;return a}
 
+/* Anonyme Statistik ohne Cookies, nur wenn ein Zähler eingetragen ist. Eingaben werden nie mitgeschickt */
+function zaehle(pfad,ereignis){var c=document.documentElement.dataset.zaehler;if(!c||navigator.webdriver&&!window.ZAEHLTEST||location.hostname==="localhost"&&!window.ZAEHLTEST)return;
+  var q="p="+encodeURIComponent(pfad)+"&t="+encodeURIComponent(ereignis?"":document.title)+(ereignis?"&e=true":"&r="+encodeURIComponent(document.referrer))+"&s="+screen.width+","+screen.height+","+(window.devicePixelRatio||1)+"&rnd="+Math.random().toString(36).slice(2,8);
+  try{navigator.sendBeacon("https://"+c+".goatcounter.com/count?"+q)}catch(f){}}
+zaehle(location.pathname);
+
 /* Suche nach Name oder PLZ */
 var ALLE=[],WURZEL=document.documentElement.dataset.wurzel,geladen;
 /* Die Liste aller Gemeinden kommt erst, wenn jemand sucht */
@@ -11,16 +17,21 @@ function skript(datei){return new Promise(function(ok,fehler){var s=el("script")
 function lade(){return geladen=geladen||skript("gemeinden.js").then(function(){ALLE=window.GEMEINDEN},function(f){geladen=null;throw f})}
 $("gsuche").addEventListener("focus",function(){lade().catch(function(){})});
 /* Vorschläge ab dem ersten Zeichen, höchstens zwölf */
-function vorschlagen(feld,liste){feld.addEventListener("input",function(){var v=feld.value.trim().toLowerCase();lade().then(function(){liste.textContent="";
-  if(v)ALLE.filter(function(g){return g[0].toLowerCase().indexOf(v)===0||g[2].some(function(p){return p.indexOf(v)===0})}).slice(0,12).forEach(function(g){
-    var o=el("option");o.value=g[0];if(/^\d/.test(v))o.label=g[2].filter(function(p){return p.indexOf(v)===0})[0]+" "+g[0];liste.appendChild(o)})},function(){})})}
+/* Suche ohne Akzente und mit den deutschen Ortsnamen der Westschweiz */
+var DEUTSCH={genf:"geneve",neuenburg:"neuchatel",freiburg:"fribourg",sitten:"sion",siders:"sierre",martinach:"martigny",delsberg:"delemont",pruntrut:"porrentruy",biel:"biel/bienne",bienne:"biel/bienne",peterlingen:"payerne",neuenstadt:"la neuveville",wiflisburg:"avenches"};
+function glatt(t){t=t.trim().toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"");return t}
+function treffer(v){var d=Object.keys(DEUTSCH).filter(function(k){return k.indexOf(v)===0}).map(function(k){return DEUTSCH[k]});
+  return ALLE.filter(function(g){var n=glatt(g[0]);return n.indexOf(v)===0||d.indexOf(n)>=0||g[2].some(function(p){return p.indexOf(v)===0})})}
+function vorschlagen(feld,liste){feld.addEventListener("input",function(){var roh=feld.value.trim(),v=glatt(roh);lade().then(function(){liste.textContent="";
+  if(v)treffer(v).slice(0,12).forEach(function(g){var o=el("option"),plz=g[2].filter(function(p){return p.indexOf(v)===0})[0];o.value=g[0];
+    if(plz)o.label=plz+" "+g[0];else if(glatt(g[0]).indexOf(v)!==0)o.label=roh+": "+g[0];liste.appendChild(o)})},function(){})})}
 vorschlagen($("gsuche"),$("gliste"));
-function finde(v){v=v.trim().toLowerCase();if(!v)return [];
-  var h=ALLE.filter(function(g){var n=g[0].toLowerCase();return n===v||n.replace(/ \([a-z]{2}\)$/,"")===v||g[2].indexOf(v)>=0});
-  return h.length?h:ALLE.filter(function(g){return g[0].toLowerCase().indexOf(v)===0})}
+function finde(v){v=glatt(v);if(!v)return [];v=DEUTSCH[v]||v;
+  var h=ALLE.filter(function(g){var n=glatt(g[0]);return n===v||n.replace(/ \([a-z]{2}\)$/,"")===v||g[2].indexOf(v)>=0});
+  return h.length?h:ALLE.filter(function(g){return glatt(g[0]).indexOf(v)===0})}
 $("findform").addEventListener("submit",function(e){e.preventDefault();lade().then(function(){var h=finde($("gsuche").value),m=$("findmsg");
   if(h.length===1){location.href=WURZEL+h[0][1]+"/";return}
-  m.textContent=h.length?"Mehrere Treffer: ":"Keine Gemeinde mit diesem Namen oder dieser PLZ gefunden. Erfasst sind die Deutschschweiz und der Jura.";
+  m.textContent=h.length?"Mehrere Treffer: ":"Keine Gemeinde mit diesem Namen oder dieser PLZ gefunden.";
   h.forEach(function(g,i){if(i)m.appendChild(document.createTextNode(", "));m.appendChild(link(WURZEL+g[1]+"/",g[0]))});m.hidden=false},
   function(){var m=$("findmsg");m.textContent="Die Suche konnte nicht geladen werden. Bitte versuche es nochmals.";m.hidden=false})});
 
@@ -84,10 +95,10 @@ if(!$("seitendaten"))return;
 var G=JSON.parse($("seitendaten").textContent);
 
 /* Reiter */
-var TABS=["ueberblick","strom","wohnkosten","handwerker","foerdergelder"];
+var gezaehlt={},TABS=["ueberblick","strom","wohnkosten","handwerker","foerdergelder"];
 function route(){var h=location.hash.slice(1);if(TABS.indexOf(h)<0)h="ueberblick";
   document.querySelectorAll(".view").forEach(function(v){v.classList.toggle("on",v.dataset.tab===h)});
-  document.querySelectorAll("nav.tabs a").forEach(function(a){if(a.getAttribute("href")==="#"+h)a.setAttribute("aria-current","true");else a.removeAttribute("aria-current")});if(h==="wohnkosten")wohnkosten()}
+  document.querySelectorAll("nav.tabs a").forEach(function(a){if(a.getAttribute("href")==="#"+h)a.setAttribute("aria-current","true");else a.removeAttribute("aria-current")});if(h==="wohnkosten")wohnkosten();if(h!=="ueberblick"&&!gezaehlt[h]){gezaehlt[h]=true;zaehle("reiter/"+h+"/"+G.kanton,true)}}
 addEventListener("hashchange",function(){route();scrollTo(0,0)});
 
 /* Stromrechner */
@@ -156,12 +167,14 @@ function wohnkosten(){if(wohnBereit)return;wohnBereit=true;
       s.textContent=Math.abs(d)<60?"Beide Orte kosten dich etwa gleich viel"+(gilt.every(Boolean)?".":", "+ohne()+" nicht eingerechnet."):"In "+G.name+" wohnst du pro Jahr rund "+chf(Math.round(Math.abs(d)/100)*100)+(d<0?" günstiger":" teurer")+(gilt.every(Boolean)?".":", "+ohne()+" nicht eingerechnet.");box.appendChild(s)}
     box.appendChild(t)}
   function waehle(){var v=$("w-ort").value,m=$("w-meldung");if(!v.trim()){A.slug=null;m.textContent="Ohne Angabe siehst du nur die Kosten in "+G.name+".";rechne();return}
-    lade().then(function(){var h=finde(v);var alt=A.slug;A.slug=h.length===1?h[0][1]:null;if(alt!==A.slug){A.miete.eigen=A.steuer.eigen=false}m.textContent=h.length===1?"Heute: "+h[0][0]:h.length?"Mehrere Treffer: "+h.slice(0,6).map(function(g){return g[0]}).join(", "):"Keine Gemeinde gefunden. Erfasst sind die Deutschschweiz und der Jura.";
+    lade().then(function(){var h=finde(v);var alt=A.slug;A.slug=h.length===1?h[0][1]:null;if(alt!==A.slug){A.miete.eigen=A.steuer.eigen=false}m.textContent=h.length===1?"Heute: "+h[0][0]:h.length?"Mehrere Treffer: "+h.slice(0,6).map(function(g){return g[0]}).join(", "):"Keine Gemeinde gefunden.";
       if(A.slug)A.box.querySelector("legend").textContent="Heute: "+h[0][0];rechne()})}
   seite(A,"a");seite(B,"b");A.box.hidden=true;vorschlagen($("w-ort"),$("w-liste"));$("w-ort").addEventListener("change",waehle);
   ["erw","jung","kind"].forEach(function(x){$("w-"+x).addEventListener("input",rechne)});["lohn","kwh"].forEach(function(x){zahlenfeld($("w-"+x),true)});$("w-stand").addEventListener("change",rechne);
   fetch(WURZEL+"steuern/bund.json").then(function(r){return r.json()}).then(function(d){T=d;rechne()}).catch(function(){});
   skript("wohnen.js").then(function(){D=window.WOHNEN;rechne()},function(){wohnBereit=false;$("w-meldung").textContent="Die Zahlen konnten nicht geladen werden. Bitte lade die Seite neu."})}
+
+if(!$("gewerk")){route();return}
 
 /* Offerten: 1 Vorhaben, 2 Wunschbetriebe, 3 Anfrage an die Partnerfirma */
 var gewerk=$("gewerk"),wahl=[];
@@ -181,7 +194,7 @@ function zeigeBetriebe(){var box=$("firms"),l=liste();box.textContent="";$("g2")
     z.appendChild(c);z.appendChild(t);z.appendChild(el("span","num",f.km.toFixed(1)+" km"));box.appendChild(z)})}
 gewerk.addEventListener("change",function(){wahl=[]});
 document.querySelectorAll("[data-go]").forEach(function(b){b.addEventListener("click",function(){schritt(Number(b.dataset.go))})});
-$("lead").addEventListener("submit",function(e){e.preventDefault();
+$("lead").addEventListener("submit",function(e){e.preventDefault();zaehle("offerte/"+gewerk.value+"/"+G.kanton,true);
   var w=function(i){return $(i).value.trim()},betreff="Offertanfrage: "+gewerkText()+" in "+G.name;
   var text="Guten Tag\n\nBitte holen Sie für mich Offerten ein für: "+gewerkText()+"\n"+(w("vorhaben")?"\n"+w("vorhaben")+"\n":"")+
     (wunsch().length?"\nWunschbetriebe:\n"+wunsch().map(function(f){return "- "+f.name+(f.adresse?", "+f.adresse:"")}).join("\n")+"\n":"\nIch habe keine Wunschbetriebe. Bitte schlagen Sie passende Betriebe vor.\n")+
