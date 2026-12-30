@@ -26,6 +26,13 @@ GEWERKE = [
 ]
 
 
+KANTONE = ["Aargau", "Appenzell Ausserrhoden", "Appenzell Innerrhoden", "Basel-Landschaft", "Basel-Stadt", "Bern", "Freiburg",
+           "Genf", "Glarus", "Graubünden", "Jura", "Luzern", "Neuenburg", "Nidwalden", "Obwalden", "Schaffhausen", "Schwyz",
+           "Solothurn", "St. Gallen", "Tessin", "Thurgau", "Uri", "Waadt", "Wallis", "Zug", "Zürich"]
+# Erfasste Kantone und ihre Seite. «luzern» allein ist die Stadt.
+KANTON_SEITEN = {"Luzern": "kanton-luzern"}
+
+
 def lade(name, ersatz=None):
     pfad = HIER / "daten" / name
     if not pfad.exists() and ersatz is not None:
@@ -70,6 +77,86 @@ def karte(g, slugs):
             texte.append(f'<text x="{t[0]}" y="{t[1]}" font-size="{t[2]:g}"{klasse}>{e(name)}</text>')
     return (f'<svg viewBox="0 0 400 400" role="group" aria-label="Karte: {e(g["name"])} mit den angrenzenden Gemeinden">'
             + "".join(formen) + f'<path d="{e(k["d"])}" class="me"/>' + "".join(texte) + "</svg>")
+
+
+def ringe(d):
+    return [[tuple(map(float, p.split(","))) for p in re.split("[LM]", r) if p] for r in d.split("Z") if r]
+
+
+def lage(g_ringe):
+    """Mittelpunkt und Ausdehnung einer Form, für den Vergleich derselben Form auf zwei Karten."""
+    pkt = sorted({p for r in g_ringe for p in r})
+    mx, my = (sum(p[i] for p in pkt) / len(pkt) for i in (0, 1))
+    return mx, my, (sum((x - mx) ** 2 + (y - my) ** 2 for x, y in pkt) / len(pkt)) ** .5, len(pkt)
+
+
+def kantonsformen(gem):
+    """Setzt die Gemeindekarten zu einer Karte zusammen. Jede Karte hat einen eigenen Massstab,
+    gemeinsame Formen verbinden sie. Ergebnis: Nummer -> Ringe, Breite 800."""
+    karten = {nr: {f["name"]: lage(ringe(f["d"])) for f in [{"name": g["name"], "d": g["karte"]["d"]}, *g["karte"]["nachbarn"]]}
+              for nr, g in gem.items()}
+    umrechnung, bekannt = {}, {}  # bekannt: Lage jeder Form auf der gemeinsamen Karte, auch ausserkantonaler
+    while len(umrechnung) < len(gem):
+        for nr, karte_nr in karten.items():
+            if nr in umrechnung:
+                continue
+            gleich = [n for n, l in karte_nr.items() if n in bekannt and bekannt[n][3] == l[3]]
+            if gleich or not umrechnung:
+                # Über die grösste gemeinsame Form umrechnen, das ist am genausten
+                n = max(gleich or karte_nr, key=lambda n: karte_nr[n][2])
+                ax, ay, ag, _ = bekannt.get(n, karte_nr[n])
+                bx, by, bg, _ = karte_nr[n]
+                k = ag / bg
+                dx, dy = ax - k * bx, ay - k * by
+                umrechnung[nr] = (k, dx, dy)
+                for name, (x, y, g, anzahl) in karte_nr.items():
+                    bekannt.setdefault(name, (k * x + dx, k * y + dy, k * g, anzahl))
+                break
+        else:
+            raise SystemExit("Kantonskarte: nicht alle Gemeinden hängen zusammen")
+    formen = {nr: [[(k * x + dx, k * y + dy) for x, y in r] for r in ringe(gem[nr]["karte"]["d"])]
+              for nr, (k, dx, dy) in umrechnung.items()}
+    alle = [p for rs in formen.values() for r in rs for p in r]
+    x0, y0 = min(p[0] for p in alle), min(p[1] for p in alle)
+    m = 796 / (max(p[0] for p in alle) - x0)
+    formen = {nr: [[(m * (x - x0) + 2, m * (y - y0) + 2) for x, y in r] for r in rs] for nr, rs in formen.items()}
+    return formen, max(p[1] for rs in formen.values() for r in rs for p in r) + 2
+
+
+def platz(rs, name, groessen):
+    """Grösste Schrift, mit der der Name in die Form passt: (x, y, Schriftgrösse) oder None."""
+    def strecken(y):
+        xs = sorted(x1 + (y - y1) * (x2 - x1) / (y2 - y1) for r in rs
+                    for (x1, y1), (x2, y2) in zip(r, r[1:] + r[:1]) if (y1 > y) != (y2 > y))
+        return list(zip(xs[::2], xs[1::2]))
+    oben, unten = min(y for r in rs for _, y in r), max(y for r in rs for _, y in r)
+    for gr in groessen:
+        beste, y = None, oben + gr * .5
+        while y < unten - gr * .5:
+            for l, r in strecken(y):
+                for h in (-.4, .4):
+                    l, r = max(((max(l, a), min(r, b)) for a, b in strecken(y + h * gr)), key=lambda t: t[1] - t[0], default=(0, 0))
+                if not beste or r - l > beste[0]:
+                    beste = (r - l, (l + r) / 2, y)
+            y += 1.5
+        if beste and beste[0] >= len(name) * gr * .56:
+            return beste[1], beste[2], gr
+    return None
+
+
+def kantonskarte(gem):
+    formen, hoehe = kantonsformen(gem)
+    flaechen, texte = [], []
+    for nr, rs in formen.items():
+        name = gem[nr]["name"]
+        d = "".join("M" + "L".join(f"{x:.1f},{y:.1f}" for x, y in r) + "Z" for r in rs)
+        flaechen.append(f'<a href="../{gem[nr]["slug"]}/" aria-label="{e(name)}"><path d="{d}"><title>{e(name)}</title></path></a>')
+        # Beschriftung einmal für grosse Bildschirme, einmal für das Handy (dort ist die Karte etwa 2.4-mal kleiner)
+        for klasse, groessen in (("breit", (15, 13, 11.5, 10)), ("schmal", (26, 23))):
+            if t := platz(rs, name, groessen):
+                texte.append(f'<text class="{klasse}" x="{t[0]:.0f}" y="{t[1]:.0f}" font-size="{t[2]}">{e(name)}</text>')
+    return (f'<svg viewBox="0 0 800 {hoehe:.0f}" role="group" aria-label="Karte der Gemeinden im Kanton Luzern">'
+            + "".join(flaechen) + "".join(texte) + "</svg>")
 
 
 def ort_zeile(o):
@@ -118,6 +205,11 @@ def kontakt(p):
             f'<a href="tel:{e(p["tel"].replace(" ", ""))}">{e(p["tel"])}</a> · <a href="{e(p["web"])}">{e(p["web"].split("//")[1])}</a>')
 
 
+def suchfeld(klasse, label=""):
+    return (f'<form class="find{klasse}" id="findform">{label}<input id="gsuche" list="gliste" placeholder="Gemeinde oder PLZ" aria-label="Gemeinde oder PLZ" autocomplete="off">'
+            '<datalist id="gliste"></datalist><button type="submit">Suchen</button></form>\n<p class="mute" id="findmsg" role="status" hidden></p>')
+
+
 class Seite:
     def __init__(self):
         self.konf = lade("seite.json")
@@ -135,7 +227,7 @@ class Seite:
         if len(self.slugs) != len(self.gem) or len(set(self.slugs.values())) != len(self.gem):
             raise SystemExit("Gemeindenamen oder Adressen sind nicht eindeutig")
 
-    def rahmen(self, titel, beschreibung, pfad, kopf, inhalt, fuss_extra="", indexieren=True):
+    def rahmen(self, titel, beschreibung, pfad, kopf, inhalt, fuss_extra="", indexieren=True, suche_oben=True):
         wurzel = "../" if pfad else ""
         impressum = f' · <a href="{wurzel}impressum/">Impressum</a>' if self.konf["impressum"] else ""
         robots = "" if indexieren else '<meta name="robots" content="noindex">\n'
@@ -158,8 +250,7 @@ class Seite:
 <body>
 <header class="top"><div class="wrap">
 <a class="logo" href="{wurzel or "./"}">gemeinde<b>check</b>.ch</a>
-<form class="find" id="findform"><input id="gsuche" list="gliste" placeholder="Gemeinde oder PLZ" aria-label="Gemeinde suchen" autocomplete="off"><datalist id="gliste"></datalist><button type="submit">Suchen</button></form>
-<p class="mute" id="findmsg" role="status" hidden></p>
+{suchfeld("") if suche_oben else ""}
 </div></header>
 <div class="wrap head">{kopf}</div>
 <main class="wrap">
@@ -167,7 +258,7 @@ class Seite:
 <footer>
 <p>Alle Angaben ohne Gewähr. gemeindecheck.ch übernimmt keine Haftung für Richtigkeit, Vollständigkeit und Aktualität der Inhalte. Massgebend sind die Angaben der zuständigen Behörden und Anbieter.</p>
 {fuss_extra}
-<p><a href="{wurzel or "./"}">Alle Gemeinden</a> · <a href="{wurzel}datenschutz/">Datenschutz</a>{impressum}</p>
+<p><a href="{wurzel or "./"}">Startseite</a> · <a href="{wurzel}datenschutz/">Datenschutz</a>{impressum}</p>
 </footer>
 </main>
 <script defer src="{wurzel}gemeinden.js"></script>
@@ -238,7 +329,7 @@ class Seite:
         optionen = "".join(f'<option value="{k}">{t}</option>' for k, t in GEWERKE)
         daten = json.dumps({"name": g["name"], "kwh": list(STUFEN.values()), "netze": [punkte_kwh(n["preis"]) for n in netze], "schweiz": punkte_kwh(self.strom["schweiz"]), "betriebe": betriebe, "partner": {"name": p["name"], "mail": p["mail"]}},
                            ensure_ascii=False, separators=(",", ":")).replace("<", "\\u003c")
-        kopf = f"""<p class="mute">Kanton Luzern · Wahlkreis {e(g["wahlkreis"])} · {", ".join(g["plz"])}</p>
+        kopf = f"""<p class="mute"><a href="../kanton-luzern/">Kanton Luzern</a> · Wahlkreis {e(g["wahlkreis"])} · {", ".join(g["plz"])}</p>
 <h1>{name}</h1>
 <nav class="tabs" aria-label="Bereiche"><a href="#ueberblick">Überblick</a><a href="#strom">Strom</a><a href="#handwerker">Handwerker</a><a href="#foerdergelder">Fördergelder</a></nav>"""
         inhalt = f"""<section class="view" data-tab="ueberblick">
@@ -325,19 +416,35 @@ class Seite:
             f"{g['slug']}/", kopf, inhalt, self.quellen(zusatz))
 
     def startseite(self):
+        def kanton(k):
+            if k in KANTON_SEITEN:
+                return f'<li><a href="{KANTON_SEITEN[k]}/">{k}<small>{len(self.gem)} Gemeinden</small></a></li>'
+            return f"<li>{k}</li>"
+        kopf = ('<div class="start"><h1>Was kostet deine Gemeinde?</h1>'
+                '<p class="intro">Strompreis, Steuerfuss, Fördergelder und Handwerker auf einen Blick.</p>'
+                + suchfeld(" gross") + "</div>")
+        inhalt = ('<h2>Oder wähle deinen Kanton</h2><ul class="kantone">'
+                  + "".join(map(kanton, sorted(KANTONE, key=lambda k: k not in KANTON_SEITEN))) + "</ul>"
+                  '<p class="mute cap">Erfasst ist bisher der Kanton Luzern. Für die grau geschriebenen Kantone gibt es noch keine Daten.</p>')
+        return self.rahmen("gemeindecheck.ch: Strompreis, Steuerfuss und Fördergelder deiner Gemeinde",
+                           f"Gemeinde oder PLZ suchen und Strompreis, Steuerfuss, Fördergelder und Handwerker sehen. Alle {len(self.gem)} Gemeinden im Kanton Luzern.",
+                           "", kopf, inhalt, self.quellen({}), suche_oben=False)
+
+    def kantonsseite(self):
         kreise = {}
         for g in self.gem.values():
             kreise.setdefault(g["wahlkreis"], []).append(g)
         listen = "".join(
-            f'<h2>{e(k)}</h2><ul class="liste">'
-            + "".join(f'<li><a href="{g["slug"]}/">{e(g["name"])}</a></li>' for g in sorted(gs, key=lambda g: g["slug"])) + "</ul>"
+            f'<h3 class="kreis">{e(k)}</h3><ul class="liste">'
+            + "".join(f'<li><a href="../{g["slug"]}/">{e(g["name"])}</a></li>' for g in sorted(gs, key=lambda g: g["slug"])) + "</ul>"
             for k, gs in sorted(kreise.items()))
-        kopf = '<p class="mute">Kanton Luzern</p><h1>Was kostet deine Gemeinde?</h1>'
-        inhalt = (f'<p class="intro">Strompreis, Steuerfuss, Fördergelder und Handwerker für alle {len(self.gem)} Gemeinden im Kanton Luzern. '
-                  'Such oben nach Name oder PLZ oder wähle hier.</p>' + listen)
-        return self.rahmen("gemeindecheck.ch: Gemeinden im Kanton Luzern vergleichen",
+        kopf = '<p class="mute"><a href="../">Alle Kantone</a></p><h1>Kanton Luzern</h1>'
+        inhalt = (f'<p class="intro">Tippe auf deine Gemeinde.</p><div class="map kanton">{kantonskarte(self.gem)}</div>'
+                  '<p class="mute cap">Gemeindegrenzen vereinfacht. Kleine Gemeinden sind nicht beschriftet, du findest sie in der Liste.</p>'
+                  f'<h2>Alle {len(self.gem)} Gemeinden nach Wahlkreis</h2>' + listen)
+        return self.rahmen("Kanton Luzern: alle Gemeinden im Vergleich | gemeindecheck.ch",
                            f"Strompreis, Steuerfuss, Fördergelder und Handwerker für alle {len(self.gem)} Gemeinden im Kanton Luzern.",
-                           "", kopf, inhalt, self.quellen({}))
+                           "kanton-luzern/", kopf, inhalt, self.quellen({}))
 
     def datenschutz(self):
         p = self.konf["partner"]
@@ -362,6 +469,7 @@ class Seite:
             ziel.parent.mkdir(parents=True, exist_ok=True)
             ziel.write_text(text, encoding="utf-8")
         ab("index.html", self.startseite())
+        ab("kanton-luzern/index.html", self.kantonsseite())
         ab("datenschutz/index.html", self.datenschutz())
         if self.konf["impressum"]:
             ab("impressum/index.html", self.rahmen(
@@ -373,7 +481,7 @@ class Seite:
         ab("gemeinden.js", "window.GEMEINDEN=" + json.dumps(liste, ensure_ascii=False, separators=(",", ":")) + ";\n")
         adr = self.konf["adresse"]
         ab("sitemap.xml", '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'
-           + "".join(f"<url><loc>{adr}/{p}</loc></url>" for p in [""] + [g["slug"] + "/" for g in self.gem.values()]) + "</urlset>\n")
+           + "".join(f"<url><loc>{adr}/{p}</loc></url>" for p in ["", "kanton-luzern/"] + [g["slug"] + "/" for g in self.gem.values()]) + "</urlset>\n")
         ab("robots.txt", f"User-agent: *\nAllow: /\nSitemap: {adr}/sitemap.xml\n")
         ab("404.html", f'<!DOCTYPE html><html lang="de-CH"><meta charset="utf-8"><meta name="viewport" content="width=device-width"><title>Seite nicht gefunden</title>'
            f'<body style="font:18px/1.5 Arial,sans-serif;margin:15vh auto;max-width:30em;padding:0 16px"><h1>Seite nicht gefunden</h1><p><a href="{adr}/">Zu allen Gemeinden</a></p></body></html>\n')
