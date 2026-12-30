@@ -43,7 +43,7 @@ function rechne(){var k=Number($("kwh").value)||0,c=kosten(G.netze[netz?netz.val
 document.querySelectorAll(".presets button").forEach(function(b){b.addEventListener("click",function(){$("kwh").value=b.dataset.kwh;rechne()})});
 $("kwh").addEventListener("input",rechne);if(netz)netz.addEventListener("change",rechne);rechne();
 
-/* Handwerkersuche: 1 Vorhaben, 2 Betriebe, 3 Anfrage */
+/* Offerten: 1 Vorhaben, 2 Wunschbetriebe, 3 Anfrage an die Partnerfirma */
 var gewerk=$("gewerk"),wahl=[];
 function liste(){return G.betriebe[gewerk.value]||[]}
 function gewerkText(){return gewerk.options[gewerk.selectedIndex].text}
@@ -51,9 +51,9 @@ function schritt(n){
   document.querySelectorAll(".pane").forEach(function(p){p.classList.toggle("on",Number(p.dataset.p)===n)});
   document.querySelectorAll(".steps span").forEach(function(s){s.classList.toggle("on",Number(s.dataset.s)===n)});
   if(n===2)zeigeBetriebe();
-  if(n===3){$("fertig").hidden=true;$("sum").textContent="Anfrage für "+gewerkText()+" an "+wahl.map(function(i){return liste()[i].name}).join(", ")}}
+  if(n===3){$("fertig").hidden=true;$("sum").textContent="Anfrage an "+G.partner.name+": "+gewerkText()+(wahl.length?". Wunschbetriebe: "+wahl.map(function(i){return liste()[i].name}).join(", "):"")}}
 function zeigeBetriebe(){var box=$("firms"),l=liste();box.textContent="";$("g2").textContent=gewerkText();
-  $("mit").hidden=!l.length;$("ohne").hidden=!!l.length;$("to3").disabled=!wahl.length;
+  $("mit").hidden=!l.length;$("ohne").hidden=!!l.length;$("to3").disabled=!!l.length&&!wahl.length;
   l.forEach(function(f,i){var z=el("label","firm"),c=el("input");c.type="checkbox";c.checked=wahl.indexOf(i)>=0;
     c.addEventListener("change",function(){wahl=c.checked?wahl.concat(i).sort(function(a,b){return a-b}):wahl.filter(function(x){return x!==i});$("to3").disabled=!wahl.length});
     var t=el("span");t.appendChild(el("strong",null,f.name));t.appendChild(el("span","mute",f.adresse||"Adresse nicht erfasst"));
@@ -62,15 +62,14 @@ gewerk.addEventListener("change",function(){wahl=[]});
 document.querySelectorAll("[data-go]").forEach(function(b){b.addEventListener("click",function(){schritt(Number(b.dataset.go))})});
 $("lead").addEventListener("submit",function(e){e.preventDefault();
   var w=function(i){return $(i).value.trim()},betreff="Offertanfrage: "+gewerkText()+" in "+G.name;
-  var text="Guten Tag\n\nIch bitte um eine Offerte für: "+gewerkText()+"\n"+(w("vorhaben")?"\n"+w("vorhaben")+"\n":"")+
-    "\nObjekt: "+w("strasse")+", "+w("ort")+"\nE-Mail: "+w("mail")+(w("tel")?"\nTelefon: "+w("tel"):"")+"\n\nFreundliche Grüsse\n"+w("vname");
-  $("text").textContent=text;var box=$("kontakte");box.textContent="";
-  wahl.forEach(function(i){var f=liste()[i],z=el("div","shop"),r=el("span","ad");z.appendChild(el("strong",null,f.name));
-    var a=[];if(f.mail)a.push(link("mailto:"+encodeURIComponent(f.mail).replace("%40","@")+"?subject="+encodeURIComponent(betreff)+"&body="+encodeURIComponent(text),"E-Mail öffnen"));
-    if(f.web)a.push(link(f.web,"Webseite"));if(f.tel)a.push(link("tel:"+f.tel.replace(/[^+\d]/g,""),f.tel));
-    if(!a.length)a.push(link("https://www.google.com/search?q="+encodeURIComponent(f.name+" "+f.adresse),"Kontakt suchen"));
-    a.forEach(function(x,n){if(n)r.appendChild(document.createTextNode(" · "));r.appendChild(x)});z.appendChild(r);box.appendChild(z)});
-  $("fertig").hidden=false;$("fertig").scrollIntoView({block:"nearest"})});
+  var text="Guten Tag\n\nBitte holen Sie für mich Offerten ein für: "+gewerkText()+"\n"+(w("vorhaben")?"\n"+w("vorhaben")+"\n":"")+
+    (wahl.length?"\nWunschbetriebe:\n"+wahl.map(function(i){var f=liste()[i];return "- "+f.name+(f.adresse?", "+f.adresse:"")}).join("\n")+"\n":"")+
+    "\nObjekt: "+w("strasse")+", "+w("ort")+"\nE-Mail: "+w("mail")+(w("tel")?"\nTelefon: "+w("tel"):"")+
+    "\n\nMeine Angaben dürfen Sie an die angefragten Betriebe weitergeben.\n\nFreundliche Grüsse\n"+w("vname");
+  $("text").textContent=text;$("kopieren").textContent="Text kopieren";
+  $("senden").href="mailto:"+G.partner.mail+"?subject="+encodeURIComponent(betreff)+"&body="+encodeURIComponent(text.replace(/\n/g,"\r\n"));
+  $("fertig").hidden=false;$("fertig").focus({preventScroll:true});$("fertig").scrollIntoView({block:"start"})});
+$("lead").addEventListener("input",function(){$("fertig").hidden=true});
 $("kopieren").addEventListener("click",function(){var b=this;navigator.clipboard.writeText($("text").textContent).then(function(){b.textContent="Kopiert"},function(){getSelection().selectAllChildren($("text"));b.textContent="Markiert, jetzt kopieren"})});
 schritt(1);
 })();

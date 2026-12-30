@@ -1,4 +1,19 @@
 {
  "adresse": "https://gemeindecheck.ch",
- "impressum": null
+ "impressum": [
+  "Betreiber dieser Webseite:",
+  "Mike Sokol",
+  "Müliweid 5",
+  "6024 Hildisrieden",
+  "Telefon +41 78 830 38 37",
+  "mike.sokol@hotmail.com"
+ ],
+ "partner": {
+  "name": "PWS Group GmbH",
+  "kurz": "PWS",
+  "adresse": "Stegenstrasse 15, 6048 Horw",
+  "mail": "ms@pws-group.ch",
+  "tel": "+41 78 830 38 37",
+  "web": "https://www.pws-group.ch"
+ }
 }

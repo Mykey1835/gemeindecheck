@@ -24,9 +24,11 @@ Auf GitHub läuft das einmal im Monat von selbst (`.github/workflows/webseite.ym
 
 - `daten/foerderung.json`: Fördergelder. Beiträge einer Gemeinde kommen unter `gemeinden`, Schlüssel ist die BFS-Nummer, Wert eine Liste von Sätzen.
 - `daten/zusatz.json`: Einwohner, Schulhinweis und Anlässe einzelner Gemeinden. Vergangene Anlässe verschwinden von selbst.
-- `daten/seite.json`: Webadresse und Impressum (Liste von Zeilen). Ohne Impressum fehlt der Link im Fuss.
+- `daten/seite.json`: Webadresse, Impressum (Liste von Zeilen) und Partnerfirma für Offerten (`partner`).
 - `daten/gemeinden.json`: Namen, Wahlkreise und vereinfachte Grenzen für die Karte.
 
-## Handwerkersuche
+## Offerten von Handwerkern
+
+Der Besucher wählt Vorhaben und Wunschbetriebe. Die Anfrage geht per E-Mail an die Partnerfirma aus `daten/seite.json`, sie holt die Offerten ein und schickt den Vergleich. Betreiberin der Webseite ist sie nicht, siehe Impressum.
 
 Die Betriebe stammen aus OpenStreetMap und sind nicht geprüft. Die Anfrage entsteht im Browser und wird über das E-Mail-Programm des Besuchers verschickt. Es gibt keinen Server und keine gespeicherten Anfragen.
