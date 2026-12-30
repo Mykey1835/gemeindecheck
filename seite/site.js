@@ -5,15 +5,72 @@ function el(tag,cls,txt){var e=document.createElement(tag);if(cls)e.className=cl
 function link(href,txt,cls){var a=el("a",cls,txt);a.href=href;return a}
 
 /* Suche nach Name oder PLZ */
-var ALLE=window.GEMEINDEN||[],WURZEL=document.documentElement.dataset.wurzel;
-ALLE.forEach(function(g){var o=el("option");o.value=g[0];$("gliste").appendChild(o)});
+var ALLE=[],WURZEL=document.documentElement.dataset.wurzel,geladen;
+/* Die Liste aller Gemeinden kommt erst, wenn jemand sucht */
+function skript(datei){return new Promise(function(ok,fehler){var s=el("script");s.src=WURZEL+datei;s.onload=ok;s.onerror=fehler;document.head.appendChild(s)})}
+function lade(){return geladen=geladen||skript("gemeinden.js").then(function(){ALLE=window.GEMEINDEN},function(f){geladen=null;throw f})}
+$("gsuche").addEventListener("focus",function(){lade().catch(function(){})});
+/* Vorschläge ab dem ersten Zeichen, höchstens zwölf */
+function vorschlagen(feld,liste){feld.addEventListener("input",function(){var v=feld.value.trim().toLowerCase();lade().then(function(){liste.textContent="";
+  if(v)ALLE.filter(function(g){return g[0].toLowerCase().indexOf(v)===0||g[2].some(function(p){return p.indexOf(v)===0})}).slice(0,12).forEach(function(g){
+    var o=el("option");o.value=g[0];if(/^\d/.test(v))o.label=g[2].filter(function(p){return p.indexOf(v)===0})[0]+" "+g[0];liste.appendChild(o)})},function(){})})}
+vorschlagen($("gsuche"),$("gliste"));
 function finde(v){v=v.trim().toLowerCase();if(!v)return [];
-  var h=ALLE.filter(function(g){return g[0].toLowerCase()===v||g[2].indexOf(v)>=0});
+  var h=ALLE.filter(function(g){var n=g[0].toLowerCase();return n===v||n.replace(/ \([a-z]{2}\)$/,"")===v||g[2].indexOf(v)>=0});
   return h.length?h:ALLE.filter(function(g){return g[0].toLowerCase().indexOf(v)===0})}
-$("findform").addEventListener("submit",function(e){e.preventDefault();var h=finde($("gsuche").value),m=$("findmsg");
+$("findform").addEventListener("submit",function(e){e.preventDefault();lade().then(function(){var h=finde($("gsuche").value),m=$("findmsg");
   if(h.length===1){location.href=WURZEL+h[0][1]+"/";return}
-  m.textContent=h.length?"Mehrere Treffer: ":"Keine Luzerner Gemeinde mit diesem Namen oder dieser PLZ gefunden.";
-  h.forEach(function(g,i){if(i)m.appendChild(document.createTextNode(", "));m.appendChild(link(WURZEL+g[1]+"/",g[0]))});m.hidden=false});
+  m.textContent=h.length?"Mehrere Treffer: ":"Keine Gemeinde mit diesem Namen oder dieser PLZ gefunden. Erfasst ist die Deutschschweiz.";
+  h.forEach(function(g,i){if(i)m.appendChild(document.createTextNode(", "));m.appendChild(link(WURZEL+g[1]+"/",g[0]))});m.hidden=false},
+  function(){var m=$("findmsg");m.textContent="Die Suche konnte nicht geladen werden. Bitte versuche es nochmals.";m.hidden=false})});
+
+/* Karte: Die Gemeinde unter dem Zeiger liegt vergrössert obenauf, samt Namen */
+document.querySelectorAll(".map svg").forEach(function(svg){
+  var NS="http://www.w3.org/2000/svg",lupe=document.createElementNS(NS,"g"),b=svg.viewBox.baseVal;lupe.setAttribute("class","lupe");svg.appendChild(lupe);
+  function zeig(a){lupe.textContent="";if(!a)return;var p=a.querySelector("path"),k=p.getBBox(),px=b.width/svg.clientWidth,
+      f=Math.min(3,Math.max(1.15,90*px/Math.max(k.width,k.height))),mx=k.x+k.width/2,my=k.y+k.height/2,
+      grenz=function(m,h,von,max){return h*2>max?von+max/2:Math.min(von+max-h,Math.max(von+h,m))},
+      x=grenz(mx,k.width*f/2+3*px,b.x,b.width),y=grenz(my,k.height*f/2+3*px,b.y,b.height),c=p.cloneNode(false),t=document.createElementNS(NS,"text");
+    c.setAttribute("style","--von:translate("+mx+"px,"+my+"px) scale(1) translate("+-mx+"px,"+-my+"px);--nach:translate("+x+"px,"+y+"px) scale("+f+") translate("+-mx+"px,"+-my+"px)");
+    t.textContent=a.getAttribute("aria-label");t.setAttribute("font-size",20*px);t.setAttribute("stroke-width",5*px);lupe.appendChild(c);lupe.appendChild(t);
+    t.setAttribute("y",y);t.setAttribute("x",grenz(x,t.getComputedTextLength()/2+4*px,b.x,b.width))}
+  svg.addEventListener("pointerover",function(e){if(e.pointerType!=="touch")zeig(e.target.closest("a"))});svg.addEventListener("pointerleave",function(){zeig()});
+  svg.addEventListener("focusin",function(e){zeig(e.target.closest("a"))});svg.addEventListener("focusout",function(){zeig()});
+  if(svg.parentNode.classList.contains("kanton"))zoomen(svg,zeig)});
+
+/* Kantonskarte: zoomen mit Knöpfen, Doppelklick, Mausrad oder zwei Fingern, verschieben durch Ziehen */
+function zoomen(svg,zeig){
+  var b=svg.viewBox.baseVal,W=b.width,H=b.height,z=1,X=0,Y=0,finger={},start,gezogen=false,leiste=el("div","zoom"),namen=svg.querySelectorAll("text[data-s]");
+  function knopf(t,sag,tu){var k=el("button",null,t);k.type="button";k.setAttribute("aria-label",sag);k.title=sag;k.addEventListener("click",tu);leiste.appendChild(k);return k}
+  function stell(nz,x,y){z=Math.min(12,Math.max(1,nz));X=Math.min(W-W/z,Math.max(0,x));Y=Math.min(H-H/z,Math.max(0,y));
+    svg.setAttribute("viewBox",X+" "+Y+" "+W/z+" "+H/z);svg.classList.toggle("nah",z>1);klein.disabled=alles.disabled=z===1;gross.disabled=z===12;zeig();schrift()}
+  function schrift(){var m=svg.clientWidth/W*z;if(!m)return;svg.style.fontSize=11/m+"px";
+    namen.forEach(function(t){var da=Number(t.dataset.s)<=m*1.04;t.classList.toggle("da",da);t.classList.toggle("weg",!da)})}
+  /* um einen festen Punkt der Karte zoomen, px und py als Anteil der sichtbaren Fläche */
+  function um(f,px,py){var nz=Math.min(12,Math.max(1,z*f));stell(nz,X+px*W/z-px*W/nz,Y+py*H/z-py*H/nz)}
+  function anteil(e){var r=svg.getBoundingClientRect();return [(e.clientX-r.left)/r.width,(e.clientY-r.top)/r.height]}
+  var gross=knopf("+","Näher zoomen",function(){um(1.7,.5,.5)}),klein=knopf("−","Weiter weg",function(){um(1/1.7,.5,.5)}),alles=knopf("⤢","Ganzer Kanton",function(){stell(1,0,0)});
+  svg.parentNode.appendChild(leiste);
+  /* Bei ganzer Karte scrollt das Mausrad die Seite, ausser mit Ctrl */
+  svg.addEventListener("wheel",function(e){if(z===1&&!e.ctrlKey&&!e.metaKey)return;e.preventDefault();var p=anteil(e);um(Math.pow(1.0025,-e.deltaY*(e.deltaMode?30:1)),p[0],p[1])},{passive:false});
+  svg.addEventListener("dblclick",function(e){e.preventDefault();var p=anteil(e);um(1.7,p[0],p[1])});
+  svg.addEventListener("dragstart",function(e){e.preventDefault()});
+  function merk(){var l=Object.keys(finger).map(function(k){return finger[k]});start=l.length?{l:l.map(function(p){return p.slice()}),X:X,Y:Y,z:z}:null}
+  svg.addEventListener("pointerdown",function(e){if(e.button)return;finger[e.pointerId]=anteil(e);if(Object.keys(finger).length===1)gezogen=false;merk()});
+  addEventListener("pointermove",function(e){if(!finger[e.pointerId])return;finger[e.pointerId]=anteil(e);
+    var l=Object.keys(finger).map(function(k){return finger[k]}),s=start,w=svg.clientWidth;
+    if(l.length>1){gezogen=true;var d=function(q){return Math.hypot((q[0][0]-q[1][0])*W,(q[0][1]-q[1][1])*H)},c=function(q,i){return (q[0][i]+q[1][i])/2},
+        nz=Math.min(12,Math.max(1,s.z*d(l)/Math.max(1,d(s.l))));
+      stell(nz,s.X+c(s.l,0)*W/s.z-c(l,0)*W/nz,s.Y+c(s.l,1)*H/s.z-c(l,1)*H/nz)}
+    else if(z>1&&(gezogen||Math.hypot((l[0][0]-s.l[0][0])*w,(l[0][1]-s.l[0][1])*w*H/W)>6)){
+      gezogen=true;svg.classList.add("zieht");stell(z,s.X-(l[0][0]-s.l[0][0])*W/z,s.Y-(l[0][1]-s.l[0][1])*H/z)}});
+  ["pointerup","pointercancel"].forEach(function(n){addEventListener(n,function(e){if(!finger[e.pointerId])return;delete finger[e.pointerId];svg.classList.remove("zieht");merk()})});
+  /* Zwei Finger gehören immer der Karte, ein Finger nur, wenn sie vergrössert ist */
+  svg.addEventListener("touchmove",function(e){if(e.touches.length>1)e.preventDefault()},{passive:false});
+  svg.addEventListener("click",function(e){if(gezogen){e.preventDefault();gezogen=false}},true);
+  svg.addEventListener("focusin",function(e){var a=e.target.closest("a");if(!a||z===1||!a.matches(":focus-visible"))return;var k=a.getBBox();
+    stell(z,k.x+k.width/2-W/z/2,k.y+k.height/2-H/z/2);zeig(a)});
+  addEventListener("resize",schrift);stell(1,0,0)}
 
 /* Vergangene Anlässe ausblenden */
 var jetzt=new Date(),heute=jetzt.getFullYear()+"-"+("0"+(jetzt.getMonth()+1)).slice(-2)+"-"+("0"+jetzt.getDate()).slice(-2);
@@ -24,11 +81,11 @@ if(!$("seitendaten"))return;
 var G=JSON.parse($("seitendaten").textContent);
 
 /* Reiter */
-var TABS=["ueberblick","strom","handwerker","foerdergelder"];
+var TABS=["ueberblick","strom","wohnkosten","handwerker","foerdergelder"];
 function route(){var h=location.hash.slice(1);if(TABS.indexOf(h)<0)h="ueberblick";
   document.querySelectorAll(".view").forEach(function(v){v.classList.toggle("on",v.dataset.tab===h)});
-  document.querySelectorAll("nav.tabs a").forEach(function(a){if(a.getAttribute("href")==="#"+h)a.setAttribute("aria-current","true");else a.removeAttribute("aria-current")})}
-addEventListener("hashchange",function(){route();scrollTo(0,0)});route();
+  document.querySelectorAll("nav.tabs a").forEach(function(a){if(a.getAttribute("href")==="#"+h)a.setAttribute("aria-current","true");else a.removeAttribute("aria-current")});if(h==="wohnkosten")wohnkosten()}
+addEventListener("hashchange",function(){route();scrollTo(0,0)});
 
 /* Stromrechner */
 function chf(n){return "CHF "+Math.round(n).toLocaleString("de-CH")}
@@ -42,6 +99,53 @@ function rechne(){var k=Number($("kwh").value)||0,c=kosten(G.netze[netz?netz.val
   document.querySelectorAll(".presets button").forEach(function(b){b.setAttribute("aria-pressed",String(Number(b.dataset.kwh)===k))})}
 document.querySelectorAll(".presets button").forEach(function(b){b.addEventListener("click",function(){$("kwh").value=b.dataset.kwh;rechne()})});
 $("kwh").addEventListener("input",rechne);if(netz)netz.addEventListener("change",rechne);rechne();
+
+/* Wohnkosten: heutiger Wohnort gegen diese Gemeinde */
+var wohnBereit;
+function wohnkosten(){if(wohnBereit)return;wohnBereit=true;
+  var D,ZEILEN=["Wohnen","Krankenkasse","Strom","Steuern"],A={box:$("w-a")},B={box:$("w-b"),slug:G.slug};
+  var n=function(f){return Math.max(0,Number(f.value)||0)};
+  function feld(box,id,text,wert,schritt){var d=el("div"),l=el("label",null,text),f=el("input","field num");f.id=id;l.htmlFor=id;f.type="number";f.min=0;f.step=schritt||1;f.inputMode="numeric";
+    if(wert!=null)f.value=wert;d.appendChild(l);d.appendChild(f);box.appendChild(d);f.addEventListener("input",rechne);return f}
+  function seite(S,k){var id=function(x){return "w-"+k+"-"+x},l=el("label",null,"Wohnform"),w=el("select","field");l.htmlFor=w.id=id("form");
+    [["miete","Miete"],["kauf","Eigentum"]].forEach(function(o){var x=el("option",null,o[1]);x.value=o[0];w.appendChild(x)});
+    S.box.appendChild(l);S.box.appendChild(w);S.form=w;
+    var zi=el("div"),zl=el("label",null,"Zimmer"),z=el("select","field");zl.htmlFor=z.id=id("zimmer");[1,2,3,4,5,6].forEach(function(i){var o=el("option",null,i===6?"6 und mehr":String(i));o.value=i;z.appendChild(o)});z.value=4;
+    zi.appendChild(zl);zi.appendChild(z);S.box.appendChild(zi);S.zimmer=z;S.m2=feld(S.box,id("m2"),"Wohnfläche in m²",100);
+    S.mietbox=el("div");S.kaufbox=el("div");S.box.appendChild(S.mietbox);S.box.appendChild(S.kaufbox);
+    S.miete=feld(S.mietbox,id("miete"),"Miete pro Monat",null,10);S.hinweis=el("p","mute cap");S.mietbox.appendChild(S.hinweis);
+    S.preis=feld(S.kaufbox,id("preis"),"Kaufpreis",null,10000);S.eigen=feld(S.kaufbox,id("eigen"),"Eigenes Geld",null,10000);S.zins=feld(S.kaufbox,id("zins"),"Hypothekarzins in %",1.5,.05);S.zins.inputMode="decimal";
+    S.proM2=el("p","mute cap");S.kaufbox.appendChild(S.proM2);
+    S.steuer=feld(S.box,id("steuer"),"Steuern pro Jahr (freiwillig)",null,100);
+    S.miete.addEventListener("input",function(){S.eigeneMiete=S.miete.value!==""});
+    [w,z].forEach(function(x){x.addEventListener("change",rechne)})}
+  function kostenVon(S){var o=D.orte[S.slug],r=D.mieten[o[0]],zi=Number(S.zimmer.value),p=r[zi]||r[0],m2=n(S.m2);
+    if(!S.eigeneMiete)S.miete.value=Math.round(p*m2/10)*10;
+    S.hinweis.textContent=(S.eigeneMiete?"Deine Miete: "+(m2?(n(S.miete)/m2).toFixed(1):"–")+" Franken pro m². ":"")+"Durchschnitt Kanton: "+p.toFixed(1)+" Franken pro m²";
+    var kauf=S.form.value==="kauf";S.kaufbox.hidden=!kauf;S.mietbox.hidden=kauf;
+    S.proM2.textContent=n(S.preis)&&m2?"Das sind "+chf(n(S.preis)/m2)+" pro m².":"Trag den Preis aus dem Inserat ein.";
+    return [kauf?(n(S.preis)?Math.round((Math.max(0,n(S.preis)-n(S.eigen))*n(S.zins)/100+n(S.preis)*.01)/12):null):n(S.miete),
+      Math.round(n($("w-erw"))*o[2][2]+n($("w-jung"))*o[2][1]+n($("w-kind"))*o[2][0]),Math.round(kosten(o[1],n($("w-kwh")))/12),S.steuer.value===""?null:Math.round(n(S.steuer)/12)]}
+  function rechne(){if(!D)return;A.box.hidden=!A.slug;var b=kostenVon(B),a=A.slug&&kostenVon(A),box=$("w-ergebnis"),t=el("table","kosten"),kopf=t.createTHead().insertRow(),k=t.createTBody(),lohn=n($("w-lohn"))/12;
+    /* Eine Zeile zählt nur, wenn sie auf beiden Seiten bekannt ist. Sonst wäre der Vergleich schief */
+    var gilt=ZEILEN.map(function(z,i){return b[i]!=null&&(!a||a[i]!=null)}),summe=function(x){return x.reduce(function(s,w,i){return gilt[i]?s+w:s},0)};
+    function ohne(){return ZEILEN.filter(function(z,i){return !gilt[i]}).join(" und ")}
+    function th(x,s){var c=el("th",null,x);c.scope=s;return c}
+    (a?["CHF pro Monat","Heute",G.name,"Unterschied"]:["CHF pro Monat",G.name]).forEach(function(x){kopf.appendChild(th(x,"col"))});
+    function zeile(name,x,y,klasse){var r=k.insertRow();if(klasse)r.className=klasse;r.appendChild(th(name,"row"));
+      (a?[x,y,x==null||y==null?null:y-x]:[y]).forEach(function(w,i){var c=r.insertCell();c.className="num";c.textContent=w==null?"offen":(Math.round(w)<0?"− ":i===2&&Math.round(w)>0?"+ ":"")+chf(Math.abs(w)).slice(4)})}
+    ZEILEN.forEach(function(z,i){zeile(z,a&&a[i],b[i])});
+    zeile(gilt.every(Boolean)?"Total":"Total ohne "+ohne(),a&&summe(a),summe(b),"total");
+    if(lohn)zeile("Es bleibt vom Bruttolohn",a&&lohn-summe(a),lohn-summe(b));
+    box.textContent="";if(a){var d=(summe(b)-summe(a))*12,s=el("p","fazit");
+      s.textContent=Math.abs(d)<60?"Beide Orte kosten dich etwa gleich viel"+(gilt.every(Boolean)?".":", "+ohne()+" nicht eingerechnet."):"In "+G.name+" wohnst du pro Jahr rund "+chf(Math.round(Math.abs(d)/100)*100)+(d<0?" günstiger":" teurer")+(gilt.every(Boolean)?".":", "+ohne()+" nicht eingerechnet.");box.appendChild(s)}
+    box.appendChild(t)}
+  function waehle(){var v=$("w-ort").value,m=$("w-meldung");if(!v.trim()){A.slug=null;m.textContent="Ohne Angabe siehst du nur die Kosten in "+G.name+".";rechne();return}
+    lade().then(function(){var h=finde(v);A.slug=h.length===1?h[0][1]:null;m.textContent=h.length===1?"Heute: "+h[0][0]:h.length?"Mehrere Treffer: "+h.slice(0,6).map(function(g){return g[0]}).join(", "):"Keine Gemeinde gefunden. Erfasst ist die Deutschschweiz.";
+      if(A.slug)A.box.querySelector("legend").textContent="Heute: "+h[0][0];rechne()})}
+  seite(A,"a");seite(B,"b");A.box.hidden=true;vorschlagen($("w-ort"),$("w-liste"));$("w-ort").addEventListener("change",waehle);
+  ["erw","jung","kind","lohn","kwh"].forEach(function(x){$("w-"+x).addEventListener("input",rechne)});
+  skript("wohnen.js").then(function(){D=window.WOHNEN;rechne()},function(){wohnBereit=false;$("w-meldung").textContent="Die Zahlen konnten nicht geladen werden. Bitte lade die Seite neu."})}
 
 /* Offerten: 1 Vorhaben, 2 Wunschbetriebe, 3 Anfrage an die Partnerfirma */
 var gewerk=$("gewerk"),wahl=[];
@@ -72,5 +176,5 @@ $("lead").addEventListener("submit",function(e){e.preventDefault();
   $("fertig").hidden=false;$("fertig").focus({preventScroll:true});$("fertig").scrollIntoView({block:"start"});location.href=$("senden").href});
 $("lead").addEventListener("input",function(){$("fertig").hidden=true});
 $("kopieren").addEventListener("click",function(){var b=this;navigator.clipboard.writeText($("text").textContent).then(function(){b.textContent="Kopiert"},function(){$("text").parentNode.open=true;getSelection().selectAllChildren($("text"));b.textContent="Markiert, jetzt kopieren"})});
-schritt(1);
+schritt(1);route();
 })();

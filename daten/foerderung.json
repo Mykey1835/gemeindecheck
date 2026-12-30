@@ -1,16 +1,58 @@
 {
- "stand": "30.12.2026",
- "kanton": [
-  "Wärmedämmung von Fassade, Dach, Wand und Boden: <span class=\"num\">CHF 60</span> pro m² (Förderprogramm Energie 2026)",
-  "Wärmepumpe, wenn sie eine Öl-, Gas- oder Elektroheizung ersetzt",
-  "Anschluss an ein Wärmenetz als Ersatz einer fossilen oder elektrischen Heizung",
-  "Bonus bei umfassender Sanierung der Gebäudehülle"
+ "bund": [
+  "Einmalvergütung für Solaranlagen über <a href=\"https://pronovo.ch\">Pronovo</a>"
  ],
- "bund": ["Einmalvergütung für Solaranlagen über <a href=\"https://pronovo.ch\">Pronovo</a>"],
- "gemeinden": {},
- "hinweis": "Gesuch immer vor Baubeginn einreichen. Die Sätze für 2027 vor dem Gesuch beim Kanton prüfen. Energieberatung Kanton Luzern: <a href=\"tel:+41414123232\">041 412 32 32</a>.",
- "quellen": [
-  ["Übersicht der LUKB zum Förderprogramm Energie", "https://www.lukb.ch/foerderprogramm"],
-  ["FAQ des Kantons", "https://uwe.lu.ch/-/media/UWE/Dokumente/Themen/Energie/Foerderprogramm/FAQ_Energie.pdf"]
- ]
+ "kantone": {
+  "LU": {
+   "stand": "30.12.2026",
+   "kanton": [
+    "Wärmedämmung von Fassade, Dach, Wand und Boden: <span class=\"num\">CHF 60</span> pro m² (Förderprogramm Energie 2026)",
+    "Wärmepumpe, wenn sie eine Öl-, Gas- oder Elektroheizung ersetzt",
+    "Anschluss an ein Wärmenetz als Ersatz einer fossilen oder elektrischen Heizung",
+    "Bonus bei umfassender Sanierung der Gebäudehülle"
+   ],
+   "hinweis": "Gesuch immer vor Baubeginn einreichen. Die Sätze für 2027 vor dem Gesuch beim Kanton prüfen. Energieberatung Kanton Luzern: <a href=\"tel:+41414123232\">041 412 32 32</a>.",
+   "quellen": [
+    [
+     "Übersicht der LUKB zum Förderprogramm Energie",
+     "https://www.lukb.ch/foerderprogramm"
+    ],
+    [
+     "FAQ des Kantons",
+     "https://uwe.lu.ch/-/media/UWE/Dokumente/Themen/Energie/Foerderprogramm/FAQ_Energie.pdf"
+    ]
+   ]
+  },
+  "ZG": {
+   "stand": "30.12.2026",
+   "kanton": [
+    "Wärmedämmung von Dach, Fassade, Wand und Boden: <span class=\"num\">CHF 60</span> pro m², bei umfassender Sanierung zusätzlich <span class=\"num\">CHF 30</span> pro m²",
+    "Zusatzbeitrag von <span class=\"num\">CHF 60</span> pro m², wenn auf dem gedämmten Dach oder der Fassade gleichzeitig eine vollflächige Solaranlage entsteht",
+    "Luft-Wasser-Wärmepumpe bis 30 kW als Ersatz einer Öl-, Gas- oder Elektroheizung: <span class=\"num\">CHF 8’500</span>",
+    "Erdsonden- oder Grundwasser-Wärmepumpe bis 500 kW als Ersatz: <span class=\"num\">CHF 20’000</span> plus <span class=\"num\">CHF 400</span> pro kW"
+   ],
+   "hinweis": "Gesuch immer vor Baubeginn einreichen. Die Sätze vor dem Gesuch beim Kanton prüfen. Energiefachstelle Kanton Zug: <a href=\"tel:+41415945380\">041 594 53 80</a>.",
+   "quellen": [
+    [
+     "Förderprogramm Energie des Kantons Zug",
+     "https://zg.ch/de/planen-bauen/bauvorschriften/gebaeude-und-energie/foerderung"
+    ]
+   ]
+  }
+ },
+ "standard": {
+  "stand": "30.12.2026",
+  "kanton": [
+   "Welche Arbeiten am Gebäude gefördert werden und wie viel es gibt, legt jeder Kanton selbst fest. Die Beiträge deines Kantons findest du beim <a href=\"https://www.dasgebaeudeprogramm.ch\">Gebäudeprogramm von Bund und Kantonen</a>.",
+   "Alle Programme an deiner Adresse zeigt <a href=\"https://www.energiefranken.ch\">energiefranken.ch</a>."
+  ],
+  "hinweis": "Gesuch immer vor Baubeginn einreichen.",
+  "quellen": [
+   [
+    "Das Gebäudeprogramm",
+    "https://www.dasgebaeudeprogramm.ch"
+   ]
+  ]
+ },
+ "gemeinden": {}
 }

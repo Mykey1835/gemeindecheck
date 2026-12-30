@@ -1,26 +1,31 @@
 #!/usr/bin/env python3
-"""Holt Schulen, Post, Läden und Handwerksbetriebe aus OpenStreetMap und die PLZ von swisstopo.
+"""Holt Schulen, Post, Läden und Handwerksbetriebe aus OpenStreetMap.
 
-Schreibt daten/orte.json und aktualisiert die PLZ in daten/gemeinden.json.
+Schreibt je Kanton eine Datei nach daten/orte/. Die Grenzen kommen aus daten/grenzen.json.
 """
 import datetime
 import json
 import math
 import re
+import sys
 import time
 import urllib.parse
 import urllib.request
-from concurrent.futures import ThreadPoolExecutor
+from collections import defaultdict
 from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).parent.parent))
+import bauen
 
 DATEN = Path(__file__).parent.parent / "daten"
 # Server der Schweizer OSM-Community, enthält nur die Schweiz
 OVERPASS = "https://overpass.osm.ch/api/interpreter"
-KANTON = "CH-LU"
-BOX = "46.72,7.75,47.35,8.58"  # Kanton Luzern mit Rand
+# Deutschschweiz mit Rand, in Streifen: Eine Abfrage über alles wäre dem Server zu gross
+BOXEN = ["45.8,6.85,46.75,8.0", "46.75,6.85,47.1,8.0", "47.1,6.85,47.9,8.0", "45.8,8.0,46.9,8.6", "46.9,8.0,47.3,8.6",
+         "47.3,8.0,47.9,8.6", "45.8,8.6,47.2,10.6", "47.2,8.6,47.9,9.2", "47.2,9.2,47.9,10.6"]
 KOPF = {"User-Agent": "gemeindecheck-generator"}
 
-KEINE_VOLKSSCHULE = re.compile(r"berufs|hochschul|universit|business|musik|tanz|fahrschul|sprach|academy|akademie|weiterbildung|"
+KEINE_VOLKSSCHULE = re.compile(r"berufs|fachschul|klubschul|schulsozial|international|academic|college|seminar|institut|hochschul|universit|business|musik|tanz|fahrschul|sprach|academy|akademie|weiterbildung|"
                                r"kita|spielgruppe|höhere|\bkv\b|bildungszentrum|wirtschaftss?chul|language|bbzn|campus|mehrzweck|saal|yoga|flugschul|hundeschul|"
                                r"turnhalle|sporthalle|trakt|pavillon|schulleitung|verwaltung|altes schulhaus|ehemalig|aula\b", re.I)
 # Gewerk: (OSM-Werte von craft/shop, Wörter im Namen)
@@ -50,8 +55,8 @@ def hole(url, daten=None):
             time.sleep(warte)
 
 
-def overpass(koerper, box=True):
-    kopf = f"[out:json][timeout:110]{f'[bbox:{BOX}]' if box else ''};"
+def overpass(koerper, box=None):
+    kopf = f"[out:json][timeout:110]{f'[bbox:{box}]' if box else ''};"
     antwort = hole(OVERPASS, {"data": kopf + koerper})
     if antwort.get("remark"):
         raise SystemExit("Overpass: " + antwort["remark"])
@@ -72,18 +77,20 @@ def km(a, b):
     return 6371 * math.hypot(x, math.radians(b[0] - a[0]))
 
 
+def wgs84(e, n):
+    """Näherungsformel von swisstopo, LV95 in 10-Meter-Schritten nach Breite und Länge."""
+    y, x = (e * 10 - 2600000) / 1e6, (n * 10 - 1200000) / 1e6
+    lon = 2.6779094 + 4.728982 * y + .791484 * y * x + .1306 * y * x * x - .0436 * y ** 3
+    lat = 16.9023892 + 3.238272 * x - .270978 * y * y - .002528 * x * x - .0447 * y * y * x - .014 * x ** 3
+    return lat * 100 / 36, lon * 100 / 36
+
+
 class Gemeinde:
-    def __init__(self, rel, name):
-        self.name = name
-        self.linien, self.zentrum = [], None
-        for m in rel["members"]:
-            if m["type"] == "way":
-                pkt = [(p["lat"], p["lon"]) for p in m["geometry"]]
-                self.linien += zip(pkt, pkt[1:])
-            elif m["type"] == "node" and m["role"] == "admin_centre":
-                self.zentrum = (m["lat"], m["lon"])
-        b = rel["bounds"]
-        self.box = (b["minlat"], b["minlon"], b["maxlat"], b["maxlon"])
+    def __init__(self, name, ringe, zentrum):
+        self.name, self.zentrum = name, zentrum
+        self.linien = [(a, b) for r in ringe for a, b in zip(r, r[1:] + r[:1])]
+        lat, lon = [p[0] for r in ringe for p in r], [p[1] for r in ringe for p in r]
+        self.box = (min(lat), min(lon), max(lat), max(lon))
 
     def enthaelt(self, p):
         s, w, n, o = self.box
@@ -93,35 +100,12 @@ class Gemeinde:
         self.orte = [o for o in orte if self.enthaelt(o["pos"])]
         if self.zentrum:
             return
-        kurz = re.split(r" bei |-", self.name)[0]
+        kurz = re.split(r" bei | \(|-|/", self.name)[0]
         rangfolge = {"city": 0, "town": 1, "village": 2, "suburb": 3, "quarter": 4}
-        if not self.orte:
-            raise SystemExit(f"Kein Ortszentrum für {self.name}")
+        if not self.orte:  # kein Ort eingetragen: Mitte der Gemeinde
+            self.zentrum = ((self.box[0] + self.box[2]) / 2, (self.box[1] + self.box[3]) / 2)
+            return
         self.zentrum = min(self.orte, key=lambda o: (not re.match(re.escape(kurz) + r"\b", o["name"]), rangfolge[o["art"]], -o["einwohner"]))["pos"]
-
-
-def plz_von(g):
-    s, w, n, o = g.box
-    url = "https://api3.geo.admin.ch/rest/services/api/MapServer/identify?" + urllib.parse.urlencode({
-        "layers": "all:ch.swisstopo-vd.ortschaftenverzeichnis_plz", "geometryType": "esriGeometryEnvelope",
-        "geometry": f"{w},{s},{o},{n}", "tolerance": 0, "sr": 4326, "returnGeometry": "true", "geometryFormat": "geojson",
-        "mapExtent": "0,0,0,0", "imageDisplay": "0,0,0", "limit": 100})
-    raster = [(s + (n - s) * (i + .5) / 25, w + (o - w) * (j + .5) / 25) for i in range(25) for j in range(25)]
-    raster = [p for p in raster if g.enthaelt(p)]
-    treffer = {}
-    for f in hole(url)["results"]:
-        geo = f["geometry"]
-        polys = geo["coordinates"] if geo["type"] == "MultiPolygon" else [geo["coordinates"]]
-        linien = [((a[1], a[0]), (b[1], b[0])) for poly in polys for ring in poly for a, b in zip(ring, ring[1:])]
-        anteil = sum(drin(*p, linien) for p in raster) / len(raster)
-        mitte = drin(*g.zentrum, linien)
-        ort = any(drin(*x["pos"], linien) for x in g.orte)
-        if mitte or ort or anteil >= .15:
-            plz = str(f["properties"]["plz"])
-            treffer[plz] = max(treffer.get(plz, (False, 0)), (mitte, anteil))
-    if not any(m for m, _ in treffer.values()):
-        raise SystemExit(f"Keine PLZ am Ortszentrum von {g.name}")
-    return sorted(treffer, key=lambda p: (not treffer[p][0], -treffer[p][1]))
 
 
 def adresse(t):
@@ -129,37 +113,39 @@ def adresse(t):
     return ", ".join(x for x in (f'{a("street") or a("place")} {a("housenumber")}'.strip(), f'{a("postcode")} {a("city")}'.strip()) if x)
 
 
-def webseite(t):
-    w = (t.get("website") or t.get("contact:website") or "").split(";")[0].strip()
-    if w and "://" not in w:
-        w = "https://" + w
-    return w if re.match(r"https?://[^\s\"'<>]+$", w) else ""
-
-
-def mail(t):
-    m = (t.get("email") or t.get("contact:email") or "").split(";")[0].strip()
-    return m if re.fullmatch(r"[^@\s;,?&]+@[^@\s;,?&]+", m) else ""
-
-
 def main():
-    verz = json.loads((DATEN / "gemeinden.json").read_text(encoding="utf-8"))
-    namen = {nr: g["name"] for nr, g in verz["gemeinden"].items()}
+    verz = json.loads((DATEN / "gemeinden.json").read_text(encoding="utf-8"))["gemeinden"]
     worte = "[Ss]olar|[Pp]hotovolt|[Hh]eizung|[Hh]austechnik|[Gg]ebäudetechnik|[Ee]lektro|[Ff]enster|[Bb]edachung|[Ff]assaden|[Ss]anitär|[Ss]penglerei|[Mm]aler|[Gg]ips"
-    grenzen = overpass(f'area["ISO3166-2"="{KANTON}"]->.a;rel(area.a)[boundary=administrative][admin_level=8];out body geom;', box=False)
-    plaetze = overpass('node[place~"^(city|town|village|suburb|quarter)$"][name];out;')
-    roh = overpass('(nwr[amenity~"^(school|kindergarten|post_office)$"];nwr[building=school][name];nwr[post_office=post_partner];'
-                   'nwr[shop~"^(supermarket|convenience|farm|bakery|doityourself|bathroom_furnishing)$"];nwr[craft];);out tags center;')
-    roh += overpass(f'(nwr[office][name~"{worte}"];nwr[shop][name~"{worte}"];);out tags center;')
+    # Ortszentren, soweit an der Gemeindegrenze eingetragen
+    zentren, punkte = {}, {}
+    for x in overpass('area["ISO3166-1"=CH]->.a;rel(area.a)[boundary=administrative][admin_level=8]["swisstopo:BFS_NUMMER"]->.r;.r out body;node(r.r:"admin_centre");out skel;'):
+        if x["type"] == "node":
+            punkte[x["id"]] = (x["lat"], x["lon"])
+        else:
+            zentren[x["tags"]["swisstopo:BFS_NUMMER"]] = next((m["ref"] for m in x["members"] if m["role"] == "admin_centre"), None)
+    plaetze, roh = [], []
+    for box in BOXEN:
+        plaetze += overpass('node[place~"^(city|town|village|suburb|quarter)$"][name];out;', box)
+        roh += overpass('(nwr[amenity~"^(school|kindergarten|post_office)$"];nwr[building=school][name];nwr[post_office=post_partner];'
+                        'nwr[shop~"^(supermarket|convenience|farm|bakery|doityourself|bathroom_furnishing)$"];nwr[craft];);out tags center;', box)
+        roh += overpass(f'(nwr[office][name~"{worte}"];nwr[shop][name~"{worte}"];);out tags center;', box)
+        print(f"Kasten {box}: {len(roh)} Einträge bisher")
 
-    gem = {r["tags"].get("swisstopo:BFS_NUMMER"): r for r in grenzen}
-    fehlt = [n for nr, n in namen.items() if nr not in gem]
-    if fehlt:
-        raise SystemExit("Keine Grenze in OpenStreetMap für: " + ", ".join(fehlt))
-    gem = {nr: Gemeinde(gem[nr], n) for nr, n in namen.items()}
+    gem = {}
+    for nr, g in verz.items():
+        rs = [[wgs84(*p) for p in r] for r in bauen.umriss(nr)]
+        gem[nr] = Gemeinde(g["amtlich"], rs, punkte.get(zentren.get(nr)))
     orte = [{"pos": (p["lat"], p["lon"]), "name": p["tags"]["name"], "art": p["tags"]["place"],
              "einwohner": int(re.sub(r"\D", "", p["tags"].get("population", "")) or 0)} for p in plaetze]
+    orte = list({(o["pos"], o["name"]): o for o in orte}.values())
+    felder = defaultdict(list)  # Gitter von 0.1 Grad: welche Gemeinden dort liegen können
     for g in gem.values():
-        g.setze_zentrum(orte)
+        s, w, n, o = g.box
+        for a in range(int(s * 10), int(n * 10) + 1):
+            for b in range(int(w * 10), int(o * 10) + 1):
+                felder[a, b].append(g)
+    for g in gem.values():
+        g.setze_zentrum([o for o in orte if g.box[0] <= o["pos"][0] <= g.box[2]])
 
     alle, gesehen = [], set()
     for x in roh:
@@ -169,10 +155,10 @@ def main():
         gesehen.add(osm)
         t, c = x["tags"], x.get("center", x)
         pos = (c["lat"], c["lon"])
-        wo = next((g.name for g in gem.values() if g.enthaelt(pos)), None)
+        wo = next((g.name for g in felder[int(pos[0] * 10), int(pos[1] * 10)] if g.enthaelt(pos)), None)
         alle.append({"t": t, "pos": pos, "osm": osm, "wo": wo, "name": " ".join(t.get("name", "").split()), "adresse": adresse(t) or wo or ""})
 
-    post = lambda o: o["t"].get("amenity") == "post_office"
+    post = lambda o: o["t"].get("amenity") == "post_office" and not re.search(r"dhl|my ?post|fedex|ups\b|dpd", o["name"], re.I)
     partner = lambda o: o["t"].get("post_office") == "post_partner" or (post(o) and re.search("agentur|partner|volg|spar", o["name"], re.I))
     def schule(o):
         t = o["t"]
@@ -197,6 +183,10 @@ def main():
     def fuer(g):
         def nah(liste, n, innen=None, weit=99):
             raus, titel = [], set()
+            # Zuerst nur die Umgebung sortieren, das genügt fast immer
+            um = [o for o in liste if abs(o["pos"][0] - g.zentrum[0]) < .3 and abs(o["pos"][1] - g.zentrum[1]) < .45]
+            if innen or weit <= 25 or len(um) > 20:
+                liste = um
             for o in sorted(liste, key=lambda o: km(g.zentrum, o["pos"])):
                 if len(raus) == n:
                     break
@@ -232,19 +222,19 @@ def main():
                 da = {o["osm"] for o in l}
                 l += [o for o in nah(betriebe[ERSATZ[k]], 6, None, 25) if o["osm"] not in da][:6 - len(l)]
                 l.sort(key=lambda o: o["km"])
-            b[k] = [{f: w for f, w in {
-                "name": o["name"], "adresse": o["adresse"], "km": o["km"], "web": webseite(o["t"]),
-                "mail": mail(o["t"]),
-                "tel": (o["t"].get("phone") or o["t"].get("contact:phone") or "").split(";")[0].strip()}.items() if w != ""} for o in l]
+            b[k] = [{f: w for f, w in {"name": o["name"], "adresse": o["adresse"], "km": o["km"]}.items() if w != ""} for o in l]
         return {"schule": schul, "post": p, "einkaufen": sorted(e, key=lambda o: o["km"]), "betriebe": b, "schule_fehlt": not s}
 
     ergebnis = {nr: fuer(g) for nr, g in gem.items()}
-    with ThreadPoolExecutor(4) as pool:
-        for nr, plz in zip(gem, pool.map(plz_von, gem.values())):
-            verz["gemeinden"][nr]["plz"] = plz
-    schreib = lambda f, o: (DATEN / f).write_text(json.dumps(o, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
-    schreib("orte.json", {"stand": datetime.date.today().strftime("%d.%m.%Y"), "gemeinden": ergebnis})
-    schreib("gemeinden.json", verz)
+    if sum(map(len, betriebe.values())) < 1000:
+        raise SystemExit("Zu wenige Betriebe, die Antwort von OpenStreetMap ist unvollständig")
+    je_kanton = defaultdict(dict)
+    for nr, o in ergebnis.items():
+        je_kanton[verz[nr]["kanton"]][nr] = o
+    (DATEN / "orte").mkdir(exist_ok=True)
+    for k, o in je_kanton.items():
+        zeilen = ",\n".join(f'"{nr}":{json.dumps(x, ensure_ascii=False, separators=(",", ":"))}' for nr, x in o.items())
+        (DATEN / "orte" / f"{k}.json").write_text(f'{{"stand":"{datetime.date.today():%d.%m.%Y}","gemeinden":{{\n{zeilen}\n}}}}\n', encoding="utf-8")
     print(f"Orte für {len(ergebnis)} Gemeinden, Betriebe gesamt: " + ", ".join(f"{k} {len(v)}" for k, v in betriebe.items()))
 
 

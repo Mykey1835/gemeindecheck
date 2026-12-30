@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Holt die Steuereinheiten der Gemeinden (PDF der Dienststelle Steuern Luzern) und schreibt daten/steuern.json.
+"""Holt die Steuereinheiten der Gemeinden (PDF der Dienststelle Steuern Luzern) und schreibt sie nach daten/steuern.json, Schlüssel LU.
 
 Braucht das Programm pdftotext (Paket poppler-utils).
 """
@@ -22,6 +22,7 @@ def hole(url):
 
 def main():
     gemeinden = json.loads((DATEN / "gemeinden.json").read_text(encoding="utf-8"))["gemeinden"]
+    gemeinden = {nr: g for nr, g in gemeinden.items() if g["kanton"] == "LU"}
     links = re.findall(r'href="([^"]*/Steuereinheiten_(\d{4})_NP\.pdf[^"]*)"', hole(SEITE).decode("utf-8"))
     heute = datetime.date.today()
     pfad, jahr = max((l for l in links if int(l[1]) <= heute.year), key=lambda l: l[1])
@@ -42,9 +43,11 @@ def main():
         werte[nr] = treffer
     if fehlt:
         raise SystemExit("Kein Steuerfuss gefunden für: " + ", ".join(fehlt))
-    (DATEN / "steuern.json").write_text(json.dumps({
-        "jahr": int(jahr), "stand": heute.strftime("%d.%m.%Y"), "quelle": "Dienststelle Steuern des Kantons Luzern",
-        "url": SEITE, "steuerfuss": werte}, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
+    pfad = DATEN / "steuern.json"
+    alle = json.loads(pfad.read_text(encoding="utf-8")) if pfad.exists() else {}
+    alle["LU"] = {"jahr": int(jahr), "stand": heute.strftime("%d.%m.%Y"), "quelle": "Dienststelle Steuern des Kantons Luzern",
+                  "url": SEITE, "einheit": "Einheiten", "steuerfuss": werte}
+    pfad.write_text(json.dumps(alle, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
     print(f"Steuerfüsse {jahr} für {len(werte)} Gemeinden")
 
 

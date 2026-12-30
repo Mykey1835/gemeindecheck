@@ -1,6 +1,6 @@
 # gemeindecheck.ch
 
-Statische Webseite mit Startseite (Suche und Kantonsauswahl), einer Seite pro Kanton und einer pro Gemeinde. Erfasst sind alle 79 Gemeinden im Kanton Luzern.
+Statische Webseite mit Startseite (Suche und Kantonsauswahl), einer Seite pro Kanton (Karte) und einer pro Gemeinde. Erfasst ist die Deutschschweiz, in Bern, Freiburg, Graubünden und Wallis bis zur Sprachgrenze.
 
 ## Bauen
 
@@ -15,17 +15,22 @@ Das Ergebnis liegt in `dist/`. Es braucht nur Python, keine weiteren Pakete. Der
 | Befehl | Quelle | Ergebnis |
 |---|---|---|
 | `python3 holen/strom.py` | ElCom über LINDAS | `daten/strom.json` |
-| `python3 holen/steuern.py` | Dienststelle Steuern Kanton Luzern (PDF, braucht `pdftotext`) | `daten/steuern.json` |
-| `python3 holen/orte.py` | OpenStreetMap, PLZ von swisstopo | `daten/orte.json` und PLZ in `daten/gemeinden.json` |
+| `python3 holen/steuern.py` | Dienststelle Steuern Kanton Luzern (PDF, braucht `pdftotext`) | `daten/steuern.json`, Schlüssel `LU` |
+| `python3 holen/wohnen.py` | Prämien vom Bundesamt für Gesundheit, Mieten vom Bundesamt für Statistik | `daten/wohnen.json` |
+| `python3 holen/orte.py` | OpenStreetMap | `daten/orte/`, eine Datei pro Kanton |
+| `python3 holen/grenzen.py` | swisstopo, Bezirke über LINDAS | `daten/gemeinden.json`, `daten/grenzen.json` |
+
+`grenzen.py` läuft nicht automatisch. Einmal im Jahr ab Dezember von Hand starten, wenn Gemeinden fusionieren, danach die anderen Befehle. Welche Gemeinden dabei sind, steht oben in der Datei.
 
 Auf GitHub läuft das einmal im Monat von selbst (`.github/workflows/webseite.yml`). Jeder Stand auf `main` wird veröffentlicht.
 
 ## Von Hand gepflegt
 
-- `daten/foerderung.json`: Fördergelder. Beiträge einer Gemeinde kommen unter `gemeinden`, Schlüssel ist die BFS-Nummer, Wert eine Liste von Sätzen.
+- `daten/foerderung.json`: Fördergelder nach Kanton, ohne Eintrag gilt `standard`. Beiträge einer Gemeinde kommen unter `gemeinden`, Schlüssel ist die BFS-Nummer, Wert eine Liste von Sätzen.
 - `daten/zusatz.json`: Einwohner, Schulhinweis und Anlässe einzelner Gemeinden. Vergangene Anlässe verschwinden von selbst.
 - `daten/seite.json`: Webadresse, Impressum (Liste von Zeilen) und Partnerfirma für Offerten (`partner`).
-- `daten/gemeinden.json`: Namen, Wahlkreise und vereinfachte Grenzen. Die Kantonskarte entsteht beim Bauen aus den Gemeindekarten.
+- `daten/steuern.json`: Steuerfüsse aller Kantone ausser Luzern, bisher Zug.
+- `holen/wohnen.py`: Nummer der Mietpreis-Tabelle, sie ändert mit jeder Ausgabe.
 
 ## Offerten von Handwerkern
 
