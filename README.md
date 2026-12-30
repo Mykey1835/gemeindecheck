@@ -29,7 +29,7 @@ Auf GitHub läuft das einmal im Monat von selbst (`.github/workflows/webseite.ym
 
 - `daten/foerderung.json`: Fördergelder nach Kanton, ohne Eintrag gilt `standard`. Beiträge einer Gemeinde kommen unter `gemeinden`, Schlüssel ist die BFS-Nummer, Wert eine Liste von Sätzen.
 - `daten/zusatz.json`: Einwohner, Schulhinweis und Anlässe einzelner Gemeinden. Vergangene Anlässe verschwinden von selbst.
-- `daten/seite.json`: Webadresse, Impressum (Liste von Zeilen) und Partnerfirma für Offerten (`partner`).
+- `daten/seite.json`: Webadresse, Zähler für die Statistik (`zaehler`, Kürzel bei GoatCounter, `null` schaltet sie aus), Impressum (Liste von Zeilen) und Partnerfirma für Offerten (`partner`).
 - `daten/steuern.json`: Steuerfüsse aller Kantone ausser Luzern, bisher Zug.
 - `holen/wohnen.py`: Nummer der Mietpreis-Tabelle, sie ändert mit jeder Ausgabe.
 

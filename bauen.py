@@ -415,9 +415,10 @@ class Seite:
     def rahmen(self, titel, beschreibung, pfad, kopf, inhalt, fuss_extra="", indexieren=True, suche_oben=True):
         wurzel = "../" if pfad else ""
         impressum = f'<li><a href="{wurzel}impressum/">Impressum</a></li>' if self.konf["impressum"] else ""
+        zaehler = f' data-zaehler="{e(self.konf["zaehler"])}"' if self.konf.get("zaehler") else ""
         robots = "" if indexieren else '<meta name="robots" content="noindex">\n'
         return f"""<!DOCTYPE html>
-<html lang="de-CH" data-wurzel="{wurzel}">
+<html lang="de-CH" data-wurzel="{wurzel}"{zaehler}>
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -550,7 +551,7 @@ class Seite:
         f_gem = self.foerder["gemeinden"].get(nr) or ["Noch nicht erfasst. Frag direkt bei der Gemeinde nach oder such auf <a href=\"https://www.energiefranken.ch\">energiefranken.ch</a>."]
         punkte = lambda l: "<ul>" + "".join(f"<li>{x}</li>" for x in l) + "</ul>"
         optionen = "".join(f'<option value="{k}">{t}</option>' for k, t in GEWERKE)
-        daten = json.dumps({"name": g["name"], "kwh": list(STUFEN.values()), "netze": [punkte_kwh(n["preis"]) for n in netze], "schweiz": punkte_kwh(self.strom["schweiz"]), "betriebe": betriebe, "slug": g["slug"], "partner": {"name": p["name"], "mail": p["mail"]}},
+        daten = json.dumps({"name": g["name"], "kwh": list(STUFEN.values()), "netze": [punkte_kwh(n["preis"]) for n in netze], "schweiz": punkte_kwh(self.strom["schweiz"]), "betriebe": betriebe, "slug": g["slug"], "kanton": kanton, "partner": {"name": p["name"], "mail": p["mail"]}},
                            ensure_ascii=False, separators=(",", ":")).replace("<", "\\u003c")
         kopf = f"""<p class="mute"><a href="{k_url}">Kanton {k_name}</a>{" · " + ("Wahlkreis " if kanton == "LU" else "") + e(g["bezirk"]) if g["bezirk"] else ""} · {plz_text}</p>
 <h1>{name}</h1>
@@ -695,8 +696,15 @@ class Seite:
     def datenschutz(self):
         p = self.konf["partner"]
         pws = e(p["kurz"])
+        messung, statistik = ", misst keine Besuche und bindet keine fremden Dienste ein", ""
+        if self.konf.get("zaehler"):
+            messung = " und erkennt keine einzelnen Personen"
+            statistik = """<h2>Statistik</h2>
+<p>Wir zählen, welche Seiten und Reiter aufgerufen werden und wie oft jemand eine Offertanfrage startet, dazu das Vorhaben und den Kanton. Die Zahlen nutzen wir, um die Webseite zu verbessern, und zeigen sie zusammengefasst auch Partnerfirmen.</p>
+<p>Dafür nutzen wir den Dienst <a href="https://www.goatcounter.com/help/privacy">GoatCounter</a>. Er arbeitet ohne Cookies und erhält beim Aufruf technische Daten wie die Seite, die Herkunft, den Browser und die Bildschirmgrösse. Die IP-Adresse wird nicht gespeichert. Namen, E-Mail-Adressen und deine Eingaben, zum Beispiel Lohn oder Miete, schicken wir nie mit.</p>
+"""
         return self.rahmen("Datenschutz | gemeindecheck.ch", "Wie gemeindecheck.ch mit Daten umgeht.", "datenschutz/", "<h1>Datenschutz</h1>",
-                           f"""<p>gemeindecheck.ch setzt keine Cookies, misst keine Besuche und bindet keine fremden Dienste ein. Verantwortlich für die Webseite ist der Betreiber gemäss <a href="../impressum/">Impressum</a>.</p>
+                           f"""<p>gemeindecheck.ch setzt keine Cookies{messung}. Verantwortlich für die Webseite ist der Betreiber gemäss <a href="../impressum/">Impressum</a>.</p>
 <h2>Offerten anfragen</h2>
 <p>Was du ins Formular eingibst, bleibt in deinem Browser, bis du die E-Mail selbst abschickst. gemeindecheck.ch speichert nichts davon.</p>
 <p>Die E-Mail geht an unsere Partnerfirma {e(p["name"])}. {pws} erhält deinen Namen, deine Kontaktdaten, die Adresse des Objekts, dein Vorhaben und deine Wunschbetriebe. {pws} braucht diese Angaben, um Offerten einzuholen und dir den Vergleich zu schicken, und gibt sie dafür an die angefragten Betriebe weiter.</p>
@@ -704,7 +712,7 @@ class Seite:
 <p>{kontakt(p)}</p>
 <h2>Wohnkosten</h2>
 <p>Was du im Wohnkosten-Vergleich eingibst, wird nur in deinem Browser gerechnet und nirgends gespeichert oder verschickt.</p>
-<h2>Aufruf der Webseite</h2>
+{statistik}<h2>Aufruf der Webseite</h2>
 <p>Die Seite liegt bei GitHub Pages. GitHub, Inc. (USA) speichert beim Aufruf technische Daten wie die IP-Adresse. Mehr dazu in der <a href="https://docs.github.com/de/site-policy/privacy-policies/github-general-privacy-statement">Datenschutzerklärung von GitHub</a>.</p>
 <p>Links zu anderen Seiten, zum Beispiel OpenStreetMap, führen zu Anbietern mit eigenen Regeln.</p>""", indexieren=False)
 

@@ -4,6 +4,12 @@ function $(i){return document.getElementById(i)}
 function el(tag,cls,txt){var e=document.createElement(tag);if(cls)e.className=cls;if(txt!=null)e.textContent=txt;return e}
 function link(href,txt,cls){var a=el("a",cls,txt);a.href=href;return a}
 
+/* Anonyme Statistik ohne Cookies, nur wenn ein Zähler eingetragen ist. Eingaben werden nie mitgeschickt */
+function zaehle(pfad,ereignis){var c=document.documentElement.dataset.zaehler;if(!c||navigator.webdriver&&!window.ZAEHLTEST||location.hostname==="localhost"&&!window.ZAEHLTEST)return;
+  var q="p="+encodeURIComponent(pfad)+"&t="+encodeURIComponent(ereignis?"":document.title)+(ereignis?"&e=true":"&r="+encodeURIComponent(document.referrer))+"&s="+screen.width+","+screen.height+","+(window.devicePixelRatio||1)+"&rnd="+Math.random().toString(36).slice(2,8);
+  try{navigator.sendBeacon("https://"+c+".goatcounter.com/count?"+q)}catch(f){}}
+zaehle(location.pathname);
+
 /* Suche nach Name oder PLZ */
 var ALLE=[],WURZEL=document.documentElement.dataset.wurzel,geladen;
 /* Die Liste aller Gemeinden kommt erst, wenn jemand sucht */
@@ -84,10 +90,10 @@ if(!$("seitendaten"))return;
 var G=JSON.parse($("seitendaten").textContent);
 
 /* Reiter */
-var TABS=["ueberblick","strom","wohnkosten","handwerker","foerdergelder"];
+var gezaehlt={},TABS=["ueberblick","strom","wohnkosten","handwerker","foerdergelder"];
 function route(){var h=location.hash.slice(1);if(TABS.indexOf(h)<0)h="ueberblick";
   document.querySelectorAll(".view").forEach(function(v){v.classList.toggle("on",v.dataset.tab===h)});
-  document.querySelectorAll("nav.tabs a").forEach(function(a){if(a.getAttribute("href")==="#"+h)a.setAttribute("aria-current","true");else a.removeAttribute("aria-current")});if(h==="wohnkosten")wohnkosten()}
+  document.querySelectorAll("nav.tabs a").forEach(function(a){if(a.getAttribute("href")==="#"+h)a.setAttribute("aria-current","true");else a.removeAttribute("aria-current")});if(h==="wohnkosten")wohnkosten();if(h!=="ueberblick"&&!gezaehlt[h]){gezaehlt[h]=true;zaehle("reiter/"+h+"/"+G.kanton,true)}}
 addEventListener("hashchange",function(){route();scrollTo(0,0)});
 
 /* Stromrechner */
@@ -181,7 +187,7 @@ function zeigeBetriebe(){var box=$("firms"),l=liste();box.textContent="";$("g2")
     z.appendChild(c);z.appendChild(t);z.appendChild(el("span","num",f.km.toFixed(1)+" km"));box.appendChild(z)})}
 gewerk.addEventListener("change",function(){wahl=[]});
 document.querySelectorAll("[data-go]").forEach(function(b){b.addEventListener("click",function(){schritt(Number(b.dataset.go))})});
-$("lead").addEventListener("submit",function(e){e.preventDefault();
+$("lead").addEventListener("submit",function(e){e.preventDefault();zaehle("offerte/"+gewerk.value+"/"+G.kanton,true);
   var w=function(i){return $(i).value.trim()},betreff="Offertanfrage: "+gewerkText()+" in "+G.name;
   var text="Guten Tag\n\nBitte holen Sie für mich Offerten ein für: "+gewerkText()+"\n"+(w("vorhaben")?"\n"+w("vorhaben")+"\n":"")+
     (wunsch().length?"\nWunschbetriebe:\n"+wunsch().map(function(f){return "- "+f.name+(f.adresse?", "+f.adresse:"")}).join("\n")+"\n":"\nIch habe keine Wunschbetriebe. Bitte schlagen Sie passende Betriebe vor.\n")+
