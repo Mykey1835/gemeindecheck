@@ -90,7 +90,8 @@ summary{cursor:pointer;color:var(--accent)}
 .note{border-left:4px solid var(--mark);padding:8px 12px;background:var(--surface);font-size:14px;margin:14px 0 0}
 #fertig{margin-top:22px;border-top:2px solid var(--ink);padding-top:16px;outline:0}
 #fertig h3{font-size:20px}
-.ablauf{margin:0 0 26px;padding-left:22px}
+.ablauf{margin:0;padding-left:22px}
+#fertig .lvl{margin-top:22px}
 .ablauf li{margin:5px 0}
 #fertig pre{white-space:pre-wrap;overflow-wrap:anywhere;border:1px solid var(--rule);padding:12px;font:14px/1.5 var(--body);background:var(--paper)}
 .liste{columns:3 200px;list-style:none;margin:0;padding:0}
