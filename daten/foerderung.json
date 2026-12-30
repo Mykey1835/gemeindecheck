@@ -1,0 +1,16 @@
+{
+ "stand": "30.12.2026",
+ "kanton": [
+  "Wärmedämmung von Fassade, Dach, Wand und Boden: <span class=\"num\">CHF 60</span> pro m² (Förderprogramm Energie 2026)",
+  "Wärmepumpe, wenn sie eine Öl-, Gas- oder Elektroheizung ersetzt",
+  "Anschluss an ein Wärmenetz als Ersatz einer fossilen oder elektrischen Heizung",
+  "Bonus bei umfassender Sanierung der Gebäudehülle"
+ ],
+ "bund": ["Einmalvergütung für Solaranlagen über <a href=\"https://pronovo.ch\">Pronovo</a>"],
+ "gemeinden": {},
+ "hinweis": "Gesuch immer vor Baubeginn einreichen. Die Sätze für 2027 vor dem Gesuch beim Kanton prüfen. Energieberatung Kanton Luzern: <a href=\"tel:+41414123232\">041 412 32 32</a>.",
+ "quellen": [
+  ["Übersicht der LUKB zum Förderprogramm Energie", "https://www.lukb.ch/foerderprogramm"],
+  ["FAQ des Kantons", "https://uwe.lu.ch/-/media/UWE/Dokumente/Themen/Energie/Foerderprogramm/FAQ_Energie.pdf"]
+ ]
+}

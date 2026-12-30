@@ -1,0 +1,22 @@
+{
+ "1088": {
+  "einwohner": {"zahl": 2513, "text": "wächst um 1.6 %"},
+  "schule": "Hildisrieden und Rain führen die Sekundarschule gemeinsam, seit dem Schuljahr 2023/24 am Standort Rain. Schuljahr 2024/25: 57 Kinder im Kindergarten, 192 in der Primarschule, 83 in der Sekundarschule.",
+  "anlaesse_url": "https://www.hildisrieden.ch/anlaesseaktuelles",
+  "anlaesse": [
+   ["2027-01-02", "Zunftbot", "Löwensaal, Hildisrieden · Götschizunft"],
+   ["2027-01-06", "Spielenachmittag für Erwachsene", "Pfarreizentrum, Hildisrieden"],
+   ["2027-01-08", "188. Schützenbot, 19.00 Uhr", "Schützenstube Weierweid, Hildisrieden"],
+   ["2027-01-08", "Jahreskonzert der Musikgesellschaft, auch am 09.01.", "Halle Inpuls, Hildisrieden"],
+   ["2027-01-12", "Heimmatch Volleyball Damen", "Inpuls, Hildisrieden · Sport Union"],
+   ["2027-03-21", "Hildisrieder Konzerte, 17.00 Uhr", "Pfarrei Hildisrieden"]
+  ],
+  "quellen": [
+   ["Einwohner: Raiffeisen Immomakler", "https://immo.raiffeisen.ch/immobilien-kaufen/anlageimmobilie/kanton-luzern/bezirk-sursee/hildisrieden/"],
+   ["Schülerzahlen: LUSTAT Gemeindeprofil 2026", "https://lustat.ch/files/lustat/daten/profile/de/2026/gp_1088_gb2026.pdf"],
+   ["Sekundarschule: Schule Rain", "https://www.schule-rain.ch/schulportrait"],
+   ["Anlässe: hildisrieden.ch", "https://www.hildisrieden.ch/anlaesseaktuelles"],
+   ["Anlässe: Pfarrei", "https://www.pfarrei-hildisrieden.ch/agenda/"]
+  ]
+ }
+}
