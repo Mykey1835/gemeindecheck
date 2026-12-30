@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Baut aus daten/ und seite/ die fertige Webseite in dist/. Braucht nur Python."""
 import datetime
+import functools
 import html
 import json
 import re
@@ -26,11 +27,16 @@ GEWERKE = [
 ]
 
 
-KANTONE = ["Aargau", "Appenzell Ausserrhoden", "Appenzell Innerrhoden", "Basel-Landschaft", "Basel-Stadt", "Bern", "Freiburg",
-           "Genf", "Glarus", "Graubünden", "Jura", "Luzern", "Neuenburg", "Nidwalden", "Obwalden", "Schaffhausen", "Schwyz",
-           "Solothurn", "St. Gallen", "Tessin", "Thurgau", "Uri", "Waadt", "Wallis", "Zug", "Zürich"]
-# Erfasste Kantone und ihre Seite. «luzern» allein ist die Stadt.
-KANTON_SEITEN = {"Luzern": "kanton-luzern"}
+KANTONE = {"AG": "Aargau", "AR": "Appenzell Ausserrhoden", "AI": "Appenzell Innerrhoden", "BL": "Basel-Landschaft", "BS": "Basel-Stadt",
+           "BE": "Bern", "FR": "Freiburg", "GE": "Genf", "GL": "Glarus", "GR": "Graubünden", "JU": "Jura", "LU": "Luzern", "NE": "Neuenburg",
+           "NW": "Nidwalden", "OW": "Obwalden", "SH": "Schaffhausen", "SZ": "Schwyz", "SO": "Solothurn", "SG": "St. Gallen", "TI": "Tessin",
+           "TG": "Thurgau", "UR": "Uri", "VD": "Waadt", "VS": "Wallis", "ZG": "Zug", "ZH": "Zürich"}
+# Kantone, von denen nur der deutschsprachige Teil erfasst ist
+TEILWEISE = {"BE", "FR", "GR", "VS"}
+
+
+def kanton_slug(k):
+    return "kanton-" + KANTONE[k].lower().replace("ü", "ue").replace(". ", "-").replace(" ", "-")
 
 
 def lade(name, ersatz=None):
@@ -64,98 +70,190 @@ def balken(zeilen):
         for n, w, ich in zeilen) + "</div>"
 
 
-def karte(g, slugs):
-    k = g["karte"]
-    formen, texte = [], []
-    for n in k["nachbarn"]:
-        form = f'<path d="{e(n["d"])}"><title>{e(n["name"])}</title></path>'
-        if n["name"] in slugs:
-            form = f'<a href="../{slugs[n["name"]]}/" aria-label="{e(n["name"])}">{form}</a>'
-        formen.append(form)
-    for name, t, klasse in [(g["name"], k["text"], ' class="me"')] + [(n["name"], n["text"], "") for n in k["nachbarn"]]:
-        if t:
-            texte.append(f'<text x="{t[0]}" y="{t[1]}" font-size="{t[2]:g}"{klasse}>{e(name)}</text>')
-    return (f'<svg viewBox="0 0 400 400" role="group" aria-label="Karte: {e(g["name"])} mit den angrenzenden Gemeinden">'
-            + "".join(formen) + f'<path d="{e(k["d"])}" class="me"/>' + "".join(texte) + "</svg>")
+@functools.lru_cache(maxsize=None)
+def stueck(i, grob):
+    """Ein Grenzstück als Punkte in 10-Meter-Schritten (LV95), auf Wunsch weiter vereinfacht."""
+    werte, pkt = lade_grenzen()["stuecke"][i], []
+    for a, b in zip(werte[::2], werte[1::2]):
+        pkt.append((pkt[-1][0] + a, pkt[-1][1] + b) if pkt else (a, b))
+    if not grob:
+        return pkt
+    behalten, stapel = {0, len(pkt) - 1}, [(0, len(pkt) - 1)]
+    while stapel:
+        a, b = stapel.pop()
+        (x1, y1), (x2, y2) = pkt[a], pkt[b]
+        lang = ((x2 - x1) ** 2 + (y2 - y1) ** 2) ** .5
+        weit, wo = max(((abs((x2 - x1) * (y1 - pkt[i][1]) - (x1 - pkt[i][0]) * (y2 - y1)) / lang if lang else
+                         ((pkt[i][0] - x1) ** 2 + (pkt[i][1] - y1) ** 2) ** .5), i) for i in range(a + 1, b)) if b > a + 1 else (0, 0)
+        if weit > grob:
+            behalten.add(wo)
+            stapel += [(a, wo), (wo, b)]
+    return [pkt[i] for i in sorted(behalten)]
 
 
-def ringe(d):
-    return [[tuple(map(float, p.split(","))) for p in re.split("[LM]", r) if p] for r in d.split("Z") if r]
+@functools.lru_cache(maxsize=None)
+def lade_grenzen():
+    return lade("grenzen.json")
 
 
-def lage(g_ringe):
-    """Mittelpunkt und Ausdehnung einer Form, für den Vergleich derselben Form auf zwei Karten."""
-    pkt = sorted({p for r in g_ringe for p in r})
-    mx, my = (sum(p[i] for p in pkt) / len(pkt) for i in (0, 1))
-    return mx, my, (sum((x - mx) ** 2 + (y - my) ** 2 for x, y in pkt) / len(pkt)) ** .5, len(pkt)
+def umriss(nr, grob=0):
+    """Ringe einer Gemeinde. Gemeinsame Grenzstücke sind für beide Nachbarn dieselben, darum bleibt keine Lücke."""
+    ringe = []
+    for r in lade_grenzen()["umrisse"][nr][1]:
+        ring = []
+        for n in r:
+            t = stueck(abs(n) - 1, grob)
+            ring += t[:-1] if n > 0 else t[:0:-1]
+        if len(ring) > 2:
+            ringe.append(ring)
+    return ringe
 
 
-def kantonsformen(gem):
-    """Setzt die Gemeindekarten zu einer Karte zusammen. Jede Karte hat einen eigenen Massstab,
-    gemeinsame Formen verbinden sie. Ergebnis: Nummer -> Ringe, Breite 800."""
-    karten = {nr: {f["name"]: lage(ringe(f["d"])) for f in [{"name": g["name"], "d": g["karte"]["d"]}, *g["karte"]["nachbarn"]]}
-              for nr, g in gem.items()}
-    umrechnung, bekannt = {}, {}  # bekannt: Lage jeder Form auf der gemeinsamen Karte, auch ausserkantonaler
-    while len(umrechnung) < len(gem):
-        for nr, karte_nr in karten.items():
-            if nr in umrechnung:
-                continue
-            gleich = [n for n, l in karte_nr.items() if n in bekannt and bekannt[n][3] == l[3]]
-            if gleich or not umrechnung:
-                # Über die grösste gemeinsame Form umrechnen, das ist am genausten
-                n = max(gleich or karte_nr, key=lambda n: karte_nr[n][2])
-                ax, ay, ag, _ = bekannt.get(n, karte_nr[n])
-                bx, by, bg, _ = karte_nr[n]
-                k = ag / bg
-                dx, dy = ax - k * bx, ay - k * by
-                umrechnung[nr] = (k, dx, dy)
-                for name, (x, y, g, anzahl) in karte_nr.items():
-                    bekannt.setdefault(name, (k * x + dx, k * y + dy, k * g, anzahl))
-                break
+VOKALE = "aeiouyäöüéèà"
+ENDUNGEN = re.compile(r"(wil|wiler|dorf|berg|hausen|husen|thur|bach|münster|feld|felden|burg|stein|matt|wald|walden|heim|brugg|brücke|"
+                      r"hofen|ried|kirch|see|tal|thal|acker|egg|moos|statt|stetten|buch|büren|bühl|zell|schwand|schwanden|rüti|berge|brunnen|wangen|boden|marbach)$")
+
+
+def zeilen(name):
+    """Der Name auf einer und, mit höchstens einem Umbruch, auf zwei Zeilen."""
+    wahl = [(name[:i + (name[i] == "-")], name[i + 1:]) for i, z in enumerate(name) if z in " -/" and 2 <= i < len(name) - 2]
+    if not wahl:
+        klein = name.lower()
+        if re.match(r"(unter|ober|nieder)(?=[^n].{3})", klein):
+            i = re.match(r"unter|ober|nieder", klein).end()
+            wahl = [(name[:i] + "-", name[i:])]
+        elif re.search(r"[^aeiouäöü]in(gen)$|i(kon|ken)$", klein) and len(klein) > 6:
+            wahl = [(name[:-3] + "-", name[-3:])]
+        elif (m := ENDUNGEN.search(klein)) and m.start() >= 3 and any(v in klein[:m.start()] for v in VOKALE):
+            wahl = [(name[:m.start()] + "-", name[m.start():])]
         else:
-            raise SystemExit("Kantonskarte: nicht alle Gemeinden hängen zusammen")
-    formen = {nr: [[(k * x + dx, k * y + dy) for x, y in r] for r in ringe(gem[nr]["karte"]["d"])]
-              for nr, (k, dx, dy) in umrechnung.items()}
-    alle = [p for rs in formen.values() for r in rs for p in r]
-    x0, y0 = min(p[0] for p in alle), min(p[1] for p in alle)
-    m = 796 / (max(p[0] for p in alle) - x0)
-    formen = {nr: [[(m * (x - x0) + 2, m * (y - y0) + 2) for x, y in r] for r in rs] for nr, rs in formen.items()}
-    return formen, max(p[1] for rs in formen.values() for r in rs for p in r) + 2
+            for i in range(3, len(name) - 2):
+                # Vor einem einzelnen Mitlaut zwischen Selbstlauten oder zwischen zwei Mitlauten trennen, nie in ch, ck, sch, th, ph
+                if klein[i] not in VOKALE and klein[i + 1] in VOKALE and klein[i - 1:i + 1] not in ("ch", "ck", "th", "ph") and any(v in klein[:i] for v in VOKALE):
+                    wahl.append((name[:i] + "-", name[i:]))
+    return [(name,)] + sorted(wahl, key=lambda z: max(map(len, z)))[:1]
 
 
-def platz(rs, name, groessen):
-    """Grösste Schrift, mit der der Name in die Form passt: (x, y, Schriftgrösse) oder None."""
+def platz(rs, name, gr, kasten):
+    """Stelle, an der der Name in Schriftgrösse gr in die Form passt: (x, y, Zeilen) oder None."""
+    kanten = [(a, b) if a[1] < b[1] else (b, a) for r in rs for a, b in zip(r, r[1:] + r[:1]) if a[1] != b[1]]
+
+    @functools.lru_cache(maxsize=None)
     def strecken(y):
-        xs = sorted(x1 + (y - y1) * (x2 - x1) / (y2 - y1) for r in rs
-                    for (x1, y1), (x2, y2) in zip(r, r[1:] + r[:1]) if (y1 > y) != (y2 > y))
-        return list(zip(xs[::2], xs[1::2]))
-    oben, unten = min(y for r in rs for _, y in r), max(y for r in rs for _, y in r)
-    for gr in groessen:
-        beste, y = None, oben + gr * .5
-        while y < unten - gr * .5:
-            for l, r in strecken(y):
-                for h in (-.4, .4):
-                    l, r = max(((max(l, a), min(r, b)) for a, b in strecken(y + h * gr)), key=lambda t: t[1] - t[0], default=(0, 0))
-                if not beste or r - l > beste[0]:
+        xs = sorted(x1 + (y - y1) * (x2 - x1) / (y2 - y1) for (x1, y1), (x2, y2) in kanten if y1 <= y < y2)
+        return [(max(a, kasten[0]), min(b, kasten[2])) for a, b in zip(xs[::2], xs[1::2])]
+    oben, unten = max(kasten[1], min(k[0][1] for k in kanten)), min(kasten[3], max(k[1][1] for k in kanten))
+    for z in zeilen(name):
+        halb, breite = .42 * gr + (len(z) - 1) * .5 * gr, max(map(len, z)) * gr * .56
+        beste, y = (0, 0, 0), oben + halb
+        while y <= unten - halb:
+            for l, r in strecken(round(y, 1)):
+                for h in (-halb, -halb / 2, halb / 2, halb):
+                    if r - l <= beste[0]:
+                        break
+                    l, r = max(((max(l, a), min(r, b)) for a, b in strecken(round(y + h, 1))), key=lambda t: t[1] - t[0], default=(0, 0))
+                if r - l > beste[0]:
                     beste = (r - l, (l + r) / 2, y)
-            y += 1.5
-        if beste and beste[0] >= len(name) * gr * .56:
-            return beste[1], beste[2], gr
+            y += gr / 5
+        if beste[0] >= breite:
+            return beste[1], beste[2], z
     return None
 
 
-def kantonskarte(gem):
-    formen, hoehe = kantonsformen(gem)
+def schrift(stelle, mehr="", stellen=0):
+    x, y, z = stelle
+    ort = f'x="{x:.{stellen}f}"'
+    if len(z) == 1:
+        return f'<text{mehr} {ort} y="{y:.{stellen}f}">{e(z[0])}</text>'
+    return f'<text{mehr} {ort} y="{y:.{stellen}f}" dy="-.5em">{e(z[0])}<tspan {ort} dy="1em">{e(z[1])}</tspan></text>'
+
+
+def pfad(rs):
+    return "".join("M" + "L".join(f"{x:.1f},{y:.1f}" for x, y in r) + "Z" for r in rs)
+
+
+def abbildung(rs_liste, breite, hoehe=None, rand=2):
+    """Umrechnung von Landeskoordinaten auf die Karte."""
+    xs, ys = [p[0] for rs in rs_liste for r in rs for p in r], [p[1] for rs in rs_liste for r in rs for p in r]
+    w, o, s, n = min(xs), max(xs), min(ys), max(ys)
+    k = (breite - 2 * rand) / (o - w)
+    if hoehe:
+        k = min(k, (hoehe - 2 * rand) / (n - s))
+    dx = (breite - k * (o - w)) / 2
+    dy = (hoehe - k * (n - s)) / 2 if hoehe else rand
+    return (lambda rs: [[(k * (x - w) + dx, k * (n - y) + dy) for x, y in r] for r in rs]), k * (n - s) + 2 * dy
+
+
+def karte(nr, gem):
+    """Die Gemeinde in der Mitte, die Nachbarn rundherum angeschnitten."""
+    eigen = umriss(nr)
+    um, _ = abbildung([eigen], 400, 400, 85)
+    flaechen, texte, ohne = [], [], []
+    for n in gem[nr]["nachbarn"] + [nr]:
+        rs = um(umriss(n, 0 if n == nr else 3))
+        name = gem[n]["name"] if n in gem else re.sub(r" \([A-Z]{2}\)$", "", lade_grenzen()["umrisse"][n][0])
+        # Auf den Ausschnitt mit etwas Rand begrenzen, sonst schleppt jede Karte ganze Nachbarn mit
+        form = f'<path d="{pfad(beschneide(rs))}"><title>{e(name)}</title></path>'
+        if n == nr:
+            flaechen.append(form.replace("<path", '<path class="me"'))
+        elif n in gem:
+            flaechen.append(f'<a href="../{gem[n]["slug"]}/" aria-label="{e(name)}">{form}</a>')
+        else:
+            flaechen.append(form)
+        if t := platz(rs, name, 13, (6, 6, 394, 394)):
+            texte.append(schrift(t, ' class="me"' if n == nr else ""))
+        elif n != nr:
+            ohne.append(name)
+    return (f'<svg viewBox="0 0 400 400" font-size="13" role="group" aria-label="Karte: {e(gem[nr]["name"])} mit den angrenzenden Gemeinden">'
+            + "".join(flaechen) + "".join(texte) + "</svg>"), ohne
+
+
+def beschneide(rs, a=-20, b=420):
+    """Schneidet Ringe auf ein Quadrat zu (Sutherland-Hodgman)."""
+    raus = []
+    for r in rs:
+        for achse, grenze, innen in ((0, a, 1), (0, b, -1), (1, a, 1), (1, b, -1)):
+            neu = []
+            for p, q in zip(r, r[1:] + r[:1]):
+                ip, iq = (p[achse] - grenze) * innen >= 0, (q[achse] - grenze) * innen >= 0
+                if ip:
+                    neu.append(p)
+                if ip != iq:
+                    t = (grenze - p[achse]) / (q[achse] - p[achse])
+                    neu.append((p[0] + t * (q[0] - p[0]), p[1] + t * (q[1] - p[1])))
+            r = neu
+            if not r:
+                break
+        if len(r) > 2:
+            raus.append(r)
+    return raus
+
+
+def mitte(rs):
+    xs, ys = [p[0] for p in rs[0]], [p[1] for p in rs[0]]
+    return (min(xs) + max(xs)) / 2, (min(ys) + max(ys)) / 2
+
+
+def kantonskarte(kanton, gem):
+    nummern = [nr for nr, g in gem.items() if g["kanton"] == kanton]
+    fein = {nr: umriss(nr) for nr in nummern}
+    alle = [p for rs in fein.values() for r in rs for p in r]
+    b, h = max(p[0] for p in alle) - min(p[0] for p in alle), max(p[1] for p in alle) - min(p[1] for p in alle)
+    breite = min(800, 900 * b / h)  # hohe Kantone schmaler, damit die Karte auf den Bildschirm passt
+    um, hoehe = abbildung(fein.values(), breite)
+    grob = b / breite * .6  # Punkte unter etwa einem halben Bildpunkt weglassen
     flaechen, texte = [], []
-    for nr, rs in formen.items():
-        name = gem[nr]["name"]
-        d = "".join("M" + "L".join(f"{x:.1f},{y:.1f}" for x, y in r) + "Z" for r in rs)
-        flaechen.append(f'<a href="../{gem[nr]["slug"]}/" aria-label="{e(name)}"><path d="{d}"><title>{e(name)}</title></path></a>')
-        # Beschriftung einmal für grosse Bildschirme, einmal für das Handy (dort ist die Karte etwa 2.4-mal kleiner)
-        for klasse, groessen in (("breit", (15, 13, 11.5, 10)), ("schmal", (26, 23))):
-            if t := platz(rs, name, groessen):
-                texte.append(f'<text class="{klasse}" x="{t[0]:.0f}" y="{t[1]:.0f}" font-size="{t[2]}">{e(name)}</text>')
-    return (f'<svg viewBox="0 0 800 {hoehe:.0f}" role="group" aria-label="Karte der Gemeinden im Kanton Luzern">'
+    for nr in nummern:
+        g = gem[nr]
+        rs = um(umriss(nr, grob)) or um(fein[nr])
+        flaechen.append(f'<a href="../{g["slug"]}/" aria-label="{e(g["name"])}"><path d="{pfad(rs)}"><title>{e(g["name"])}</title></path></a>')
+        # Alle Namen sind auf dem Bildschirm gleich gross. s ist die Vergrösserung, ab der ein Name in seine Gemeinde passt
+        for s in (.41, .7, 1, 1.5, 2.2, 3.3, 5, 7.5):
+            if (t := platz(rs, g["name"], 11 / s, (2, 2, breite - 2, hoehe - 2))) or s == 7.5:
+                x, y, z = t or (*mitte(rs), (g["name"],))
+                texte.append(schrift((x, y, z), f' data-s="{s}"' + (' class="spaet"' if s > 1 else ""), 1))
+                break
+    return (f'<svg viewBox="0 0 {breite:.0f} {hoehe:.0f}" role="group" aria-label="Karte der Gemeinden im Kanton {KANTONE[kanton]}">'
             + "".join(flaechen) + "".join(texte) + "</svg>")
 
 
@@ -218,18 +316,27 @@ class Seite:
         self.strom = lade("strom.json")
         self.steuern = lade("steuern.json")
         self.foerder = lade("foerderung.json")
-        self.orte = lade("orte.json", {"gemeinden": {}})
+        dateien = [json.loads(f.read_text(encoding="utf-8")) for f in sorted((HIER / "daten" / "orte").glob("*.json"))]
+        self.orte = {nr: o for d in dateien for nr, o in d["gemeinden"].items()}
+        self.orte_stand = min((d["stand"] for d in dateien), key=lambda t: t[6:] + t[3:5] + t[:2], default="")
         self.zusatz = lade("zusatz.json")
+        self.wohnen = lade("wohnen.json")
         self.jahr = self.strom["jahr"]
-        self.preise = {nr: self.strom["gemeinden"][nr][0]["preis"]["H4"] for nr in self.gem}
-        self.fuss = {nr: self.steuern["steuerfuss"][nr] for nr in self.gem}
-        self.slugs = {g["name"]: g["slug"] for g in self.gem.values()}
-        if len(self.slugs) != len(self.gem) or len(set(self.slugs.values())) != len(self.gem):
-            raise SystemExit("Gemeindenamen oder Adressen sind nicht eindeutig")
+        self.preise = {nr: n[0]["preis"]["H4"] for nr, n in self.strom["gemeinden"].items() if nr in self.gem}
+        self.fuss = {nr: w for k in self.steuern.values() for nr, w in k["steuerfuss"].items() if nr in self.gem}
+        self.kantone = {}
+        for nr, g in self.gem.items():
+            self.kantone.setdefault(g["kanton"], []).append(nr)
+        if len({g["slug"] for g in self.gem.values()}) != len(self.gem):
+            raise SystemExit("Adressen der Gemeinden sind nicht eindeutig")
+        namen = [g["name"] for g in self.gem.values()]
+        doppelt = {n for n in namen if namen.count(n) > 1}
+        for g in self.gem.values():  # gleiche Namen in der Suche mit Kanton zeigen
+            g["suche"] = f'{g["name"]} ({g["kanton"]})' if g["name"] in doppelt else g["name"]
 
     def rahmen(self, titel, beschreibung, pfad, kopf, inhalt, fuss_extra="", indexieren=True, suche_oben=True):
         wurzel = "../" if pfad else ""
-        impressum = f' · <a href="{wurzel}impressum/">Impressum</a>' if self.konf["impressum"] else ""
+        impressum = f'<li><a href="{wurzel}impressum/">Impressum</a></li>' if self.konf["impressum"] else ""
         robots = "" if indexieren else '<meta name="robots" content="noindex">\n'
         return f"""<!DOCTYPE html>
 <html lang="de-CH" data-wurzel="{wurzel}">
@@ -255,29 +362,36 @@ class Seite:
 <div class="wrap head">{kopf}</div>
 <main class="wrap">
 {inhalt}
-<footer>
-<p>Alle Angaben ohne Gewähr. gemeindecheck.ch übernimmt keine Haftung für Richtigkeit, Vollständigkeit und Aktualität der Inhalte. Massgebend sind die Angaben der zuständigen Behörden und Anbieter.</p>
-{fuss_extra}
-<p><a href="{wurzel or "./"}">Startseite</a> · <a href="{wurzel}datenschutz/">Datenschutz</a>{impressum}</p>
-</footer>
+{f'<div class="quellen">{fuss_extra}</div>' if fuss_extra else ""}
 </main>
-<script defer src="{wurzel}gemeinden.js"></script>
+<footer><div class="wrap">
+<div class="fuss">
+<div><a class="logo" href="{wurzel or "./"}">gemeinde<b>check</b>.ch</a><p>Strompreis, Steuerfuss, Wohnkosten, Fördergelder und Handwerker für {zahl(len(self.gem))} Gemeinden der Deutschschweiz.</p></div>
+<nav aria-label="Kantone"><h2>Kantone</h2><ul class="spalten">{"".join(f'<li><a href="{wurzel}{kanton_slug(k)}/">{KANTONE[k]}</a></li>' for k in KANTONE if k in self.kantone)}</ul></nav>
+<nav aria-label="Über die Webseite"><h2>Über die Webseite</h2><ul><li><a href="{wurzel or "./"}">Startseite</a></li>{impressum}<li><a href="{wurzel}datenschutz/">Datenschutz</a></li></ul></nav>
+</div>
+<p class="recht">Alle Angaben ohne Gewähr. gemeindecheck.ch übernimmt keine Haftung für Richtigkeit, Vollständigkeit und Aktualität der Inhalte. Massgebend sind die Angaben der zuständigen Behörden und Anbieter.</p>
+</div></footer>
 <script defer src="{wurzel}site.js"></script>
 </body>
 </html>
 """
 
-    def quellen(self, zusatz):
-        s, t = self.strom, self.steuern
-        zeilen = [
-            f'Strompreise: <a href="{e(s["url"])}">{e(s["quelle"])}</a>, abgerufen am {s["stand"]}. Rang selbst berechnet',
-            f'Steuerfüsse {t["jahr"]}: <a href="{e(t["url"])}">{e(t["quelle"])}</a>, abgerufen am {t["stand"]}. Rang und Kantonsmittel (Median) selbst berechnet',
-            f'{e(self.verz["quelle"])}, Stand {e(self.verz["stand"])}',
-            f'Fördergelder: {link_liste(self.foerder["quellen"])}, Stand {self.foerder["stand"]}',
-        ]
-        if self.orte["gemeinden"]:
+    def quellen(self, zusatz, kanton=None):
+        s, t = self.strom, self.steuern.get(kanton)
+        f = self.foerder["kantone"].get(kanton, self.foerder["standard"])
+        zeilen = [f'Strompreise: <a href="{e(s["url"])}">{e(s["quelle"])}</a>, abgerufen am {s["stand"]}. Rang selbst berechnet']
+        if t:
+            zeilen.append(f'Steuerfüsse {t["jahr"]}: <a href="{e(t["url"])}">{e(t["quelle"])}</a>, abgerufen am {t["stand"]}. Rang und Kantonsmittel (Median) selbst berechnet')
+        zeilen.append(f'{e(self.verz["quelle"])}, Stand {e(self.verz["stand"])}')
+        if kanton:
+            zeilen.append(f'Fördergelder: {link_liste(f["quellen"])}, Stand {f["stand"]}')
+        if kanton:
+            m, p = self.wohnen["mieten"], self.wohnen["praemien"]
+            zeilen.append(f'Mieten {m["jahr"]}: <a href="{e(m["url"])}">{e(m["quelle"])}</a>. Krankenkasse {p["jahr"]}: <a href="{e(p["url"])}">{e(p["quelle"])}</a>, abgerufen am {p["stand"]}')
+        if self.orte:
             zeilen.append('Schule, Post, Einkaufen und Betriebe: © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap-Mitwirkende</a> (ODbL), '
-                          f'abgerufen am {self.orte["stand"]}, Luftlinie selbst berechnet')
+                          f'abgerufen am {self.orte_stand}, Luftlinie selbst berechnet')
         if zusatz.get("quellen"):
             zeilen.append(link_liste(zusatz["quellen"]))
         return ("<details><summary>Quellen und Stand der Daten</summary><ul>"
@@ -285,71 +399,91 @@ class Seite:
 
     def gemeinde(self, nr):
         g, name = self.gem[nr], e(self.gem[nr]["name"])
-        n_total, jahr = len(self.gem), self.jahr
-        preis, fuss = self.preise[nr], self.fuss[nr]
-        r_p, r_s = rang(self.preise, nr), rang(self.fuss, nr)
+        kanton, k_name, jahr = g["kanton"], KANTONE[g["kanton"]], self.jahr
+        k_url = f'../{kanton_slug(kanton)}/'
+        preise = {k: self.preise[k] for k in self.kantone[kanton] if k in self.preise}
+        fuesse = {k: self.fuss[k] for k in self.kantone[kanton] if k in self.fuss}
+        n_total = len(preise)
+        plz_text = ", ".join(sorted(g["plz"])) if len(g["plz"]) <= 6 else f'{min(g["plz"])} bis {max(g["plz"])}'
+        preis, fuss = self.preise.get(nr), self.fuss.get(nr)
         zusatz = self.zusatz.get(nr, {})
-        orte = self.orte["gemeinden"].get(nr)
+        orte = self.orte.get(nr)
         # Die Anfrage geht an den Partner, darum genügen Name, Adresse und Distanz der Betriebe
         betriebe = {k: [{f: b[f] for f in ("name", "adresse", "km") if f in b} for b in l]
                     for k, l in (orte["betriebe"] if orte else {}).items()}
         p = self.konf["partner"]
         pws, firma = e(p["kurz"]), e(p["name"])
-        netze = self.strom["gemeinden"][nr]
-        vorjahr = netze[0]["vorjahr"]
-        diff = "" if vorjahr is None else (
-            f"gleich wie {jahr - 1}" if abs(preis - vorjahr) < .005 else
-            f'{abs(preis - vorjahr):.2f} Rp. {"tiefer" if preis < vorjahr else "höher"} als {jahr - 1}')
+        netze = hat_preis = self.strom["gemeinden"].get(nr, [])
+        fakten = []
+        if netze:
+            r_p, vorjahr = rang(preise, nr), netze[0]["vorjahr"]
+            diff = "" if vorjahr is None else (
+                f"gleich wie {jahr - 1}" if abs(preis - vorjahr) < .005 else
+                f'{abs(preis - vorjahr):.2f} Rp. {"tiefer" if preis < vorjahr else "höher"} als {jahr - 1}')
+            fakten.append((f"Strompreis {jahr}", f"{preis:.2f} <small>Rp./kWh</small>", diff))
+        if fuss is not None:
+            t = self.steuern[kanton]
+            einheit, r_s, n_s = t["einheit"], rang(fuesse, nr), len(fuesse)
+            fakten.append((f'Steuerfuss Gemeinde {t["jahr"]}', f"{fuss:.2f} <small>{einheit}</small>", f"Rang {r_s} von {n_s} im Kanton"))
         if "einwohner" in zusatz:
-            dritte = ("Einwohner", zahl(zusatz["einwohner"]["zahl"]), e(zusatz["einwohner"]["text"]))
-        else:
-            dritte = ("Strompreis-Rang im Kanton", f"{r_p} von {n_total}", "1 ist der günstigste")
-        gleich = [self.gem[k]["name"] for k, w in self.fuss.items() if w == fuss and k != nr]
-        gleichauf = "" if not gleich else (
-            f", gleichauf mit {e(und(gleich))}" if len(gleich) <= 4 else f", gleichauf mit {len(gleich)} weiteren Gemeinden")
-        guenstiger = {1: "Keine Gemeinde ist günstiger.", 2: "Nur eine Gemeinde ist günstiger."}.get(r_s, f"{r_s - 1} Gemeinden sind günstiger.")
-
-        def spitze(wort, wert):
-            namen = [self.gem[k]["name"] for k, w in self.fuss.items() if w == wert]
-            return (f"{wort}: {namen[0]}" if len(namen) == 1 else f"{wort} ({len(namen)} Gemeinden)", wert, False)
-        mehrere = "" if len(netze) == 1 else (
+            fakten.append(("Einwohner", zahl(zusatz["einwohner"]["zahl"]), e(zusatz["einwohner"]["text"])))
+        elif netze and n_total > 1:
+            fakten.append(("Strompreis-Rang im Kanton", f"{r_p} von {n_total}", "1 ist der günstigste"))
+        fakten = "".join(f'<div class="fact"><div class="k">{a}</div><div class="v num">{b}</div><div class="d">{c}</div></div>' for a, b, c in fakten)
+        mehrere = "" if len(netze) < 2 else (
             f'<p class="cap">In {name} gibt es {len(netze)} Netzbetreiber: '
             + und([f'{e(n["name"])} ({n["preis"]["H4"]:.2f} Rp.)' for n in netze])
             + '. Gezeigt ist der günstigste, welcher für dich gilt, hängt von der Adresse ab.</p>')
-        netzwahl = "" if len(netze) == 1 else (
+        if netze:
+            rang_text = f'<p class="cap"><strong>Rang {r_p} von {n_total}</strong> im Kanton {k_name}, 1 ist der günstigste Strom.</p>' if n_total > 1 else ""
+            strom_block = f"""<h2>Strompreis im Vergleich</h2>
+{balken([(g["name"], preis, True), (f"Kanton {k_name}", self.strom["kantone"][kanton]["H4"], False), ("Schweiz", self.strom["schweiz"]["H4"], False)])}
+{rang_text}
+{mehrere}
+<p class="mute cap">Rp./kWh, Tarife {jahr}, Haushalt mit 4’500 kWh</p>"""
+        else:
+            strom_block = f'<h2>Strompreis</h2><p>Für {name} hat die ElCom keinen Preis {jahr} veröffentlicht.</p>'
+        if fuss is not None:
+            gleich = [self.gem[k]["name"] for k, w in fuesse.items() if w == fuss and k != nr]
+            gleichauf = "" if not gleich else (
+                f", gleichauf mit {e(und(gleich))}" if len(gleich) <= 4 else f", gleichauf mit {len(gleich)} weiteren Gemeinden")
+            guenstiger = {1: "Keine Gemeinde ist günstiger.", 2: "Nur eine Gemeinde ist günstiger."}.get(r_s, f"{r_s - 1} Gemeinden sind günstiger.")
+
+            def spitze(wort, wert):
+                namen = [self.gem[k]["name"] for k, w in fuesse.items() if w == wert]
+                return (f"{wort}: {namen[0]}" if len(namen) == 1 else f"{wort} ({len(namen)} Gemeinden)", wert, False)
+            steuer_block = f"""<h2>Steuerfuss im Vergleich</h2>
+{balken([(g["name"], fuss, True), (f"Kanton {k_name} (Mittel)", statistics.median(fuesse.values()), False), spitze("Tiefster", min(fuesse.values())), spitze("Höchster", max(fuesse.values()))])}
+<p class="cap"><strong>Rang {r_s} von {n_s}</strong> im Kanton {k_name}{gleichauf}. {guenstiger}</p>
+<p class="mute cap">{"Einheiten" if einheit == "Einheiten" else "Prozent der einfachen Steuer"}, nur Gemeinde, {t["jahr"]}. Steuerfüsse lassen sich nur innerhalb eines Kantons vergleichen.</p>"""
+        else:
+            steuer_block = f'<h2>Steuerfuss</h2><p>Für den Kanton {k_name} noch nicht erfasst.</p>'
+        netzwahl = "" if len(netze) < 2 else (
             '<label for="netz">Netzbetreiber</label><select class="field" id="netz">'
             + "".join(f'<option value="{i}">{e(n["name"])}</option>' for i, n in enumerate(netze)) + "</select>")
         punkte_kwh = lambda p: [p[k] for k in STUFEN]
-        nachbarn = [n["name"] for n in g["karte"]["nachbarn"]]
-        nb_links = [f'<a href="../{self.slugs[n]}/">{e(n)}</a>' if n in self.slugs else e(n) for n in nachbarn]
-        ohne_text = [n["name"] for n in g["karte"]["nachbarn"] if not n["text"]]
-        f = self.foerder
-        f_gem = f["gemeinden"].get(nr) or ["Noch nicht erfasst. Frag direkt bei der Gemeinde nach."]
+        if not netze:
+            netze = [{"name": "unbekannt", "preis": self.strom["kantone"][kanton]}]
+            netzwahl = f'<p class="note">Für {name} gibt es keinen veröffentlichten Preis. Gerechnet wird mit dem Mittel des Kantons.</p>'
+        nachbarn = [(self.gem[n]["name"], self.gem[n]["slug"]) if n in self.gem else (re.sub(r" \([A-Z]{2}\)$", "", lade_grenzen()["umrisse"][n][0]), None) for n in g["nachbarn"]]
+        nb_links = [f'<a href="../{sl}/">{e(n)}</a>' if sl else e(n) for n, sl in nachbarn]
+        karte_svg, ohne_text = karte(nr, self.gem)
+        f = self.foerder["kantone"].get(kanton, self.foerder["standard"])
+        f_gem = self.foerder["gemeinden"].get(nr) or ["Noch nicht erfasst. Frag direkt bei der Gemeinde nach oder such auf <a href=\"https://www.energiefranken.ch\">energiefranken.ch</a>."]
         punkte = lambda l: "<ul>" + "".join(f"<li>{x}</li>" for x in l) + "</ul>"
         optionen = "".join(f'<option value="{k}">{t}</option>' for k, t in GEWERKE)
-        daten = json.dumps({"name": g["name"], "kwh": list(STUFEN.values()), "netze": [punkte_kwh(n["preis"]) for n in netze], "schweiz": punkte_kwh(self.strom["schweiz"]), "betriebe": betriebe, "partner": {"name": p["name"], "mail": p["mail"]}},
+        daten = json.dumps({"name": g["name"], "kwh": list(STUFEN.values()), "netze": [punkte_kwh(n["preis"]) for n in netze], "schweiz": punkte_kwh(self.strom["schweiz"]), "betriebe": betriebe, "slug": g["slug"], "partner": {"name": p["name"], "mail": p["mail"]}},
                            ensure_ascii=False, separators=(",", ":")).replace("<", "\\u003c")
-        kopf = f"""<p class="mute"><a href="../kanton-luzern/">Kanton Luzern</a> · Wahlkreis {e(g["wahlkreis"])} · {", ".join(g["plz"])}</p>
+        kopf = f"""<p class="mute"><a href="{k_url}">Kanton {k_name}</a>{" · " + ("Wahlkreis " if kanton == "LU" else "") + e(g["bezirk"]) if g["bezirk"] else ""} · {plz_text}</p>
 <h1>{name}</h1>
-<nav class="tabs" aria-label="Bereiche"><a href="#ueberblick">Überblick</a><a href="#strom">Strom</a><a href="#handwerker">Handwerker</a><a href="#foerdergelder">Fördergelder</a></nav>"""
+<nav class="tabs" aria-label="Bereiche"><a href="#ueberblick">Überblick</a><a href="#strom">Strom</a><a href="#wohnkosten">Wohnkosten</a><a href="#handwerker">Handwerker</a><a href="#foerdergelder">Fördergelder</a></nav>"""
         inhalt = f"""<section class="view" data-tab="ueberblick">
-<div class="facts">
-<div class="fact"><div class="k">Strompreis {jahr}</div><div class="v num">{preis:.2f} <small>Rp./kWh</small></div><div class="d">{diff}</div></div>
-<div class="fact"><div class="k">Steuerfuss Gemeinde {self.steuern["jahr"]}</div><div class="v num">{fuss:.2f} <small>Einheiten</small></div><div class="d">Rang {r_s} von {n_total} im Kanton</div></div>
-<div class="fact"><div class="k">{dritte[0]}</div><div class="v num">{dritte[1]}</div><div class="d">{dritte[2]}</div></div>
-</div>
-<h2>Strompreis im Vergleich</h2>
-{balken([(g["name"], preis, True), ("Kanton Luzern", self.strom["kanton"]["H4"], False), ("Schweiz", self.strom["schweiz"]["H4"], False)])}
-<p class="cap"><strong>Rang {r_p} von {n_total}</strong> im Kanton Luzern, 1 ist der günstigste Strom.</p>
-{mehrere}
-<p class="mute cap">Rp./kWh, Tarife {jahr}, Haushalt mit 4’500 kWh</p>
-<h2>Steuerfuss im Vergleich</h2>
-{balken([(g["name"], fuss, True), ("Kanton Luzern (Mittel)", statistics.median(self.fuss.values()), False), spitze("Tiefster", min(self.fuss.values())), spitze("Höchster", max(self.fuss.values()))])}
-<p class="cap"><strong>Rang {r_s} von {n_total}</strong> im Kanton Luzern{gleichauf}. {guenstiger}</p>
-<p class="mute cap">Einheiten der Gemeinde, {self.steuern["jahr"]}</p>
-<h2>{name} und {"seine Nachbarn" if len(nachbarn) > 1 else "sein Nachbar"}</h2>
-<div class="map">{karte(g, self.slugs)}</div>
-<p class="mute cap">Gemeindegrenzen vereinfacht. Grenzt an {und(nb_links)}.{" Auf der Karte aus Platzgründen nicht beschriftet: " + e(", ".join(ohne_text)) + "." if ohne_text else ""}</p>
+<div class="facts">{fakten}</div>
+{strom_block}
+{steuer_block}
+<h2>{name} und {"seine Nachbarn" if len(nachbarn) != 1 else "sein Nachbar"}</h2>
+<div class="map">{karte_svg}</div>
+<p class="mute cap">Gemeindegrenzen vereinfacht. {"Grenzt an " + und(nb_links) + "." if nb_links else ""}{" Aus Platzgründen ohne Namen: " + e(", ".join(ohne_text)) + "." if ohne_text else ""}</p>
 {orte_block(g, orte, zusatz)}
 {anlaesse_block(zusatz)}
 </section>
@@ -364,6 +498,33 @@ class Seite:
 <details><summary>So wird gerechnet</summary>
 <p>Grundlage sind die Preise {jahr} der ElCom für vier typische Haushalte mit 1’600, 2’500, 4’500 und 13’000 kWh pro Jahr (Standardprodukt, inklusive Netz, Abgaben und Mehrwertsteuer). Für einen Verbrauch dazwischen rechnen wir anteilig. Netzbetreiber: {und([e(n["name"]) for n in netze])}.</p>
 <p>Leistungstarife sind nicht eingerechnet. Einzelne Netzbetreiber verrechnen zusätzlich die höchste bezogene Leistung. Die Zahl hier ist eine grobe Übersicht, verbindlich ist das Tarifblatt des Versorgers.</p></details>
+</div>
+</section>
+<section class="view" data-tab="wohnkosten">
+<h2>Was kostet das Wohnen in {name}?</h2>
+<p>Vergleiche deinen heutigen Wohnort mit {name}. Alle Felder kannst du mit deinen eigenen Zahlen überschreiben.</p>
+<div class="calc" id="wohnen">
+<noscript>Für den Vergleich muss JavaScript eingeschaltet sein.</noscript>
+<label for="w-ort" style="margin-top:0">Wo wohnst du heute?</label><input class="field" id="w-ort" list="w-liste" placeholder="Gemeinde oder PLZ" autocomplete="off"><datalist id="w-liste"></datalist>
+<p class="mute cap" id="w-meldung" role="status">Ohne Angabe siehst du nur die Kosten in {name}.</p>
+<div class="drei">
+<div><label for="w-erw">Erwachsene ab 26</label><input class="field num" id="w-erw" type="number" inputmode="numeric" min="0" max="9" value="2"></div>
+<div><label for="w-jung">Junge von 19 bis 25</label><input class="field num" id="w-jung" type="number" inputmode="numeric" min="0" max="9" value="0"></div>
+<div><label for="w-kind">Kinder bis 18</label><input class="field num" id="w-kind" type="number" inputmode="numeric" min="0" max="9" value="0"></div>
+<div><label for="w-lohn">Bruttolohn pro Jahr, Haushalt</label><input class="field num" id="w-lohn" type="number" inputmode="numeric" min="0" step="1000" value="84300"></div>
+<div><label for="w-kwh">Strom in kWh pro Jahr</label><input class="field num" id="w-kwh" type="number" inputmode="numeric" min="0" step="100" value="2500"></div>
+</div>
+<div class="zwei">
+<fieldset id="w-a"><legend>Heute</legend></fieldset>
+<fieldset id="w-b"><legend>{name}</legend></fieldset>
+</div>
+<div aria-live="polite" id="w-ergebnis"></div>
+<details><summary>So wird gerechnet</summary>
+<p>Miete: Durchschnitt des Kantons pro m² nach Zimmerzahl ({self.wohnen["mieten"]["jahr"]}) mal Wohnfläche, ohne Nebenkosten. Bestehende Mieten sind dabei, freie Wohnungen kosten meist mehr. Für einzelne Gemeinden veröffentlicht der Bund keine Mieten und keine Kaufpreise.</p>
+<p>Eigentum: Zins auf der Hypothek plus 1 % des Kaufpreises pro Jahr für Unterhalt und Nebenkosten. Die Amortisation ist nicht eingerechnet.</p>
+<p>Krankenkasse: mittlere Prämie {self.wohnen["praemien"]["jahr"]} der Prämienregion über alle Kassen und Franchisen, nur Grundversicherung. Deine Kasse kann günstiger oder teurer sein.</p>
+<p>Strom: Preise {jahr} der ElCom für den günstigsten Netzbetreiber der Gemeinde. Lohn: Als Vorgabe steht der mittlere Lohn einer Vollzeitstelle in der Schweiz, 7’024 Franken pro Monat (Bundesamt für Statistik, 2024).</p>
+<p>Steuern: Trag deinen Betrag aus der Steuerrechnung ein. Vom Bruttolohn gehen zusätzlich die Abzüge für AHV und Pensionskasse weg. Für den neuen Ort hilft der Steuerrechner des Bundes. Er ist zurzeit ausser Betrieb (Stand Dezember 2026).</p></details>
 </div>
 </section>
 <section class="view" data-tab="handwerker">
@@ -385,7 +546,7 @@ class Seite:
 <div><label for="vname">Vorname und Name</label><input class="field" id="vname" autocomplete="name" required></div>
 <div><label for="tel">Telefon (freiwillig)</label><input class="field" id="tel" type="tel" autocomplete="tel"></div>
 <div><label for="strasse">Strasse und Nummer</label><input class="field" id="strasse" autocomplete="street-address" required></div>
-<div><label for="ort">PLZ und Ort</label><input class="field" id="ort" required value="{e(g["plz"][0])} {name}"></div></div>
+<div><label for="ort">PLZ und Ort</label><input class="field" id="ort" required value="{(g["plz"][0] + " ") if len(g["plz"]) == 1 else ""}{name}"></div></div>
 <label for="mail">E-Mail</label><input class="field" id="mail" type="email" autocomplete="email" required>
 <label for="vorhaben">Dein Vorhaben in zwei, drei Sätzen</label><textarea class="field" id="vorhaben" rows="3" maxlength="600"></textarea>
 <p class="note">Unsere Partnerfirma {firma} erhält deine Angaben und gibt sie an die angefragten Betriebe weiter, damit diese offerieren können. <a href="../datenschutz/">Datenschutz</a></p>
@@ -403,48 +564,52 @@ class Seite:
 </section>
 <section class="view" data-tab="foerdergelder">
 <h2>Fördergelder für Hauseigentümer in {name}</h2>
-<div class="lvl"><h3>Kanton Luzern</h3>{punkte(f["kanton"])}</div>
-<div class="lvl"><h3>Bund</h3>{punkte(f["bund"])}</div>
+<div class="lvl"><h3>Kanton {k_name}</h3>{punkte(f["kanton"])}</div>
+<div class="lvl"><h3>Bund</h3>{punkte(self.foerder["bund"])}</div>
 <div class="lvl"><h3>Gemeinde {name}</h3>{punkte(f_gem)}</div>
 <p class="note">{f["hinweis"]}</p>
 <div class="btns"><a class="btn" href="#handwerker">Offerten anfragen</a></div>
 </section>
 <script type="application/json" id="seitendaten">{daten}</script>"""
         return self.rahmen(
-            f"{g['name']}: Strompreis, Steuerfuss, Fördergelder | gemeindecheck.ch",
-            f"{g['name']} auf einen Blick: Strompreis {jahr} {preis:.2f} Rp./kWh, Steuerfuss {fuss:.2f} Einheiten, Nachbargemeinden, Schule, Post, Einkaufen, Handwerker und Fördergelder.",
-            f"{g['slug']}/", kopf, inhalt, self.quellen(zusatz))
+            f"{g['suche']}: Strompreis, {'Steuerfuss, ' if fuss is not None else ''}Fördergelder | gemeindecheck.ch",
+            f"{g['suche']} auf einen Blick: " + (f"Strompreis {jahr} {preis:.2f} Rp./kWh, " if hat_preis else "") + (f"Steuerfuss {fuss:.2f} {einheit}, " if fuss is not None else "")
+            + "Nachbargemeinden, Schule, Post, Einkaufen, Handwerker und Fördergelder.",
+            f"{g['slug']}/", kopf, inhalt, self.quellen(zusatz, kanton))
 
     def startseite(self):
-        def kanton(k):
-            if k in KANTON_SEITEN:
-                return f'<li><a href="{KANTON_SEITEN[k]}/">{k}<small>{len(self.gem)} Gemeinden</small></a></li>'
-            return f"<li>{k}</li>"
+        def eintrag(k):
+            if k not in self.kantone:
+                return f"<li>{KANTONE[k]}</li>"
+            n = len(self.kantone[k])
+            zusatz = "deutschsprachiger Teil, " if k in TEILWEISE - {"GR"} else ""
+            return f'<li><a href="{kanton_slug(k)}/">{KANTONE[k]}<small>{zusatz}{n} Gemeinde{"n" if n != 1 else ""}</small></a></li>'
         kopf = ('<div class="start"><h1>Was kostet deine Gemeinde?</h1>'
                 '<p class="intro">Strompreis, Steuerfuss, Fördergelder und Handwerker auf einen Blick.</p>'
                 + suchfeld(" gross") + "</div>")
-        inhalt = ('<h2>Oder wähle deinen Kanton</h2><ul class="kantone">'
-                  + "".join(map(kanton, sorted(KANTONE, key=lambda k: k not in KANTON_SEITEN))) + "</ul>"
-                  '<p class="mute cap">Erfasst ist bisher der Kanton Luzern. Für die grau geschriebenen Kantone gibt es noch keine Daten.</p>')
+        inhalt = ('<h2>Oder wähle deinen Kanton</h2><ul class="kantone">' + "".join(map(eintrag, KANTONE)) + "</ul>"
+                  f'<p class="mute cap">Erfasst sind {zahl(len(self.gem))} Gemeinden der Deutschschweiz. Für die grau geschriebenen Kantone gibt es noch keine Daten.</p>')
         return self.rahmen("gemeindecheck.ch: Strompreis, Steuerfuss und Fördergelder deiner Gemeinde",
-                           f"Gemeinde oder PLZ suchen und Strompreis, Steuerfuss, Fördergelder und Handwerker sehen. Alle {len(self.gem)} Gemeinden im Kanton Luzern.",
+                           f"Gemeinde oder PLZ suchen und Strompreis, Fördergelder und Handwerker sehen. {zahl(len(self.gem))} Gemeinden der Deutschschweiz.",
                            "", kopf, inhalt, self.quellen({}), suche_oben=False)
 
-    def kantonsseite(self):
-        kreise = {}
-        for g in self.gem.values():
-            kreise.setdefault(g["wahlkreis"], []).append(g)
+    def kantonsseite(self, k):
+        name, nummern, bezirke = KANTONE[k], self.kantone[k], {}
+        for nr in nummern:
+            bezirke.setdefault(self.gem[nr]["bezirk"], []).append(self.gem[nr])
         listen = "".join(
-            f'<h3 class="kreis">{e(k)}</h3><ul class="liste">'
+            (f'<h3 class="kreis">{e(b)}</h3>' if len(bezirke) > 1 and b else "") + '<ul class="liste">'
             + "".join(f'<li><a href="../{g["slug"]}/">{e(g["name"])}</a></li>' for g in sorted(gs, key=lambda g: g["slug"])) + "</ul>"
-            for k, gs in sorted(kreise.items()))
-        kopf = '<p class="mute"><a href="../">Alle Kantone</a></p><h1>Kanton Luzern</h1>'
-        inhalt = (f'<p class="intro">Tippe auf deine Gemeinde.</p><div class="map kanton">{kantonskarte(self.gem)}</div>'
-                  '<p class="mute cap">Gemeindegrenzen vereinfacht. Kleine Gemeinden sind nicht beschriftet, du findest sie in der Liste.</p>'
-                  f'<h2>Alle {len(self.gem)} Gemeinden nach Wahlkreis</h2>' + listen)
-        return self.rahmen("Kanton Luzern: alle Gemeinden im Vergleich | gemeindecheck.ch",
-                           f"Strompreis, Steuerfuss, Fördergelder und Handwerker für alle {len(self.gem)} Gemeinden im Kanton Luzern.",
-                           "kanton-luzern/", kopf, inhalt, self.quellen({}))
+            for b, gs in sorted(bezirke.items()))
+        kopf = f'<p class="mute"><a href="../">Alle Kantone</a></p><h1>Kanton {name}</h1>'
+        teil = {"BE": " Der französischsprachige Berner Jura ist nicht erfasst.", "GR": " Die italienischsprachigen Täler sind nicht erfasst."}.get(
+            k, " Erfasst ist der deutschsprachige Teil." if k in TEILWEISE else "")
+        inhalt = (f'<p class="intro">Tippe auf deine Gemeinde. Kleine Gemeinden siehst du besser, wenn du näher zoomst.{teil}</p><div class="map kanton">{kantonskarte(k, self.gem)}</div>'
+                  '<p class="mute cap">Gemeindegrenzen vereinfacht. Alle Gemeinden stehen auch in der Liste.</p>'
+                  f'<h2>Alle {len(nummern)} Gemeinden</h2>' + listen)
+        return self.rahmen(f"Kanton {name}: alle Gemeinden im Vergleich | gemeindecheck.ch",
+                           f"Strompreis, Fördergelder und Handwerker für {len(nummern)} Gemeinden im Kanton {name}.",
+                           f"{kanton_slug(k)}/", kopf, inhalt, self.quellen({}, k))
 
     def datenschutz(self):
         p = self.konf["partner"]
@@ -456,6 +621,8 @@ class Seite:
 <p>Die E-Mail geht an unsere Partnerfirma {e(p["name"])}. {pws} erhält deinen Namen, deine Kontaktdaten, die Adresse des Objekts, dein Vorhaben und deine Wunschbetriebe. {pws} braucht diese Angaben, um Offerten einzuholen und dir den Vergleich zu schicken, und gibt sie dafür an die angefragten Betriebe weiter.</p>
 <p>Für diese Angaben ist {pws} verantwortlich. Bei {pws} kannst du Auskunft, Berichtigung oder Löschung verlangen:</p>
 <p>{kontakt(p)}</p>
+<h2>Wohnkosten</h2>
+<p>Was du im Wohnkosten-Vergleich eingibst, wird nur in deinem Browser gerechnet und nirgends gespeichert oder verschickt.</p>
 <h2>Aufruf der Webseite</h2>
 <p>Die Seite liegt bei GitHub Pages. GitHub, Inc. (USA) speichert beim Aufruf technische Daten wie die IP-Adresse. Mehr dazu in der <a href="https://docs.github.com/de/site-policy/privacy-policies/github-general-privacy-statement">Datenschutzerklärung von GitHub</a>.</p>
 <p>Links zu anderen Seiten, zum Beispiel OpenStreetMap, führen zu Anbietern mit eigenen Regeln.</p>""", indexieren=False)
@@ -469,7 +636,8 @@ class Seite:
             ziel.parent.mkdir(parents=True, exist_ok=True)
             ziel.write_text(text, encoding="utf-8")
         ab("index.html", self.startseite())
-        ab("kanton-luzern/index.html", self.kantonsseite())
+        for k in self.kantone:
+            ab(f"{kanton_slug(k)}/index.html", self.kantonsseite(k))
         ab("datenschutz/index.html", self.datenschutz())
         if self.konf["impressum"]:
             ab("impressum/index.html", self.rahmen(
@@ -477,11 +645,19 @@ class Seite:
                 "<p>" + "<br>".join(e(z) for z in self.konf["impressum"]) + "</p>", indexieren=False))
         for nr, g in self.gem.items():
             ab(f"{g['slug']}/index.html", self.gemeinde(nr))
-        liste = sorted(([g["name"], g["slug"], g["plz"]] for g in self.gem.values()), key=lambda x: x[1])
+        liste = sorted(([g["suche"], g["slug"], g["plz"]] for g in self.gem.values()), key=lambda x: x[1])
         ab("gemeinden.js", "window.GEMEINDEN=" + json.dumps(liste, ensure_ascii=False, separators=(",", ":")) + ";\n")
+        # Zahlen aller Gemeinden für den Wohnkosten-Vergleich, werden erst beim Öffnen des Reiters geladen
+        pr = self.wohnen["praemien"]["gemeinden"]
+        zeilen = {}
+        for nr, g in self.gem.items():
+            netze = self.strom["gemeinden"].get(nr)
+            preis = netze[0]["preis"] if netze else self.strom["kantone"][g["kanton"]]
+            zeilen[g["slug"]] = [g["kanton"], [preis[k] for k in STUFEN], pr[nr]]
+        ab("wohnen.js", "window.WOHNEN=" + json.dumps({"mieten": self.wohnen["mieten"]["kantone"], "orte": zeilen}, ensure_ascii=False, separators=(",", ":")) + ";\n")
         adr = self.konf["adresse"]
         ab("sitemap.xml", '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'
-           + "".join(f"<url><loc>{adr}/{p}</loc></url>" for p in ["", "kanton-luzern/"] + [g["slug"] + "/" for g in self.gem.values()]) + "</urlset>\n")
+           + "".join(f"<url><loc>{adr}/{p}</loc></url>" for p in ["", *(kanton_slug(k) + "/" for k in self.kantone)] + [g["slug"] + "/" for g in self.gem.values()]) + "</urlset>\n")
         ab("robots.txt", f"User-agent: *\nAllow: /\nSitemap: {adr}/sitemap.xml\n")
         ab("404.html", f'<!DOCTYPE html><html lang="de-CH"><meta charset="utf-8"><meta name="viewport" content="width=device-width"><title>Seite nicht gefunden</title>'
            f'<body style="font:18px/1.5 Arial,sans-serif;margin:15vh auto;max-width:30em;padding:0 16px"><h1>Seite nicht gefunden</h1><p><a href="{adr}/">Zu allen Gemeinden</a></p></body></html>\n')
