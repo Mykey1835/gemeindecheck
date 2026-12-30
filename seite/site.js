@@ -174,6 +174,8 @@ function wohnkosten(){if(wohnBereit)return;wohnBereit=true;
   fetch(WURZEL+"steuern/bund.json").then(function(r){return r.json()}).then(function(d){T=d;rechne()}).catch(function(){});
   skript("wohnen.js").then(function(){D=window.WOHNEN;rechne()},function(){wohnBereit=false;$("w-meldung").textContent="Die Zahlen konnten nicht geladen werden. Bitte lade die Seite neu."})}
 
+if(!$("gewerk")){route();return}
+
 /* Offerten: 1 Vorhaben, 2 Wunschbetriebe, 3 Anfrage an die Partnerfirma */
 var gewerk=$("gewerk"),wahl=[];
 function liste(){return G.betriebe[gewerk.value]||[]}

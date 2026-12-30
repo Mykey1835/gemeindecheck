@@ -32,6 +32,20 @@ KANTONE = {"AG": "Aargau", "AR": "Appenzell Ausserrhoden", "AI": "Appenzell Inne
            "BE": "Bern", "FR": "Freiburg", "GE": "Genf", "GL": "Glarus", "GR": "Graubünden", "JU": "Jura", "LU": "Luzern", "NE": "Neuenburg",
            "NW": "Nidwalden", "OW": "Obwalden", "SH": "Schaffhausen", "SZ": "Schwyz", "SO": "Solothurn", "SG": "St. Gallen", "TI": "Tessin",
            "TG": "Thurgau", "UR": "Uri", "VD": "Waadt", "VS": "Wallis", "ZG": "Zug", "ZH": "Zürich"}
+# Hier spricht man Französisch oder Italienisch: Offerten über die Partnerfirma gibt es vorerst nicht
+OHNE_OFFERTEN = {"GE", "JU", "NE", "TI", "VD",  # ganze Kantone, danach Bezirke und einzelne Gemeinden
+                 "Berner Jura", "Moësa", "La Broye", "La Glâne", "La Sarine", "La Veveyse", "Conthey", "Entremont", "Hérens", "Martigny", "Monthey",
+                 "Saint-Maurice", "Sierre", "Sion", "Brusio", "Poschiavo", "Bregaglia"}
+# Freiburger Bezirke See und Greyerz: nur diese Gemeinden sind deutschsprachig
+DEUTSCH_FR = {"Jaun", "Fräschels", "Greng", "Gurmels", "Kerzers", "Kleinbösingen", "Meyriez", "Muntelier", "Murten", "Ried bei Kerzers"}
+
+
+def mit_offerten(g):
+    if g["kanton"] == "FR" and g["bezirk"] in ("See", "Greyerz"):
+        return g["amtlich"] in DEUTSCH_FR
+    return not OHNE_OFFERTEN & {g["kanton"], g["bezirk"], g["amtlich"]}
+
+
 def kanton_slug(k):
     return "kanton-" + KANTONE[k].lower().replace("ü", "ue").replace(". ", "-").replace(" ", "-")
 
@@ -559,6 +573,49 @@ class Seite:
         kopf = f"""<p class="mute"><a href="{k_url}">Kanton {k_name}</a>{" · " + ("Wahlkreis " if kanton == "LU" else "") + e(g["bezirk"]) if g["bezirk"] else ""} · {plz_text}</p>
 <h1>{name}</h1>
 <nav class="tabs" aria-label="Bereiche"><a href="#ueberblick">Überblick</a><a href="#strom">Strom</a><a href="#wohnkosten">Wohnkosten</a><a href="#handwerker">Handwerker</a><a href="#foerdergelder">Fördergelder</a></nav>"""
+        offerten = mit_offerten(g)
+        if offerten:
+            handwerker = f"""<h2>Offerten von Handwerkern für {name}</h2>
+<p>Du wählst das Vorhaben und, wenn du willst, deine Wunschbetriebe. Unsere Partnerfirma holt die Offerten ein und schickt dir den Vergleich. Dir entstehen dadurch keine Mehrkosten.</p>
+<div class="steps" aria-hidden="true"><span data-s="1">1 Vorhaben</span><span data-s="2">2 Betriebe</span><span data-s="3">3 Anfrage</span></div>
+<div class="calc">
+<noscript>Für das Formular muss JavaScript eingeschaltet sein. Du kannst unsere Partnerfirma auch direkt anfragen: {kontakt(p)}</noscript>
+<div class="pane" data-p="1"><label for="gewerk" style="margin-top:0">Was steht an?</label><select class="field" id="gewerk">{optionen}</select>
+<div class="btns"><button class="btn" type="button" data-go="2">Betriebe anzeigen</button></div></div>
+<div class="pane" data-p="2"><p style="margin:0 0 4px"><strong id="g2"></strong> rund um {name}</p>
+<div id="mit"><p style="margin:0">Von welchen Betrieben möchtest du eine Offerte? Die Auswahl ist freiwillig.</p><div id="firms"></div><p class="note">Betriebe aus OpenStreetMap, nach Distanz sortiert. Die Liste ist nicht vollständig, wir haben die Betriebe nicht geprüft.</p></div>
+<p class="note" id="ohne">Für dieses Vorhaben sind in der Nähe noch keine Betriebe erfasst.</p>
+<label for="eigene">Eigene Handwerker (freiwillig)</label><textarea class="field" id="eigene" rows="2" maxlength="300" placeholder="Name und Ort, ein Betrieb pro Zeile"></textarea>
+<p class="mute cap">Nennst du keinen Betrieb, schlagen wir dir über unsere Partnerfirma passende Betriebe vor.</p>
+<div class="btns"><button class="btn ghost" type="button" data-go="1">Zurück</button><button class="btn" type="button" data-go="3">Weiter</button></div></div>
+<div class="pane" data-p="3"><p style="margin:0" id="sum"></p>
+<form id="lead"><div class="two">
+<div><label for="vname">Vorname und Name</label><input class="field" id="vname" autocomplete="name" required></div>
+<div><label for="tel">Telefon (freiwillig)</label><input class="field" id="tel" type="tel" autocomplete="tel"></div>
+<div><label for="strasse">Strasse und Nummer</label><input class="field" id="strasse" autocomplete="street-address" required></div>
+<div><label for="ort">PLZ und Ort</label><input class="field" id="ort" required value="{(g["plz"][0] + " ") if len(g["plz"]) == 1 else ""}{name}"></div></div>
+<label for="mail">E-Mail</label><input class="field" id="mail" type="email" autocomplete="email" required>
+<label for="vorhaben">Dein Vorhaben in zwei, drei Sätzen</label><textarea class="field" id="vorhaben" rows="3" maxlength="600"></textarea>
+<p class="note">Unsere Partnerfirma {firma} erhält deine Angaben und gibt sie an die angefragten Betriebe weiter, damit diese offerieren können. <a href="../datenschutz/">Datenschutz</a></p>
+<div class="btns"><button class="btn ghost" type="button" data-go="2">Zurück</button><button class="btn" type="submit">Offertanfrage schicken</button></div></form>
+<div id="fertig" tabindex="-1" hidden><h3>Noch auf «Senden» drücken</h3><p>Dein E-Mail-Programm öffnet sich mit der fertigen Anfrage. Sobald du dort auf «Senden» drückst, ist sie unterwegs.</p>
+<div class="btns"><a class="btn" id="senden" href="mailto:{e(p["mail"])}">E-Mail öffnen</a><button class="btn ghost" type="button" id="kopieren">Text kopieren</button></div>
+<p class="mute">Öffnet sich nichts? Kopiere den Text und schicke ihn an {e(p["mail"])}.</p>
+<details><summary>Text der Anfrage</summary><pre id="text"></pre></details>
+<div class="lvl"><h3>Dein Ansprechpartner: {firma}</h3>
+<p>{pws} ist die Partnerfirma von gemeindecheck.ch und bearbeitet deine Anfrage weiter. Dir entstehen dadurch keine Mehrkosten.</p>
+<ol class="ablauf"><li>{pws} fragt deine Wunschbetriebe an. Hast du keine genannt, schlägt {pws} passende Betriebe vor.</li><li>{pws} stellt die Offerten einander gegenüber.</li><li>Der Vergleich wird dir bald per E-Mail zugestellt.</li></ol>
+<p>Hast du weitere Fragen, melde dich direkt bei {pws}:<br>{kontakt(p)}</p></div></div></div>
+</div>"""
+        else:
+            def liste(k):
+                return "".join(f'<div class="shop"><strong>{e(b["name"])}</strong><span class="km num">{b["km"]:.1f} km</span><span class="ad">{e(b.get("adresse", ""))}</span></div>'
+                               for b in betriebe.get(k, [])) or "<p>In der Nähe sind keine Betriebe erfasst.</p>"
+            handwerker = (f'<h2>Handwerker rund um {name}</h2><p>Offerten über unsere Partnerfirma gibt es hier noch nicht. Diese Betriebe kannst du direkt anfragen.</p>'
+                          + "".join(f'<details class="gewerk"><summary>{t}</summary><div class="shops">{liste(k)}</div></details>' for k, t in GEWERKE)
+                          + '<p class="note">Betriebe aus OpenStreetMap, nach Distanz sortiert. Die Liste ist nicht vollständig, wir haben die Betriebe nicht geprüft.</p>')
+            betriebe = {}
+            daten = json.dumps(json.loads(daten) | {"betriebe": {}}, ensure_ascii=False, separators=(",", ":")).replace("<", "\\u003c")
         inhalt = f"""<section class="view" data-tab="ueberblick">
 <div class="facts">{fakten}</div>
 {strom_block}
@@ -613,38 +670,7 @@ class Seite:
 </div>
 </section>
 <section class="view" data-tab="handwerker">
-<h2>Offerten von Handwerkern für {name}</h2>
-<p>Du wählst das Vorhaben und, wenn du willst, deine Wunschbetriebe. Unsere Partnerfirma holt die Offerten ein und schickt dir den Vergleich. Dir entstehen dadurch keine Mehrkosten.</p>
-<div class="steps" aria-hidden="true"><span data-s="1">1 Vorhaben</span><span data-s="2">2 Betriebe</span><span data-s="3">3 Anfrage</span></div>
-<div class="calc">
-<noscript>Für das Formular muss JavaScript eingeschaltet sein. Du kannst unsere Partnerfirma auch direkt anfragen: {kontakt(p)}</noscript>
-<div class="pane" data-p="1"><label for="gewerk" style="margin-top:0">Was steht an?</label><select class="field" id="gewerk">{optionen}</select>
-<div class="btns"><button class="btn" type="button" data-go="2">Betriebe anzeigen</button></div></div>
-<div class="pane" data-p="2"><p style="margin:0 0 4px"><strong id="g2"></strong> rund um {name}</p>
-<div id="mit"><p style="margin:0">Von welchen Betrieben möchtest du eine Offerte? Die Auswahl ist freiwillig.</p><div id="firms"></div><p class="note">Betriebe aus OpenStreetMap, nach Distanz sortiert. Die Liste ist nicht vollständig, wir haben die Betriebe nicht geprüft.</p></div>
-<p class="note" id="ohne">Für dieses Vorhaben sind in der Nähe noch keine Betriebe erfasst.</p>
-<label for="eigene">Eigene Handwerker (freiwillig)</label><textarea class="field" id="eigene" rows="2" maxlength="300" placeholder="Name und Ort, ein Betrieb pro Zeile"></textarea>
-<p class="mute cap">Nennst du keinen Betrieb, schlagen wir dir über unsere Partnerfirma passende Betriebe vor.</p>
-<div class="btns"><button class="btn ghost" type="button" data-go="1">Zurück</button><button class="btn" type="button" data-go="3">Weiter</button></div></div>
-<div class="pane" data-p="3"><p style="margin:0" id="sum"></p>
-<form id="lead"><div class="two">
-<div><label for="vname">Vorname und Name</label><input class="field" id="vname" autocomplete="name" required></div>
-<div><label for="tel">Telefon (freiwillig)</label><input class="field" id="tel" type="tel" autocomplete="tel"></div>
-<div><label for="strasse">Strasse und Nummer</label><input class="field" id="strasse" autocomplete="street-address" required></div>
-<div><label for="ort">PLZ und Ort</label><input class="field" id="ort" required value="{(g["plz"][0] + " ") if len(g["plz"]) == 1 else ""}{name}"></div></div>
-<label for="mail">E-Mail</label><input class="field" id="mail" type="email" autocomplete="email" required>
-<label for="vorhaben">Dein Vorhaben in zwei, drei Sätzen</label><textarea class="field" id="vorhaben" rows="3" maxlength="600"></textarea>
-<p class="note">Unsere Partnerfirma {firma} erhält deine Angaben und gibt sie an die angefragten Betriebe weiter, damit diese offerieren können. <a href="../datenschutz/">Datenschutz</a></p>
-<div class="btns"><button class="btn ghost" type="button" data-go="2">Zurück</button><button class="btn" type="submit">Offertanfrage schicken</button></div></form>
-<div id="fertig" tabindex="-1" hidden><h3>Noch auf «Senden» drücken</h3><p>Dein E-Mail-Programm öffnet sich mit der fertigen Anfrage. Sobald du dort auf «Senden» drückst, ist sie unterwegs.</p>
-<div class="btns"><a class="btn" id="senden" href="mailto:{e(p["mail"])}">E-Mail öffnen</a><button class="btn ghost" type="button" id="kopieren">Text kopieren</button></div>
-<p class="mute">Öffnet sich nichts? Kopiere den Text und schicke ihn an {e(p["mail"])}.</p>
-<details><summary>Text der Anfrage</summary><pre id="text"></pre></details>
-<div class="lvl"><h3>Dein Ansprechpartner: {firma}</h3>
-<p>{pws} ist die Partnerfirma von gemeindecheck.ch und bearbeitet deine Anfrage weiter. Dir entstehen dadurch keine Mehrkosten.</p>
-<ol class="ablauf"><li>{pws} fragt deine Wunschbetriebe an. Hast du keine genannt, schlägt {pws} passende Betriebe vor.</li><li>{pws} stellt die Offerten einander gegenüber.</li><li>Der Vergleich wird dir bald per E-Mail zugestellt.</li></ol>
-<p>Hast du weitere Fragen, melde dich direkt bei {pws}:<br>{kontakt(p)}</p></div></div></div>
-</div>
+{handwerker}
 <p class="mute cap">Für viele Vorhaben gibt es Beiträge. <a href="#foerdergelder">Fördergelder ansehen</a></p>
 </section>
 <section class="view" data-tab="foerdergelder">
@@ -653,7 +679,7 @@ class Seite:
 <div class="lvl"><h3>Bund</h3>{punkte(self.foerder["bund"])}</div>
 <div class="lvl"><h3>Gemeinde {name}</h3>{punkte(f_gem)}</div>
 <p class="note">{f["hinweis"]}</p>
-<div class="btns"><a class="btn" href="#handwerker">Offerten anfragen</a></div>
+<div class="btns"><a class="btn" href="#handwerker">{"Offerten anfragen" if offerten else "Handwerker in der Nähe"}</a></div>
 </section>
 <script type="application/json" id="seitendaten">{daten}</script>"""
         return self.rahmen(
