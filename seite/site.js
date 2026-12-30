@@ -17,16 +17,21 @@ function skript(datei){return new Promise(function(ok,fehler){var s=el("script")
 function lade(){return geladen=geladen||skript("gemeinden.js").then(function(){ALLE=window.GEMEINDEN},function(f){geladen=null;throw f})}
 $("gsuche").addEventListener("focus",function(){lade().catch(function(){})});
 /* Vorschläge ab dem ersten Zeichen, höchstens zwölf */
-function vorschlagen(feld,liste){feld.addEventListener("input",function(){var v=feld.value.trim().toLowerCase();lade().then(function(){liste.textContent="";
-  if(v)ALLE.filter(function(g){return g[0].toLowerCase().indexOf(v)===0||g[2].some(function(p){return p.indexOf(v)===0})}).slice(0,12).forEach(function(g){
-    var o=el("option");o.value=g[0];if(/^\d/.test(v))o.label=g[2].filter(function(p){return p.indexOf(v)===0})[0]+" "+g[0];liste.appendChild(o)})},function(){})})}
+/* Suche ohne Akzente und mit den deutschen Ortsnamen der Westschweiz */
+var DEUTSCH={genf:"geneve",neuenburg:"neuchatel",freiburg:"fribourg",sitten:"sion",siders:"sierre",martinach:"martigny",delsberg:"delemont",pruntrut:"porrentruy",biel:"biel/bienne",bienne:"biel/bienne",peterlingen:"payerne",neuenstadt:"la neuveville",wiflisburg:"avenches"};
+function glatt(t){t=t.trim().toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"");return t}
+function treffer(v){var d=Object.keys(DEUTSCH).filter(function(k){return k.indexOf(v)===0}).map(function(k){return DEUTSCH[k]});
+  return ALLE.filter(function(g){var n=glatt(g[0]);return n.indexOf(v)===0||d.indexOf(n)>=0||g[2].some(function(p){return p.indexOf(v)===0})})}
+function vorschlagen(feld,liste){feld.addEventListener("input",function(){var roh=feld.value.trim(),v=glatt(roh);lade().then(function(){liste.textContent="";
+  if(v)treffer(v).slice(0,12).forEach(function(g){var o=el("option"),plz=g[2].filter(function(p){return p.indexOf(v)===0})[0];o.value=g[0];
+    if(plz)o.label=plz+" "+g[0];else if(glatt(g[0]).indexOf(v)!==0)o.label=roh+": "+g[0];liste.appendChild(o)})},function(){})})}
 vorschlagen($("gsuche"),$("gliste"));
-function finde(v){v=v.trim().toLowerCase();if(!v)return [];
-  var h=ALLE.filter(function(g){var n=g[0].toLowerCase();return n===v||n.replace(/ \([a-z]{2}\)$/,"")===v||g[2].indexOf(v)>=0});
-  return h.length?h:ALLE.filter(function(g){return g[0].toLowerCase().indexOf(v)===0})}
+function finde(v){v=glatt(v);if(!v)return [];v=DEUTSCH[v]||v;
+  var h=ALLE.filter(function(g){var n=glatt(g[0]);return n===v||n.replace(/ \([a-z]{2}\)$/,"")===v||g[2].indexOf(v)>=0});
+  return h.length?h:ALLE.filter(function(g){return glatt(g[0]).indexOf(v)===0})}
 $("findform").addEventListener("submit",function(e){e.preventDefault();lade().then(function(){var h=finde($("gsuche").value),m=$("findmsg");
   if(h.length===1){location.href=WURZEL+h[0][1]+"/";return}
-  m.textContent=h.length?"Mehrere Treffer: ":"Keine Gemeinde mit diesem Namen oder dieser PLZ gefunden. Erfasst sind die Deutschschweiz und der Jura.";
+  m.textContent=h.length?"Mehrere Treffer: ":"Keine Gemeinde mit diesem Namen oder dieser PLZ gefunden.";
   h.forEach(function(g,i){if(i)m.appendChild(document.createTextNode(", "));m.appendChild(link(WURZEL+g[1]+"/",g[0]))});m.hidden=false},
   function(){var m=$("findmsg");m.textContent="Die Suche konnte nicht geladen werden. Bitte versuche es nochmals.";m.hidden=false})});
 
@@ -162,7 +167,7 @@ function wohnkosten(){if(wohnBereit)return;wohnBereit=true;
       s.textContent=Math.abs(d)<60?"Beide Orte kosten dich etwa gleich viel"+(gilt.every(Boolean)?".":", "+ohne()+" nicht eingerechnet."):"In "+G.name+" wohnst du pro Jahr rund "+chf(Math.round(Math.abs(d)/100)*100)+(d<0?" günstiger":" teurer")+(gilt.every(Boolean)?".":", "+ohne()+" nicht eingerechnet.");box.appendChild(s)}
     box.appendChild(t)}
   function waehle(){var v=$("w-ort").value,m=$("w-meldung");if(!v.trim()){A.slug=null;m.textContent="Ohne Angabe siehst du nur die Kosten in "+G.name+".";rechne();return}
-    lade().then(function(){var h=finde(v);var alt=A.slug;A.slug=h.length===1?h[0][1]:null;if(alt!==A.slug){A.miete.eigen=A.steuer.eigen=false}m.textContent=h.length===1?"Heute: "+h[0][0]:h.length?"Mehrere Treffer: "+h.slice(0,6).map(function(g){return g[0]}).join(", "):"Keine Gemeinde gefunden. Erfasst sind die Deutschschweiz und der Jura.";
+    lade().then(function(){var h=finde(v);var alt=A.slug;A.slug=h.length===1?h[0][1]:null;if(alt!==A.slug){A.miete.eigen=A.steuer.eigen=false}m.textContent=h.length===1?"Heute: "+h[0][0]:h.length?"Mehrere Treffer: "+h.slice(0,6).map(function(g){return g[0]}).join(", "):"Keine Gemeinde gefunden.";
       if(A.slug)A.box.querySelector("legend").textContent="Heute: "+h[0][0];rechne()})}
   seite(A,"a");seite(B,"b");A.box.hidden=true;vorschlagen($("w-ort"),$("w-liste"));$("w-ort").addEventListener("change",waehle);
   ["erw","jung","kind"].forEach(function(x){$("w-"+x).addEventListener("input",rechne)});["lohn","kwh"].forEach(function(x){zahlenfeld($("w-"+x),true)});$("w-stand").addEventListener("change",rechne);

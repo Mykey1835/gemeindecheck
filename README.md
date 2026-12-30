@@ -1,6 +1,6 @@
 # gemeindecheck.ch
 
-Statische Webseite mit Startseite (Suche und Kantonsauswahl), einer Seite pro Kanton (Karte) und einer pro Gemeinde. Erfasst sind die Deutschschweiz und der Kanton Jura, in Bern, Freiburg, Graubünden und Wallis bis zur Sprachgrenze.
+Statische Webseite mit Startseite (Suche und Kantonsauswahl), einer Seite pro Kanton (Karte) und einer pro Gemeinde. Erfasst sind alle Gemeinden der Schweiz.
 
 ## Bauen
 

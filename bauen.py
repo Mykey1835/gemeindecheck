@@ -2,6 +2,7 @@
 """Baut aus daten/ und seite/ die fertige Webseite in dist/. Braucht nur Python."""
 import datetime
 import functools
+import hashlib
 import html
 import json
 import re
@@ -31,10 +32,6 @@ KANTONE = {"AG": "Aargau", "AR": "Appenzell Ausserrhoden", "AI": "Appenzell Inne
            "BE": "Bern", "FR": "Freiburg", "GE": "Genf", "GL": "Glarus", "GR": "Graubünden", "JU": "Jura", "LU": "Luzern", "NE": "Neuenburg",
            "NW": "Nidwalden", "OW": "Obwalden", "SH": "Schaffhausen", "SZ": "Schwyz", "SO": "Solothurn", "SG": "St. Gallen", "TI": "Tessin",
            "TG": "Thurgau", "UR": "Uri", "VD": "Waadt", "VS": "Wallis", "ZG": "Zug", "ZH": "Zürich"}
-# Kantone, von denen nur der deutschsprachige Teil erfasst ist
-TEILWEISE = {"BE", "FR", "GR", "VS"}
-
-
 def kanton_slug(k):
     return "kanton-" + KANTONE[k].lower().replace("ü", "ue").replace(". ", "-").replace(" ", "-")
 
@@ -380,6 +377,12 @@ def kontakt(p):
             f'<a href="tel:{e(p["tel"].replace(" ", ""))}">{e(p["tel"])}</a> · <a href="{e(p["web"])}">{e(p["web"].split("//")[1])}</a>')
 
 
+@functools.lru_cache(maxsize=None)
+def fassung(datei):
+    """Prüfsumme an der Adresse, damit Browser nach einer Änderung nicht die alte Datei aus dem Zwischenspeicher nehmen."""
+    return hashlib.sha256((HIER / "seite" / datei).read_bytes()).hexdigest()[:8]
+
+
 def suchfeld(klasse, label=""):
     return (f'<form class="find{klasse}" id="findform">{label}<input id="gsuche" list="gliste" placeholder="Gemeinde oder PLZ" aria-label="Gemeinde oder PLZ" autocomplete="off">'
             '<datalist id="gliste"></datalist><button type="submit">Suchen</button></form>\n<p class="mute" id="findmsg" role="status" hidden></p>')
@@ -430,7 +433,7 @@ class Seite:
 <link rel="icon" href="{wurzel}favicon.svg" type="image/svg+xml">
 <link rel="preload" href="{wurzel}schrift/ibm-plex-sans-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="{wurzel}schrift/ibm-plex-sans-condensed-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="{wurzel}site.css">
+<link rel="stylesheet" href="{wurzel}site.css?{fassung("site.css")}">
 <script>document.documentElement.classList.add("js")</script>
 </head>
 <body>
@@ -445,13 +448,13 @@ class Seite:
 </main>
 <footer><div class="wrap">
 <div class="fuss">
-<div><a class="logo" href="{wurzel or "./"}">gemeinde<b>check</b>.ch</a><p>Strompreis, Steuerfuss, Wohnkosten, Fördergelder und Handwerker für {zahl(len(self.gem))} Gemeinden in der Deutschschweiz und im Jura.</p></div>
+<div><a class="logo" href="{wurzel or "./"}">gemeinde<b>check</b>.ch</a><p>Strompreis, Steuerfuss, Wohnkosten, Fördergelder und Handwerker für {zahl(len(self.gem))} Gemeinden in der ganzen Schweiz.</p></div>
 <nav aria-label="Kantone"><h2>Kantone</h2><ul class="spalten">{"".join(f'<li><a href="{wurzel}{kanton_slug(k)}/">{KANTONE[k]}</a></li>' for k in KANTONE if k in self.kantone)}</ul></nav>
 <nav aria-label="Über die Webseite"><h2>Über die Webseite</h2><ul><li><a href="{wurzel or "./"}">Startseite</a></li>{impressum}<li><a href="{wurzel}datenschutz/">Datenschutz</a></li></ul></nav>
 </div>
 <p class="recht">Alle Angaben ohne Gewähr. gemeindecheck.ch übernimmt keine Haftung für Richtigkeit, Vollständigkeit und Aktualität der Inhalte. Massgebend sind die Angaben der zuständigen Behörden und Anbieter.</p>
 </div></footer>
-<script defer src="{wurzel}site.js"></script>
+<script defer src="{wurzel}site.js?{fassung("site.js")}"></script>
 </body>
 </html>
 """
@@ -664,15 +667,13 @@ class Seite:
             if k not in self.kantone:
                 return f"<li>{KANTONE[k]}</li>"
             n = len(self.kantone[k])
-            zusatz = "deutschsprachiger Teil, " if k in TEILWEISE - {"GR"} else ""
-            return f'<li><a href="{kanton_slug(k)}/">{KANTONE[k]}<small>{zusatz}{n} Gemeinde{"n" if n != 1 else ""}</small></a></li>'
+            return f'<li><a href="{kanton_slug(k)}/">{KANTONE[k]}<small>{n} Gemeinde{"n" if n != 1 else ""}</small></a></li>'
         kopf = ('<div class="start"><h1>Was kostet deine Gemeinde?</h1>'
                 '<p class="intro">Strompreis, Steuerfuss, Fördergelder und Handwerker auf einen Blick.</p>'
                 + suchfeld(" gross") + "</div>")
-        inhalt = ('<h2>Oder wähle deinen Kanton</h2><ul class="kantone">' + "".join(map(eintrag, KANTONE)) + "</ul>"
-                  f'<p class="mute cap">Erfasst sind {zahl(len(self.gem))} Gemeinden in der Deutschschweiz und im Kanton Jura. Für die grau geschriebenen Kantone gibt es noch keine Daten.</p>')
+        inhalt = ('<h2>Oder wähle deinen Kanton</h2><ul class="kantone">' + "".join(map(eintrag, KANTONE)) + "</ul>")
         return self.rahmen("gemeindecheck.ch: Strompreis, Steuerfuss und Fördergelder deiner Gemeinde",
-                           f"Gemeinde oder PLZ suchen und Strompreis, Fördergelder und Handwerker sehen. {zahl(len(self.gem))} Gemeinden in der Deutschschweiz und im Jura.",
+                           f"Gemeinde oder PLZ suchen und Strompreis, Fördergelder und Handwerker sehen. {zahl(len(self.gem))} Gemeinden in der ganzen Schweiz.",
                            "", kopf, inhalt, self.quellen({}), suche_oben=False)
 
     def kantonsseite(self, k):
@@ -684,9 +685,7 @@ class Seite:
             + "".join(f'<li><a href="../{g["slug"]}/">{e(g["name"])}</a></li>' for g in sorted(gs, key=lambda g: g["slug"])) + "</ul>"
             for b, gs in sorted(bezirke.items()))
         kopf = f'<p class="mute"><a href="../">Alle Kantone</a></p><h1>Kanton {name}</h1>'
-        teil = {"BE": " Der französischsprachige Berner Jura ist nicht erfasst.", "GR": " Die italienischsprachigen Täler sind nicht erfasst."}.get(
-            k, " Erfasst ist der deutschsprachige Teil." if k in TEILWEISE else "")
-        inhalt = (f'<p class="intro">Tippe auf deine Gemeinde. Kleine Gemeinden siehst du besser, wenn du näher zoomst.{teil}</p><div class="map kanton">{kantonskarte(k, self.gem)}</div>'
+        inhalt = (f'<p class="intro">Tippe auf deine Gemeinde. Kleine Gemeinden siehst du besser, wenn du näher zoomst.</p><div class="map kanton">{kantonskarte(k, self.gem)}</div>'
                   '<p class="mute cap">Gemeindegrenzen vereinfacht. Alle Gemeinden stehen auch in der Liste.</p>'
                   f'<h2>Alle {len(nummern)} Gemeinden</h2>' + listen)
         return self.rahmen(f"Kanton {name}: alle Gemeinden im Vergleich | gemeindecheck.ch",
@@ -765,7 +764,7 @@ def pruefe():
         ids = re.findall(r'\sid="([^"]+)"', text)
         fehler += [f"{datei}: doppelte id {i}" for i in {i for i in ids if ids.count(i) > 1}]
         for ziel in re.findall(r'(?:href|src)="([^"#:]+)"', text):
-            p = (datei.parent / ziel).resolve()
+            p = (datei.parent / ziel.split("?")[0]).resolve()
             if not (p / "index.html" if p.is_dir() else p).exists():
                 fehler.append(f"{datei}: Link {ziel} fehlt")
         if re.search(r">(None|nan)<", text):

@@ -3806,6 +3806,23 @@
     "756"
    ]
   },
+  "372": {
+   "name": "Evilard",
+   "amtlich": "Evilard",
+   "slug": "evilard",
+   "kanton": "BE",
+   "bezirk": "Biel/Bienne",
+   "plz": [
+    "2532",
+    "2533"
+   ],
+   "nachbarn": [
+    "371",
+    "438",
+    "726",
+    "756"
+   ]
+  },
   "381": {
    "name": "Arch",
    "amtlich": "Arch",
@@ -4416,6 +4433,307 @@
     "421",
     "988",
     "959"
+   ]
+  },
+  "431": {
+   "name": "Corgémont",
+   "amtlich": "Corgémont",
+   "slug": "corgemont",
+   "kanton": "BE",
+   "bezirk": "Berner Jura",
+   "plz": [
+    "2606",
+    "2720",
+    "2608"
+   ],
+   "nachbarn": [
+    "433",
+    "437",
+    "724",
+    "438",
+    "444",
+    "713",
+    "446"
+   ]
+  },
+  "432": {
+   "name": "Cormoret",
+   "amtlich": "Cormoret",
+   "slug": "cormoret",
+   "kanton": "BE",
+   "bezirk": "Berner Jura",
+   "plz": [
+    "2612",
+    "2608",
+    "2610"
+   ],
+   "nachbarn": [
+    "434",
+    "6743",
+    "724",
+    "448"
+   ]
+  },
+  "433": {
+   "name": "Cortébert",
+   "amtlich": "Cortébert",
+   "slug": "cortebert",
+   "kanton": "BE",
+   "bezirk": "Berner Jura",
+   "plz": [
+    "2608",
+    "2607"
+   ],
+   "nachbarn": [
+    "431",
+    "434",
+    "437",
+    "724"
+   ]
+  },
+  "434": {
+   "name": "Courtelary",
+   "amtlich": "Courtelary",
+   "slug": "courtelary",
+   "kanton": "BE",
+   "bezirk": "Berner Jura",
+   "plz": [
+    "2608",
+    "2610"
+   ],
+   "nachbarn": [
+    "432",
+    "433",
+    "6743",
+    "437",
+    "724"
+   ]
+  },
+  "435": {
+   "name": "La Ferrière",
+   "amtlich": "La Ferrière",
+   "slug": "la-ferriere",
+   "kanton": "BE",
+   "bezirk": "Berner Jura",
+   "plz": [
+    "2333"
+   ],
+   "nachbarn": [
+    "6421",
+    "6742",
+    "441",
+    "445"
+   ]
+  },
+  "437": {
+   "name": "Mont-Tramelan",
+   "amtlich": "Mont-Tramelan",
+   "slug": "mont-tramelan",
+   "kanton": "BE",
+   "bezirk": "Berner Jura",
+   "plz": [
+    "2723"
+   ],
+   "nachbarn": [
+    "431",
+    "433",
+    "434",
+    "6743",
+    "706",
+    "713",
+    "446"
+   ]
+  },
+  "438": {
+   "name": "Orvin",
+   "amtlich": "Orvin",
+   "slug": "orvin",
+   "kanton": "BE",
+   "bezirk": "Berner Jura",
+   "plz": [
+    "2534"
+   ],
+   "nachbarn": [
+    "371",
+    "431",
+    "372",
+    "724",
+    "726",
+    "450",
+    "449",
+    "444"
+   ]
+  },
+  "441": {
+   "name": "Renan",
+   "amtlich": "Renan (BE)",
+   "slug": "renan-be",
+   "kanton": "BE",
+   "bezirk": "Berner Jura",
+   "plz": [
+    "2616"
+   ],
+   "nachbarn": [
+    "6421",
+    "435",
+    "445",
+    "6487"
+   ]
+  },
+  "442": {
+   "name": "Romont",
+   "amtlich": "Romont (BE)",
+   "slug": "romont-be",
+   "kanton": "BE",
+   "bezirk": "Berner Jura",
+   "plz": [
+    "2538",
+    "2603"
+   ],
+   "nachbarn": [
+    "690",
+    "2546",
+    "387",
+    "392",
+    "450",
+    "449",
+    "711"
+   ]
+  },
+  "443": {
+   "name": "Saint-Imier",
+   "amtlich": "Saint-Imier",
+   "slug": "saint-imier",
+   "kanton": "BE",
+   "bezirk": "Berner Jura",
+   "plz": [
+    "2610",
+    "2345"
+   ],
+   "nachbarn": [
+    "6754",
+    "6742",
+    "6753",
+    "445",
+    "6487",
+    "448"
+   ]
+  },
+  "444": {
+   "name": "Sonceboz-Sombeval",
+   "amtlich": "Sonceboz-Sombeval",
+   "slug": "sonceboz-sombeval",
+   "kanton": "BE",
+   "bezirk": "Berner Jura",
+   "plz": [
+    "2605",
+    "2720"
+   ],
+   "nachbarn": [
+    "431",
+    "438",
+    "450",
+    "713"
+   ]
+  },
+  "445": {
+   "name": "Sonvilier",
+   "amtlich": "Sonvilier",
+   "slug": "sonvilier",
+   "kanton": "BE",
+   "bezirk": "Berner Jura",
+   "plz": [
+    "2615",
+    "2610",
+    "2333"
+   ],
+   "nachbarn": [
+    "435",
+    "6742",
+    "441",
+    "443",
+    "6487"
+   ]
+  },
+  "446": {
+   "name": "Tramelan",
+   "amtlich": "Tramelan",
+   "slug": "tramelan",
+   "kanton": "BE",
+   "bezirk": "Berner Jura",
+   "plz": [
+    "2720",
+    "2722"
+   ],
+   "nachbarn": [
+    "431",
+    "6741",
+    "6743",
+    "6748",
+    "437",
+    "6751",
+    "706",
+    "6757",
+    "713"
+   ]
+  },
+  "448": {
+   "name": "Villeret",
+   "amtlich": "Villeret",
+   "slug": "villeret",
+   "kanton": "BE",
+   "bezirk": "Berner Jura",
+   "plz": [
+    "2613",
+    "2610"
+   ],
+   "nachbarn": [
+    "432",
+    "6743",
+    "6753",
+    "724",
+    "443",
+    "6487"
+   ]
+  },
+  "449": {
+   "name": "Sauge",
+   "amtlich": "Sauge",
+   "slug": "sauge",
+   "kanton": "BE",
+   "bezirk": "Berner Jura",
+   "plz": [
+    "2536",
+    "2537",
+    "2535"
+   ],
+   "nachbarn": [
+    "371",
+    "438",
+    "392",
+    "450",
+    "442"
+   ]
+  },
+  "450": {
+   "name": "Péry-La Heutte",
+   "amtlich": "Péry-La Heutte",
+   "slug": "pery-la-heutte",
+   "kanton": "BE",
+   "bezirk": "Berner Jura",
+   "plz": [
+    "2603",
+    "2604"
+   ],
+   "nachbarn": [
+    "718",
+    "438",
+    "442",
+    "449",
+    "444",
+    "711",
+    "713",
+    "717"
    ]
   },
   "491": {
@@ -6046,6 +6364,402 @@
     "304",
     "2265",
     "668"
+   ]
+  },
+  "681": {
+   "name": "Belprahon",
+   "amtlich": "Belprahon",
+   "slug": "belprahon",
+   "kanton": "BE",
+   "bezirk": "Berner Jura",
+   "plz": [
+    "2744"
+   ],
+   "nachbarn": [
+    "692",
+    "694",
+    "6831",
+    "704"
+   ]
+  },
+  "683": {
+   "name": "Champoz",
+   "amtlich": "Champoz",
+   "slug": "champoz",
+   "kanton": "BE",
+   "bezirk": "Berner Jura",
+   "plz": [
+    "2735"
+   ],
+   "nachbarn": [
+    "690",
+    "6831",
+    "701",
+    "716",
+    "711",
+    "717"
+   ]
+  },
+  "687": {
+   "name": "Corcelles",
+   "amtlich": "Corcelles (BE)",
+   "slug": "corcelles-be",
+   "kanton": "BE",
+   "bezirk": "Berner Jura",
+   "plz": [
+    "2747"
+   ],
+   "nachbarn": [
+    "691",
+    "709",
+    "6730",
+    "2430"
+   ]
+  },
+  "690": {
+   "name": "Court",
+   "amtlich": "Court",
+   "slug": "court",
+   "kanton": "BE",
+   "bezirk": "Berner Jura",
+   "plz": [
+    "2738"
+   ],
+   "nachbarn": [
+    "683",
+    "692",
+    "2546",
+    "6831",
+    "442",
+    "2556",
+    "711",
+    "2430"
+   ]
+  },
+  "691": {
+   "name": "Crémines",
+   "amtlich": "Crémines",
+   "slug": "cremines",
+   "kanton": "BE",
+   "bezirk": "Berner Jura",
+   "plz": [
+    "2746"
+   ],
+   "nachbarn": [
+    "687",
+    "6708",
+    "694",
+    "6730",
+    "2430"
+   ]
+  },
+  "692": {
+   "name": "Eschert",
+   "amtlich": "Eschert",
+   "slug": "eschert",
+   "kanton": "BE",
+   "bezirk": "Berner Jura",
+   "plz": [
+    "2743"
+   ],
+   "nachbarn": [
+    "681",
+    "690",
+    "694",
+    "6831",
+    "2430"
+   ]
+  },
+  "694": {
+   "name": "Grandval",
+   "amtlich": "Grandval",
+   "slug": "grandval",
+   "kanton": "BE",
+   "bezirk": "Berner Jura",
+   "plz": [
+    "2745"
+   ],
+   "nachbarn": [
+    "681",
+    "6708",
+    "691",
+    "692",
+    "704",
+    "2430"
+   ]
+  },
+  "696": {
+   "name": "Loveresse",
+   "amtlich": "Loveresse",
+   "slug": "loveresse",
+   "kanton": "BE",
+   "bezirk": "Berner Jura",
+   "plz": [
+    "2732"
+   ],
+   "nachbarn": [
+    "718",
+    "716",
+    "717"
+   ]
+  },
+  "701": {
+   "name": "Perrefitte",
+   "amtlich": "Perrefitte",
+   "slug": "perrefitte",
+   "kanton": "BE",
+   "bezirk": "Berner Jura",
+   "plz": [
+    "2742"
+   ],
+   "nachbarn": [
+    "683",
+    "6729",
+    "6831",
+    "716"
+   ]
+  },
+  "704": {
+   "name": "Roches",
+   "amtlich": "Roches (BE)",
+   "slug": "roches-be",
+   "kanton": "BE",
+   "bezirk": "Berner Jura",
+   "plz": [
+    "2762"
+   ],
+   "nachbarn": [
+    "681",
+    "6704",
+    "6708",
+    "694",
+    "6831"
+   ]
+  },
+  "706": {
+   "name": "Saicourt",
+   "amtlich": "Saicourt",
+   "slug": "saicourt",
+   "kanton": "BE",
+   "bezirk": "Berner Jura",
+   "plz": [
+    "2712",
+    "2713",
+    "2732"
+   ],
+   "nachbarn": [
+    "718",
+    "6750",
+    "6748",
+    "437",
+    "716",
+    "713",
+    "446"
+   ]
+  },
+  "708": {
+   "name": "Schelten",
+   "amtlich": "Schelten",
+   "slug": "schelten",
+   "kanton": "BE",
+   "bezirk": "Berner Jura",
+   "plz": [
+    "2827"
+   ],
+   "nachbarn": [
+    "2421",
+    "2612",
+    "6715",
+    "6730"
+   ]
+  },
+  "709": {
+   "name": "Seehof",
+   "amtlich": "Seehof",
+   "slug": "seehof",
+   "kanton": "BE",
+   "bezirk": "Berner Jura",
+   "plz": [
+    "2747"
+   ],
+   "nachbarn": [
+    "2421",
+    "687",
+    "2424",
+    "6730",
+    "2430"
+   ]
+  },
+  "711": {
+   "name": "Sorvilier",
+   "amtlich": "Sorvilier",
+   "slug": "sorvilier",
+   "kanton": "BE",
+   "bezirk": "Berner Jura",
+   "plz": [
+    "2736"
+   ],
+   "nachbarn": [
+    "683",
+    "690",
+    "450",
+    "442",
+    "717"
+   ]
+  },
+  "713": {
+   "name": "Tavannes",
+   "amtlich": "Tavannes",
+   "slug": "tavannes",
+   "kanton": "BE",
+   "bezirk": "Berner Jura",
+   "plz": [
+    "2710",
+    "2720"
+   ],
+   "nachbarn": [
+    "718",
+    "431",
+    "437",
+    "450",
+    "706",
+    "444",
+    "446"
+   ]
+  },
+  "715": {
+   "name": "Rebévelier",
+   "amtlich": "Rebévelier",
+   "slug": "rebevelier",
+   "kanton": "BE",
+   "bezirk": "Berner Jura",
+   "plz": [
+    "2717"
+   ],
+   "nachbarn": [
+    "6729",
+    "6750",
+    "716",
+    "6722"
+   ]
+  },
+  "716": {
+   "name": "Petit-Val",
+   "amtlich": "Petit-Val",
+   "slug": "petit-val",
+   "kanton": "BE",
+   "bezirk": "Berner Jura",
+   "plz": [
+    "2748",
+    "2716",
+    "2715",
+    "2717"
+   ],
+   "nachbarn": [
+    "683",
+    "718",
+    "6729",
+    "6750",
+    "696",
+    "701",
+    "715",
+    "706",
+    "717"
+   ]
+  },
+  "717": {
+   "name": "Valbirse",
+   "amtlich": "Valbirse",
+   "slug": "valbirse",
+   "kanton": "BE",
+   "bezirk": "Berner Jura",
+   "plz": [
+    "2735",
+    "2733"
+   ],
+   "nachbarn": [
+    "683",
+    "718",
+    "696",
+    "716",
+    "450",
+    "711"
+   ]
+  },
+  "718": {
+   "name": "Clairval",
+   "amtlich": "Clairval",
+   "slug": "clairval",
+   "kanton": "BE",
+   "bezirk": "Berner Jura",
+   "plz": [
+    "2732"
+   ],
+   "nachbarn": [
+    "696",
+    "716",
+    "450",
+    "706",
+    "713",
+    "717"
+   ]
+  },
+  "723": {
+   "name": "La Neuveville",
+   "amtlich": "La Neuveville",
+   "slug": "la-neuveville",
+   "kanton": "BE",
+   "bezirk": "Berner Jura",
+   "plz": [
+    "2520"
+   ],
+   "nachbarn": [
+    "6455",
+    "740",
+    "6456",
+    "726"
+   ]
+  },
+  "724": {
+   "name": "Nods",
+   "amtlich": "Nods",
+   "slug": "nods",
+   "kanton": "BE",
+   "bezirk": "Berner Jura",
+   "plz": [
+    "2518"
+   ],
+   "nachbarn": [
+    "431",
+    "432",
+    "433",
+    "434",
+    "6456",
+    "438",
+    "726",
+    "6487",
+    "448"
+   ]
+  },
+  "726": {
+   "name": "Plateau de Diesse",
+   "amtlich": "Plateau de Diesse",
+   "slug": "plateau-de-diesse",
+   "kanton": "BE",
+   "bezirk": "Berner Jura",
+   "plz": [
+    "2517",
+    "2516",
+    "2515"
+   ],
+   "nachbarn": [
+    "372",
+    "723",
+    "740",
+    "6456",
+    "724",
+    "438",
+    "756"
    ]
   },
   "731": {
@@ -11410,6 +12124,812 @@
     "1710"
    ]
   },
+  "2008": {
+   "name": "Châtillon",
+   "amtlich": "Châtillon (FR)",
+   "slug": "chatillon-fr",
+   "kanton": "FR",
+   "bezirk": "La Broye",
+   "plz": [
+    "1473"
+   ],
+   "nachbarn": [
+    "2055",
+    "2054",
+    "2025"
+   ]
+  },
+  "2011": {
+   "name": "Cugy",
+   "amtlich": "Cugy (FR)",
+   "slug": "cugy-fr",
+   "kanton": "FR",
+   "bezirk": "La Broye",
+   "plz": [
+    "1482",
+    "1483"
+   ],
+   "nachbarn": [
+    "2054",
+    "2056",
+    "2050",
+    "5822"
+   ]
+  },
+  "2022": {
+   "name": "Gletterens",
+   "amtlich": "Gletterens",
+   "slug": "gletterens",
+   "kanton": "FR",
+   "bezirk": "La Broye",
+   "plz": [
+    "1544"
+   ],
+   "nachbarn": [
+    "5813",
+    "2051",
+    "5817",
+    "2045"
+   ]
+  },
+  "2025": {
+   "name": "Lully",
+   "amtlich": "Lully (FR)",
+   "slug": "lully-fr",
+   "kanton": "FR",
+   "bezirk": "La Broye",
+   "plz": [
+    "1470"
+   ],
+   "nachbarn": [
+    "2055",
+    "2008",
+    "2054",
+    "2050"
+   ]
+  },
+  "2029": {
+   "name": "Montagny",
+   "amtlich": "Montagny (FR)",
+   "slug": "montagny-fr",
+   "kanton": "FR",
+   "bezirk": "La Broye",
+   "plz": [
+    "1774",
+    "1776",
+    "1775"
+   ],
+   "nachbarn": [
+    "2053",
+    "5816",
+    "2239",
+    "5822",
+    "2237",
+    "2115"
+   ]
+  },
+  "2035": {
+   "name": "Nuvilly",
+   "amtlich": "Nuvilly",
+   "slug": "nuvilly",
+   "kanton": "FR",
+   "bezirk": "La Broye",
+   "plz": [
+    "1485"
+   ],
+   "nachbarn": [
+    "2054",
+    "2050",
+    "5828",
+    "5831"
+   ]
+  },
+  "2038": {
+   "name": "Prévondavaux",
+   "amtlich": "Prévondavaux",
+   "slug": "prevondavaux",
+   "kanton": "FR",
+   "bezirk": "La Broye",
+   "plz": [
+    "1410"
+   ],
+   "nachbarn": [
+    "5675",
+    "5693",
+    "2044",
+    "5831",
+    "5690"
+   ]
+  },
+  "2041": {
+   "name": "Saint-Aubin",
+   "amtlich": "Saint-Aubin (FR)",
+   "slug": "saint-aubin-fr",
+   "kanton": "FR",
+   "bezirk": "La Broye",
+   "plz": [
+    "1566"
+   ],
+   "nachbarn": [
+    "5451",
+    "2053",
+    "2051",
+    "5821",
+    "2045",
+    "5464"
+   ]
+  },
+  "2043": {
+   "name": "Sévaz",
+   "amtlich": "Sévaz",
+   "slug": "sevaz",
+   "kanton": "FR",
+   "bezirk": "La Broye",
+   "plz": [
+    "1541"
+   ],
+   "nachbarn": [
+    "2054",
+    "2050"
+   ]
+  },
+  "2044": {
+   "name": "Surpierre",
+   "amtlich": "Surpierre",
+   "slug": "surpierre",
+   "kanton": "FR",
+   "bezirk": "La Broye",
+   "plz": [
+    "1529",
+    "1527",
+    "1528",
+    "1534"
+   ],
+   "nachbarn": [
+    "5819",
+    "5675",
+    "2038",
+    "5831"
+   ]
+  },
+  "2045": {
+   "name": "Vallon",
+   "amtlich": "Vallon",
+   "slug": "vallon",
+   "kanton": "FR",
+   "bezirk": "La Broye",
+   "plz": [
+    "1565"
+   ],
+   "nachbarn": [
+    "5816",
+    "2051",
+    "2022",
+    "5817",
+    "5821",
+    "2041"
+   ]
+  },
+  "2050": {
+   "name": "Les Montets",
+   "amtlich": "Les Montets",
+   "slug": "les-montets",
+   "kanton": "FR",
+   "bezirk": "La Broye",
+   "plz": [
+    "1484",
+    "1483"
+   ],
+   "nachbarn": [
+    "2011",
+    "2054",
+    "2056",
+    "2025",
+    "2035",
+    "2043",
+    "5831"
+   ]
+  },
+  "2051": {
+   "name": "Delley-Portalban",
+   "amtlich": "Delley-Portalban",
+   "slug": "delley-portalban",
+   "kanton": "FR",
+   "bezirk": "La Broye",
+   "plz": [
+    "1568",
+    "1567"
+   ],
+   "nachbarn": [
+    "2022",
+    "2041",
+    "2045",
+    "5464"
+   ]
+  },
+  "2053": {
+   "name": "Belmont-Broye",
+   "amtlich": "Belmont-Broye",
+   "slug": "belmont-broye",
+   "kanton": "FR",
+   "bezirk": "La Broye",
+   "plz": [
+    "1564",
+    "1773",
+    "1563"
+   ],
+   "nachbarn": [
+    "5451",
+    "5816",
+    "2239",
+    "2272",
+    "5821",
+    "2029",
+    "2041"
+   ]
+  },
+  "2054": {
+   "name": "Estavayer",
+   "amtlich": "Estavayer",
+   "slug": "estavayer",
+   "kanton": "FR",
+   "bezirk": "La Broye",
+   "plz": [
+    "1470",
+    "1475",
+    "1489",
+    "1486",
+    "1473",
+    "1541",
+    "1542"
+   ],
+   "nachbarn": [
+    "5812",
+    "5907",
+    "5813",
+    "2055",
+    "2008",
+    "2011",
+    "5912",
+    "5817",
+    "2050",
+    "2025",
+    "5693",
+    "2035",
+    "5822",
+    "2043",
+    "5828",
+    "5831"
+   ]
+  },
+  "2055": {
+   "name": "Cheyres-Châbles",
+   "amtlich": "Cheyres-Châbles",
+   "slug": "cheyres-chables",
+   "kanton": "FR",
+   "bezirk": "La Broye",
+   "plz": [
+    "1468",
+    "1474"
+   ],
+   "nachbarn": [
+    "5907",
+    "2008",
+    "5554",
+    "2054",
+    "2025",
+    "5928",
+    "5939"
+   ]
+  },
+  "2056": {
+   "name": "Fétigny-Ménières",
+   "amtlich": "Fétigny-Ménières",
+   "slug": "fetigny-menieres",
+   "kanton": "FR",
+   "bezirk": "La Broye",
+   "plz": [
+    "1533",
+    "1532"
+   ],
+   "nachbarn": [
+    "2011",
+    "2050",
+    "5822",
+    "5827",
+    "5831"
+   ]
+  },
+  "2063": {
+   "name": "Billens-Hennens",
+   "amtlich": "Billens-Hennens",
+   "slug": "billens-hennens",
+   "kanton": "FR",
+   "bezirk": "La Glâne",
+   "plz": [
+    "1681"
+   ],
+   "nachbarn": [
+    "5674",
+    "5675",
+    "5683",
+    "2096",
+    "2099"
+   ]
+  },
+  "2067": {
+   "name": "Le Châtelard",
+   "amtlich": "Le Châtelard",
+   "slug": "le-chatelard",
+   "kanton": "FR",
+   "bezirk": "La Glâne",
+   "plz": [
+    "1689"
+   ],
+   "nachbarn": [
+    "2079",
+    "2140",
+    "2086",
+    "2153",
+    "2114"
+   ]
+  },
+  "2068": {
+   "name": "Châtonnaye",
+   "amtlich": "Châtonnaye",
+   "slug": "chatonnaye",
+   "kanton": "FR",
+   "bezirk": "La Glâne",
+   "plz": [
+    "1553"
+   ],
+   "nachbarn": [
+    "2115",
+    "5827",
+    "5831",
+    "5830",
+    "2117"
+   ]
+  },
+  "2079": {
+   "name": "Grangettes",
+   "amtlich": "Grangettes",
+   "slug": "grangettes",
+   "kanton": "FR",
+   "bezirk": "La Glâne",
+   "plz": [
+    "1686"
+   ],
+   "nachbarn": [
+    "2067",
+    "2140",
+    "2086",
+    "2152",
+    "2113"
+   ]
+  },
+  "2086": {
+   "name": "Massonnens",
+   "amtlich": "Massonnens",
+   "slug": "massonnens",
+   "kanton": "FR",
+   "bezirk": "La Glâne",
+   "plz": [
+    "1692"
+   ],
+   "nachbarn": [
+    "2079",
+    "2067",
+    "2087",
+    "2117",
+    "2114",
+    "2113"
+   ]
+  },
+  "2087": {
+   "name": "Mézières",
+   "amtlich": "Mézières (FR)",
+   "slug": "mezieres-fr",
+   "kanton": "FR",
+   "bezirk": "La Glâne",
+   "plz": [
+    "1684",
+    "1680"
+   ],
+   "nachbarn": [
+    "2086",
+    "2096",
+    "2099",
+    "2117",
+    "2113"
+   ]
+  },
+  "2096": {
+   "name": "Romont",
+   "amtlich": "Romont (FR)",
+   "slug": "romont-fr",
+   "kanton": "FR",
+   "bezirk": "La Glâne",
+   "plz": [
+    "1680"
+   ],
+   "nachbarn": [
+    "2063",
+    "5671",
+    "2087",
+    "5683",
+    "2099",
+    "5831",
+    "5830",
+    "2117"
+   ]
+  },
+  "2097": {
+   "name": "Rue",
+   "amtlich": "Rue",
+   "slug": "rue",
+   "kanton": "FR",
+   "bezirk": "La Glâne",
+   "plz": [
+    "1673",
+    "1675",
+    "1608"
+   ],
+   "nachbarn": [
+    "5806",
+    "2337",
+    "5805",
+    "5799",
+    "2102",
+    "5803"
+   ]
+  },
+  "2099": {
+   "name": "Siviriez",
+   "amtlich": "Siviriez",
+   "slug": "siviriez",
+   "kanton": "FR",
+   "bezirk": "La Glâne",
+   "plz": [
+    "1678",
+    "1676",
+    "1677",
+    "1679"
+   ],
+   "nachbarn": [
+    "2063",
+    "2337",
+    "5675",
+    "2087",
+    "2096",
+    "2102",
+    "2113"
+   ]
+  },
+  "2102": {
+   "name": "Ursy",
+   "amtlich": "Ursy",
+   "slug": "ursy",
+   "kanton": "FR",
+   "bezirk": "La Glâne",
+   "plz": [
+    "1675",
+    "1670",
+    "1674"
+   ],
+   "nachbarn": [
+    "5665",
+    "2337",
+    "5675",
+    "2097",
+    "2099",
+    "5803"
+   ]
+  },
+  "2113": {
+   "name": "Vuisternens-devant-Romont",
+   "amtlich": "Vuisternens-devant-Romont",
+   "slug": "vuisternens-devant-romont",
+   "kanton": "FR",
+   "bezirk": "La Glâne",
+   "plz": [
+    "1697",
+    "1687",
+    "1685",
+    "1688",
+    "1686"
+   ],
+   "nachbarn": [
+    "2079",
+    "2338",
+    "2337",
+    "2086",
+    "2087",
+    "2099",
+    "2152"
+   ]
+  },
+  "2114": {
+   "name": "Villorsonnens",
+   "amtlich": "Villorsonnens",
+   "slug": "villorsonnens",
+   "kanton": "FR",
+   "bezirk": "La Glâne",
+   "plz": [
+    "1694"
+   ],
+   "nachbarn": [
+    "2173",
+    "2177",
+    "2236",
+    "2067",
+    "2086",
+    "2153",
+    "2117"
+   ]
+  },
+  "2115": {
+   "name": "Torny",
+   "amtlich": "Torny",
+   "slug": "torny",
+   "kanton": "FR",
+   "bezirk": "La Glâne",
+   "plz": [
+    "1748",
+    "1749"
+   ],
+   "nachbarn": [
+    "2068",
+    "2234",
+    "2029",
+    "5822",
+    "2237",
+    "5827",
+    "2117"
+   ]
+  },
+  "2117": {
+   "name": "Villaz",
+   "amtlich": "Villaz",
+   "slug": "villaz",
+   "kanton": "FR",
+   "bezirk": "La Glâne",
+   "plz": [
+    "1691",
+    "1690"
+   ],
+   "nachbarn": [
+    "2068",
+    "2177",
+    "2234",
+    "2086",
+    "2087",
+    "2096",
+    "2115",
+    "5830",
+    "2114"
+   ]
+  },
+  "2121": {
+   "name": "Haut-Intyamon",
+   "amtlich": "Haut-Intyamon",
+   "slug": "haut-intyamon",
+   "kanton": "FR",
+   "bezirk": "Greyerz",
+   "plz": [
+    "1669"
+   ],
+   "nachbarn": [
+    "2162",
+    "5892",
+    "5841",
+    "2325",
+    "2134",
+    "2135",
+    "5886",
+    "5842",
+    "2336",
+    "5891"
+   ]
+  },
+  "2122": {
+   "name": "Pont-en-Ogoz",
+   "amtlich": "Pont-en-Ogoz",
+   "slug": "pont-en-ogoz",
+   "kanton": "FR",
+   "bezirk": "Greyerz",
+   "plz": [
+    "1644",
+    "1645",
+    "1643"
+   ],
+   "nachbarn": [
+    "2236",
+    "2137",
+    "2140",
+    "2147",
+    "2153"
+   ]
+  },
+  "2123": {
+   "name": "Botterens",
+   "amtlich": "Botterens",
+   "slug": "botterens",
+   "kanton": "FR",
+   "bezirk": "Greyerz",
+   "plz": [
+    "1652"
+   ],
+   "nachbarn": [
+    "2124",
+    "2128",
+    "2129",
+    "2143",
+    "2163"
+   ]
+  },
+  "2124": {
+   "name": "Broc",
+   "amtlich": "Broc",
+   "slug": "broc",
+   "kanton": "FR",
+   "bezirk": "Greyerz",
+   "plz": [
+    "1636"
+   ],
+   "nachbarn": [
+    "2123",
+    "2125",
+    "2128",
+    "2130",
+    "2135",
+    "2143",
+    "2163"
+   ]
+  },
+  "2125": {
+   "name": "Bulle",
+   "amtlich": "Bulle",
+   "slug": "bulle",
+   "kanton": "FR",
+   "bezirk": "Greyerz",
+   "plz": [
+    "1630",
+    "1635"
+   ],
+   "nachbarn": [
+    "2124",
+    "2131",
+    "2135",
+    "2145",
+    "2143",
+    "2148",
+    "2160"
+   ]
+  },
+  "2128": {
+   "name": "Châtel-sur-Montsalvens",
+   "amtlich": "Châtel-sur-Montsalvens",
+   "slug": "chatel-sur-montsalvens",
+   "kanton": "FR",
+   "bezirk": "Greyerz",
+   "plz": [
+    "1653"
+   ],
+   "nachbarn": [
+    "2123",
+    "2124",
+    "2130",
+    "2163"
+   ]
+  },
+  "2129": {
+   "name": "Corbières",
+   "amtlich": "Corbières",
+   "slug": "corbieres",
+   "kanton": "FR",
+   "bezirk": "Greyerz",
+   "plz": [
+    "1651",
+    "1647"
+   ],
+   "nachbarn": [
+    "2123",
+    "2131",
+    "2137",
+    "2140",
+    "2163"
+   ]
+  },
+  "2130": {
+   "name": "Crésuz",
+   "amtlich": "Crésuz",
+   "slug": "cresuz",
+   "kanton": "FR",
+   "bezirk": "Greyerz",
+   "plz": [
+    "1653"
+   ],
+   "nachbarn": [
+    "2124",
+    "2128",
+    "2163"
+   ]
+  },
+  "2131": {
+   "name": "Echarlens",
+   "amtlich": "Echarlens",
+   "slug": "echarlens",
+   "kanton": "FR",
+   "bezirk": "Greyerz",
+   "plz": [
+    "1646"
+   ],
+   "nachbarn": [
+    "2125",
+    "2129",
+    "2140",
+    "2143",
+    "2148",
+    "2160"
+   ]
+  },
+  "2134": {
+   "name": "Grandvillard",
+   "amtlich": "Grandvillard",
+   "slug": "grandvillard",
+   "kanton": "FR",
+   "bezirk": "Greyerz",
+   "plz": [
+    "1666"
+   ],
+   "nachbarn": [
+    "2162",
+    "5841",
+    "2121",
+    "2163"
+   ]
+  },
+  "2135": {
+   "name": "Gruyères",
+   "amtlich": "Gruyères",
+   "slug": "gruyeres",
+   "kanton": "FR",
+   "bezirk": "Greyerz",
+   "plz": [
+    "1635",
+    "1663"
+   ],
+   "nachbarn": [
+    "2162",
+    "2124",
+    "2125",
+    "2121",
+    "2145",
+    "2336",
+    "2163",
+    "2155",
+    "2160"
+   ]
+  },
+  "2137": {
+   "name": "Hauteville",
+   "amtlich": "Hauteville",
+   "slug": "hauteville",
+   "kanton": "FR",
+   "bezirk": "Greyerz",
+   "plz": [
+    "1648"
+   ],
+   "nachbarn": [
+    "2129",
+    "2149",
+    "2140",
+    "2122",
+    "2147",
+    "2163"
+   ]
+  },
   "2138": {
    "name": "Jaun",
    "amtlich": "Jaun",
@@ -11425,6 +12945,743 @@
     "2299",
     "843",
     "2163"
+   ]
+  },
+  "2140": {
+   "name": "Marsens",
+   "amtlich": "Marsens",
+   "slug": "marsens",
+   "kanton": "FR",
+   "bezirk": "Greyerz",
+   "plz": [
+    "1633"
+   ],
+   "nachbarn": [
+    "2129",
+    "2131",
+    "2079",
+    "2137",
+    "2067",
+    "2122",
+    "2148",
+    "2153",
+    "2152"
+   ]
+  },
+  "2143": {
+   "name": "Morlon",
+   "amtlich": "Morlon",
+   "slug": "morlon",
+   "kanton": "FR",
+   "bezirk": "Greyerz",
+   "plz": [
+    "1638"
+   ],
+   "nachbarn": [
+    "2123",
+    "2124",
+    "2125",
+    "2131"
+   ]
+  },
+  "2145": {
+   "name": "Le Pâquier",
+   "amtlich": "Le Pâquier (FR)",
+   "slug": "le-paquier-fr",
+   "kanton": "FR",
+   "bezirk": "Greyerz",
+   "plz": [
+    "1661"
+   ],
+   "nachbarn": [
+    "2125",
+    "2135"
+   ]
+  },
+  "2147": {
+   "name": "Pont-la-Ville",
+   "amtlich": "Pont-la-Ville",
+   "slug": "pont-la-ville",
+   "kanton": "FR",
+   "bezirk": "Greyerz",
+   "plz": [
+    "1649"
+   ],
+   "nachbarn": [
+    "2236",
+    "2137",
+    "2149",
+    "2122",
+    "2226"
+   ]
+  },
+  "2148": {
+   "name": "Riaz",
+   "amtlich": "Riaz",
+   "slug": "riaz",
+   "kanton": "FR",
+   "bezirk": "Greyerz",
+   "plz": [
+    "1632"
+   ],
+   "nachbarn": [
+    "2125",
+    "2131",
+    "2140",
+    "2152",
+    "2155",
+    "2160"
+   ]
+  },
+  "2149": {
+   "name": "La Roche",
+   "amtlich": "La Roche",
+   "slug": "la-roche",
+   "kanton": "FR",
+   "bezirk": "Greyerz",
+   "plz": [
+    "1634"
+   ],
+   "nachbarn": [
+    "2137",
+    "2220",
+    "2300",
+    "2147",
+    "2226",
+    "2163"
+   ]
+  },
+  "2152": {
+   "name": "Sâles",
+   "amtlich": "Sâles",
+   "slug": "sales",
+   "kanton": "FR",
+   "bezirk": "Greyerz",
+   "plz": [
+    "1625",
+    "1626"
+   ],
+   "nachbarn": [
+    "2079",
+    "2338",
+    "2140",
+    "2148",
+    "2336",
+    "2155",
+    "2113"
+   ]
+  },
+  "2153": {
+   "name": "Sorens",
+   "amtlich": "Sorens",
+   "slug": "sorens",
+   "kanton": "FR",
+   "bezirk": "Greyerz",
+   "plz": [
+    "1642"
+   ],
+   "nachbarn": [
+    "2236",
+    "2067",
+    "2140",
+    "2122",
+    "2114"
+   ]
+  },
+  "2155": {
+   "name": "Vaulruz",
+   "amtlich": "Vaulruz",
+   "slug": "vaulruz",
+   "kanton": "FR",
+   "bezirk": "Greyerz",
+   "plz": [
+    "1627"
+   ],
+   "nachbarn": [
+    "2135",
+    "2148",
+    "2336",
+    "2152",
+    "2160"
+   ]
+  },
+  "2160": {
+   "name": "Vuadens",
+   "amtlich": "Vuadens",
+   "slug": "vuadens",
+   "kanton": "FR",
+   "bezirk": "Greyerz",
+   "plz": [
+    "1628"
+   ],
+   "nachbarn": [
+    "2125",
+    "2131",
+    "2135",
+    "2148",
+    "2155"
+   ]
+  },
+  "2162": {
+   "name": "Bas-Intyamon",
+   "amtlich": "Bas-Intyamon",
+   "slug": "bas-intyamon",
+   "kanton": "FR",
+   "bezirk": "Greyerz",
+   "plz": [
+    "1665",
+    "1667",
+    "1666"
+   ],
+   "nachbarn": [
+    "2134",
+    "2135",
+    "2121",
+    "2163"
+   ]
+  },
+  "2163": {
+   "name": "Val-de-Charmey",
+   "amtlich": "Val-de-Charmey",
+   "slug": "val-de-charmey",
+   "kanton": "FR",
+   "bezirk": "Greyerz",
+   "plz": [
+    "1637",
+    "1654"
+   ],
+   "nachbarn": [
+    "2162",
+    "2123",
+    "2124",
+    "5841",
+    "2128",
+    "2129",
+    "2130",
+    "2134",
+    "2135",
+    "2137",
+    "2138",
+    "2149",
+    "2299",
+    "2300",
+    "5843",
+    "843"
+   ]
+  },
+  "2173": {
+   "name": "Autigny",
+   "amtlich": "Autigny",
+   "slug": "autigny",
+   "kanton": "FR",
+   "bezirk": "La Sarine",
+   "plz": [
+    "1742"
+   ],
+   "nachbarn": [
+    "2177",
+    "2186",
+    "2236",
+    "2234",
+    "2114"
+   ]
+  },
+  "2174": {
+   "name": "Avry",
+   "amtlich": "Avry",
+   "slug": "avry",
+   "kanton": "FR",
+   "bezirk": "La Sarine",
+   "plz": [
+    "1754"
+   ],
+   "nachbarn": [
+    "2183",
+    "2234",
+    "2208",
+    "2211",
+    "2237"
+   ]
+  },
+  "2175": {
+   "name": "Belfaux",
+   "amtlich": "Belfaux",
+   "slug": "belfaux",
+   "kanton": "FR",
+   "bezirk": "La Sarine",
+   "plz": [
+    "1782"
+   ],
+   "nachbarn": [
+    "2183",
+    "2197",
+    "2239",
+    "2235",
+    "2272"
+   ]
+  },
+  "2177": {
+   "name": "Chénens",
+   "amtlich": "Chénens",
+   "slug": "chenens",
+   "kanton": "FR",
+   "bezirk": "La Sarine",
+   "plz": [
+    "1744"
+   ],
+   "nachbarn": [
+    "2173",
+    "2234",
+    "2117",
+    "2114"
+   ]
+  },
+  "2183": {
+   "name": "Corminboeuf",
+   "amtlich": "Corminboeuf",
+   "slug": "corminboeuf",
+   "kanton": "FR",
+   "bezirk": "La Sarine",
+   "plz": [
+    "1720",
+    "1753"
+   ],
+   "nachbarn": [
+    "2174",
+    "2175",
+    "2197",
+    "2239",
+    "2208",
+    "2237",
+    "2228"
+   ]
+  },
+  "2186": {
+   "name": "Cottens",
+   "amtlich": "Cottens (FR)",
+   "slug": "cottens-fr",
+   "kanton": "FR",
+   "bezirk": "La Sarine",
+   "plz": [
+    "1741"
+   ],
+   "nachbarn": [
+    "2173",
+    "2236",
+    "2233",
+    "2234",
+    "2211"
+   ]
+  },
+  "2194": {
+   "name": "Ferpicloz",
+   "amtlich": "Ferpicloz",
+   "slug": "ferpicloz",
+   "kanton": "FR",
+   "bezirk": "La Sarine",
+   "plz": [
+    "1724"
+   ],
+   "nachbarn": [
+    "2238",
+    "2220"
+   ]
+  },
+  "2196": {
+   "name": "Fribourg",
+   "amtlich": "Fribourg",
+   "slug": "fribourg",
+   "kanton": "FR",
+   "bezirk": "La Sarine",
+   "plz": [
+    "1700",
+    "1722"
+   ],
+   "nachbarn": [
+    "2293",
+    "2197",
+    "2198",
+    "2206",
+    "2216",
+    "2304",
+    "2306",
+    "2228"
+   ]
+  },
+  "2197": {
+   "name": "Givisiez",
+   "amtlich": "Givisiez",
+   "slug": "givisiez",
+   "kanton": "FR",
+   "bezirk": "La Sarine",
+   "plz": [
+    "1762"
+   ],
+   "nachbarn": [
+    "2175",
+    "2183",
+    "2196",
+    "2198",
+    "2235",
+    "2228"
+   ]
+  },
+  "2198": {
+   "name": "Granges-Paccot",
+   "amtlich": "Granges-Paccot",
+   "slug": "granges-paccot",
+   "kanton": "FR",
+   "bezirk": "La Sarine",
+   "plz": [
+    "1763"
+   ],
+   "nachbarn": [
+    "2293",
+    "2196",
+    "2197",
+    "2235"
+   ]
+  },
+  "2206": {
+   "name": "Marly",
+   "amtlich": "Marly",
+   "slug": "marly",
+   "kanton": "FR",
+   "bezirk": "La Sarine",
+   "plz": [
+    "1723"
+   ],
+   "nachbarn": [
+    "2238",
+    "2196",
+    "2233",
+    "2216",
+    "2228",
+    "2230"
+   ]
+  },
+  "2208": {
+   "name": "Matran",
+   "amtlich": "Matran",
+   "slug": "matran",
+   "kanton": "FR",
+   "bezirk": "La Sarine",
+   "plz": [
+    "1753"
+   ],
+   "nachbarn": [
+    "2174",
+    "2183",
+    "2233",
+    "2211",
+    "2228"
+   ]
+  },
+  "2211": {
+   "name": "Neyruz",
+   "amtlich": "Neyruz (FR)",
+   "slug": "neyruz-fr",
+   "kanton": "FR",
+   "bezirk": "La Sarine",
+   "plz": [
+    "1740"
+   ],
+   "nachbarn": [
+    "2174",
+    "2186",
+    "2233",
+    "2234",
+    "2208"
+   ]
+  },
+  "2216": {
+   "name": "Pierrafortscha",
+   "amtlich": "Pierrafortscha",
+   "slug": "pierrafortscha",
+   "kanton": "FR",
+   "bezirk": "La Sarine",
+   "plz": [
+    "1723"
+   ],
+   "nachbarn": [
+    "2196",
+    "2206",
+    "2304",
+    "2307",
+    "2230"
+   ]
+  },
+  "2220": {
+   "name": "Le Mouret",
+   "amtlich": "Le Mouret",
+   "slug": "le-mouret",
+   "kanton": "FR",
+   "bezirk": "La Sarine",
+   "plz": [
+    "1724"
+   ],
+   "nachbarn": [
+    "2238",
+    "2194",
+    "2149",
+    "2300",
+    "2303",
+    "2307",
+    "2226",
+    "2230"
+   ]
+  },
+  "2226": {
+   "name": "Treyvaux",
+   "amtlich": "Treyvaux",
+   "slug": "treyvaux",
+   "kanton": "FR",
+   "bezirk": "La Sarine",
+   "plz": [
+    "1733"
+   ],
+   "nachbarn": [
+    "2238",
+    "2236",
+    "2149",
+    "2220",
+    "2147"
+   ]
+  },
+  "2228": {
+   "name": "Villars-sur-Glâne",
+   "amtlich": "Villars-sur-Glâne",
+   "slug": "villars-sur-glane",
+   "kanton": "FR",
+   "bezirk": "La Sarine",
+   "plz": [
+    "1752"
+   ],
+   "nachbarn": [
+    "2183",
+    "2196",
+    "2197",
+    "2233",
+    "2206",
+    "2208"
+   ]
+  },
+  "2230": {
+   "name": "Villarsel-sur-Marly",
+   "amtlich": "Villarsel-sur-Marly",
+   "slug": "villarsel-sur-marly",
+   "kanton": "FR",
+   "bezirk": "La Sarine",
+   "plz": [
+    "1723",
+    "1724"
+   ],
+   "nachbarn": [
+    "2238",
+    "2220",
+    "2206",
+    "2216",
+    "2307"
+   ]
+  },
+  "2233": {
+   "name": "Hauterive",
+   "amtlich": "Hauterive (FR)",
+   "slug": "hauterive-fr",
+   "kanton": "FR",
+   "bezirk": "La Sarine",
+   "plz": [
+    "1725",
+    "1730"
+   ],
+   "nachbarn": [
+    "2238",
+    "2186",
+    "2236",
+    "2206",
+    "2208",
+    "2211",
+    "2228"
+   ]
+  },
+  "2234": {
+   "name": "La Brillaz",
+   "amtlich": "La Brillaz",
+   "slug": "la-brillaz",
+   "kanton": "FR",
+   "bezirk": "La Sarine",
+   "plz": [
+    "1745",
+    "1756"
+   ],
+   "nachbarn": [
+    "2173",
+    "2174",
+    "2177",
+    "2186",
+    "2211",
+    "2237",
+    "2115",
+    "2117"
+   ]
+  },
+  "2235": {
+   "name": "La Sonnaz",
+   "amtlich": "La Sonnaz",
+   "slug": "la-sonnaz",
+   "kanton": "FR",
+   "bezirk": "La Sarine",
+   "plz": [
+    "1782"
+   ],
+   "nachbarn": [
+    "2175",
+    "2254",
+    "2293",
+    "2197",
+    "2198",
+    "2272"
+   ]
+  },
+  "2236": {
+   "name": "Gibloux",
+   "amtlich": "Gibloux",
+   "slug": "gibloux",
+   "kanton": "FR",
+   "bezirk": "La Sarine",
+   "plz": [
+    "1696",
+    "1728",
+    "1726",
+    "1695",
+    "1727"
+   ],
+   "nachbarn": [
+    "2173",
+    "2238",
+    "2186",
+    "2233",
+    "2122",
+    "2147",
+    "2153",
+    "2226",
+    "2114"
+   ]
+  },
+  "2237": {
+   "name": "Prez",
+   "amtlich": "Prez",
+   "slug": "prez",
+   "kanton": "FR",
+   "bezirk": "La Sarine",
+   "plz": [
+    "1757",
+    "1746",
+    "1747"
+   ],
+   "nachbarn": [
+    "2174",
+    "2183",
+    "2239",
+    "2234",
+    "2029",
+    "2115"
+   ]
+  },
+  "2238": {
+   "name": "Bois-d'Amont",
+   "amtlich": "Bois-d'Amont",
+   "slug": "bois-d-amont",
+   "kanton": "FR",
+   "bezirk": "La Sarine",
+   "plz": [
+    "1732",
+    "1731",
+    "1724"
+   ],
+   "nachbarn": [
+    "2194",
+    "2236",
+    "2233",
+    "2220",
+    "2206",
+    "2226",
+    "2230"
+   ]
+  },
+  "2239": {
+   "name": "Grolley-Ponthaux",
+   "amtlich": "Grolley-Ponthaux",
+   "slug": "grolley-ponthaux",
+   "kanton": "FR",
+   "bezirk": "La Sarine",
+   "plz": [
+    "1772"
+   ],
+   "nachbarn": [
+    "2175",
+    "2053",
+    "2183",
+    "2272",
+    "2029",
+    "2237"
+   ]
+  },
+  "2250": {
+   "name": "Courgevaux",
+   "amtlich": "Courgevaux",
+   "slug": "courgevaux",
+   "kanton": "FR",
+   "bezirk": "See",
+   "plz": [
+    "1796"
+   ],
+   "nachbarn": [
+    "2254",
+    "5458",
+    "2261",
+    "2275",
+    "669"
+   ]
+  },
+  "2254": {
+   "name": "Courtepin",
+   "amtlich": "Courtepin",
+   "slug": "courtepin",
+   "kanton": "FR",
+   "bezirk": "See",
+   "plz": [
+    "1783",
+    "1583",
+    "1784",
+    "1791"
+   ],
+   "nachbarn": [
+    "5451",
+    "2250",
+    "2257",
+    "2293",
+    "5458",
+    "2262",
+    "2235",
+    "2272",
+    "2275"
+   ]
+  },
+  "2257": {
+   "name": "Cressier",
+   "amtlich": "Cressier (FR)",
+   "slug": "cressier-fr",
+   "kanton": "FR",
+   "bezirk": "See",
+   "plz": [
+    "1785"
+   ],
+   "nachbarn": [
+    "2254",
+    "2262",
+    "2275",
+    "669"
    ]
   },
   "2258": {
@@ -11530,6 +13787,24 @@
     "2275"
    ]
   },
+  "2272": {
+   "name": "Misery-Courtion",
+   "amtlich": "Misery-Courtion",
+   "slug": "misery-courtion",
+   "kanton": "FR",
+   "bezirk": "See",
+   "plz": [
+    "1721"
+   ],
+   "nachbarn": [
+    "5451",
+    "2175",
+    "2053",
+    "2254",
+    "2239",
+    "2235"
+   ]
+  },
   "2274": {
    "name": "Muntelier",
    "amtlich": "Muntelier",
@@ -11589,6 +13864,31 @@
     "2265",
     "2275",
     "498"
+   ]
+  },
+  "2284": {
+   "name": "Mont-Vully",
+   "amtlich": "Mont-Vully",
+   "slug": "mont-vully",
+   "kanton": "FR",
+   "bezirk": "See",
+   "plz": [
+    "1786",
+    "1787",
+    "1789",
+    "1788"
+   ],
+   "nachbarn": [
+    "5456",
+    "495",
+    "2261",
+    "496",
+    "6513",
+    "2271",
+    "2274",
+    "2275",
+    "498",
+    "5464"
    ]
   },
   "2292": {
@@ -11867,6 +14167,168 @@
     "2305",
     "2306",
     "2308"
+   ]
+  },
+  "2321": {
+   "name": "Attalens",
+   "amtlich": "Attalens",
+   "slug": "attalens",
+   "kanton": "FR",
+   "bezirk": "La Veveyse",
+   "plz": [
+    "1616",
+    "1617"
+   ],
+   "nachbarn": [
+    "2323",
+    "5882",
+    "5884",
+    "2328",
+    "5885",
+    "5805",
+    "2333"
+   ]
+  },
+  "2323": {
+   "name": "Bossonnens",
+   "amtlich": "Bossonnens",
+   "slug": "bossonnens",
+   "kanton": "FR",
+   "bezirk": "La Veveyse",
+   "plz": [
+    "1615"
+   ],
+   "nachbarn": [
+    "2321",
+    "2328",
+    "5805"
+   ]
+  },
+  "2325": {
+   "name": "Châtel-Saint-Denis",
+   "amtlich": "Châtel-Saint-Denis",
+   "slug": "chatel-saint-denis",
+   "kanton": "FR",
+   "bezirk": "La Veveyse",
+   "plz": [
+    "1618",
+    "1619"
+   ],
+   "nachbarn": [
+    "5892",
+    "5884",
+    "2121",
+    "5790",
+    "2333",
+    "2336"
+   ]
+  },
+  "2328": {
+   "name": "Granges (Veveyse)",
+   "amtlich": "Granges (Veveyse)",
+   "slug": "granges-veveyse",
+   "kanton": "FR",
+   "bezirk": "La Veveyse",
+   "plz": [
+    "1614"
+   ],
+   "nachbarn": [
+    "2321",
+    "2323",
+    "5882",
+    "5805",
+    "5607"
+   ]
+  },
+  "2333": {
+   "name": "Remaufens",
+   "amtlich": "Remaufens",
+   "slug": "remaufens",
+   "kanton": "FR",
+   "bezirk": "La Veveyse",
+   "plz": [
+    "1617"
+   ],
+   "nachbarn": [
+    "2321",
+    "2325",
+    "5884",
+    "5790",
+    "5805"
+   ]
+  },
+  "2335": {
+   "name": "Saint-Martin",
+   "amtlich": "Saint-Martin (FR)",
+   "slug": "saint-martin-fr",
+   "kanton": "FR",
+   "bezirk": "La Veveyse",
+   "plz": [
+    "1609"
+   ],
+   "nachbarn": [
+    "2338",
+    "2337",
+    "5790",
+    "5805",
+    "2336"
+   ]
+  },
+  "2336": {
+   "name": "Semsales",
+   "amtlich": "Semsales",
+   "slug": "semsales",
+   "kanton": "FR",
+   "bezirk": "La Veveyse",
+   "plz": [
+    "1623"
+   ],
+   "nachbarn": [
+    "2325",
+    "2135",
+    "2121",
+    "2338",
+    "5790",
+    "2335",
+    "2152",
+    "2155"
+   ]
+  },
+  "2337": {
+   "name": "Le Flon",
+   "amtlich": "Le Flon",
+   "slug": "le-flon",
+   "kanton": "FR",
+   "bezirk": "La Veveyse",
+   "plz": [
+    "1699"
+   ],
+   "nachbarn": [
+    "2338",
+    "5805",
+    "2097",
+    "2335",
+    "2099",
+    "2102",
+    "2113"
+   ]
+  },
+  "2338": {
+   "name": "La Verrerie",
+   "amtlich": "La Verrerie",
+   "slug": "la-verrerie",
+   "kanton": "FR",
+   "bezirk": "La Veveyse",
+   "plz": [
+    "1611",
+    "1624"
+   ],
+   "nachbarn": [
+    "2337",
+    "2335",
+    "2336",
+    "2152",
+    "2113"
    ]
   },
   "2401": {
@@ -17797,6 +20259,41 @@
     "3791"
    ]
   },
+  "3551": {
+   "name": "Brusio",
+   "amtlich": "Brusio",
+   "slug": "brusio",
+   "kanton": "GR",
+   "bezirk": "Bernina",
+   "plz": [
+    "7748",
+    "7743",
+    "7747",
+    "7744"
+   ],
+   "nachbarn": [
+    "3561"
+   ]
+  },
+  "3561": {
+   "name": "Poschiavo",
+   "amtlich": "Poschiavo",
+   "slug": "poschiavo",
+   "kanton": "GR",
+   "bezirk": "Bernina",
+   "plz": [
+    "7710",
+    "7742",
+    "7746",
+    "7741",
+    "7745",
+    "7743"
+   ],
+   "nachbarn": [
+    "3551",
+    "3784"
+   ]
+  },
   "3572": {
    "name": "Falera",
    "amtlich": "Falera",
@@ -18709,6 +21206,239 @@
     "3783",
     "3784",
     "3788"
+   ]
+  },
+  "3792": {
+   "name": "Bregaglia",
+   "amtlich": "Bregaglia",
+   "slug": "bregaglia",
+   "kanton": "GR",
+   "bezirk": "Maloja",
+   "plz": [
+    "7516",
+    "7603",
+    "7606",
+    "7602",
+    "7610",
+    "7605",
+    "7608",
+    "7604"
+   ],
+   "nachbarn": [
+    "3681",
+    "3789",
+    "3543"
+   ]
+  },
+  "3804": {
+   "name": "Buseno",
+   "amtlich": "Buseno",
+   "slug": "buseno",
+   "kanton": "GR",
+   "bezirk": "Moesa",
+   "plz": [
+    "6542"
+   ],
+   "nachbarn": [
+    "3837",
+    "3805",
+    "3834",
+    "3835",
+    "3810"
+   ]
+  },
+  "3805": {
+   "name": "Castaneda",
+   "amtlich": "Castaneda",
+   "slug": "castaneda",
+   "kanton": "GR",
+   "bezirk": "Moesa",
+   "plz": [
+    "6540"
+   ],
+   "nachbarn": [
+    "3804",
+    "3832",
+    "3834",
+    "3810"
+   ]
+  },
+  "3808": {
+   "name": "Rossa",
+   "amtlich": "Rossa",
+   "slug": "rossa",
+   "kanton": "GR",
+   "bezirk": "Moesa",
+   "plz": [
+    "6548"
+   ],
+   "nachbarn": [
+    "5281",
+    "3837",
+    "3822",
+    "5050",
+    "3823"
+   ]
+  },
+  "3810": {
+   "name": "Santa Maria in Calanca",
+   "amtlich": "Santa Maria in Calanca",
+   "slug": "santa-maria-in-calanca",
+   "kanton": "GR",
+   "bezirk": "Moesa",
+   "plz": [
+    "6541"
+   ],
+   "nachbarn": [
+    "3804",
+    "3837",
+    "3805",
+    "3832"
+   ]
+  },
+  "3821": {
+   "name": "Lostallo",
+   "amtlich": "Lostallo",
+   "slug": "lostallo",
+   "kanton": "GR",
+   "bezirk": "Moesa",
+   "plz": [
+    "6558"
+   ],
+   "nachbarn": [
+    "3837",
+    "3831",
+    "3832",
+    "3823"
+   ]
+  },
+  "3822": {
+   "name": "Mesocco",
+   "amtlich": "Mesocco",
+   "slug": "mesocco",
+   "kanton": "GR",
+   "bezirk": "Moesa",
+   "plz": [
+    "6565",
+    "6563"
+   ],
+   "nachbarn": [
+    "3714",
+    "3808",
+    "5050",
+    "3823"
+   ]
+  },
+  "3823": {
+   "name": "Soazza",
+   "amtlich": "Soazza",
+   "slug": "soazza",
+   "kanton": "GR",
+   "bezirk": "Moesa",
+   "plz": [
+    "6562"
+   ],
+   "nachbarn": [
+    "3837",
+    "3821",
+    "3822",
+    "3808"
+   ]
+  },
+  "3831": {
+   "name": "Cama",
+   "amtlich": "Cama",
+   "slug": "cama",
+   "kanton": "GR",
+   "bezirk": "Moesa",
+   "plz": [
+    "6557"
+   ],
+   "nachbarn": [
+    "3832",
+    "3821"
+   ]
+  },
+  "3832": {
+   "name": "Grono",
+   "amtlich": "Grono",
+   "slug": "grono",
+   "kanton": "GR",
+   "bezirk": "Moesa",
+   "plz": [
+    "6537",
+    "6538",
+    "6556"
+   ],
+   "nachbarn": [
+    "3837",
+    "3831",
+    "3805",
+    "3821",
+    "3834",
+    "3810"
+   ]
+  },
+  "3834": {
+   "name": "Roveredo",
+   "amtlich": "Roveredo (GR)",
+   "slug": "roveredo-gr",
+   "kanton": "GR",
+   "bezirk": "Moesa",
+   "plz": [
+    "6535",
+    "6549"
+   ],
+   "nachbarn": [
+    "5001",
+    "5002",
+    "3804",
+    "3805",
+    "3832",
+    "5010",
+    "3835"
+   ]
+  },
+  "3835": {
+   "name": "San Vittore",
+   "amtlich": "San Vittore",
+   "slug": "san-vittore",
+   "kanton": "GR",
+   "bezirk": "Moesa",
+   "plz": [
+    "6534"
+   ],
+   "nachbarn": [
+    "5002",
+    "3804",
+    "3837",
+    "5010",
+    "5287",
+    "3834"
+   ]
+  },
+  "3837": {
+   "name": "Calanca",
+   "amtlich": "Calanca",
+   "slug": "calanca",
+   "kanton": "GR",
+   "bezirk": "Moesa",
+   "plz": [
+    "6546",
+    "6545",
+    "6543",
+    "6544"
+   ],
+   "nachbarn": [
+    "5281",
+    "3804",
+    "3832",
+    "3821",
+    "5287",
+    "3808",
+    "3835",
+    "3810",
+    "3823"
    ]
   },
   "3847": {
@@ -24266,6 +26996,7193 @@
     "4701"
    ]
   },
+  "5001": {
+   "name": "Arbedo-Castione",
+   "amtlich": "Arbedo-Castione",
+   "slug": "arbedo-castione",
+   "kanton": "TI",
+   "bezirk": "Bellinzona",
+   "plz": [
+    "6517",
+    "6532"
+   ],
+   "nachbarn": [
+    "5002",
+    "5010",
+    "3834"
+   ]
+  },
+  "5002": {
+   "name": "Bellinzona",
+   "amtlich": "Bellinzona",
+   "slug": "bellinzona",
+   "kanton": "TI",
+   "bezirk": "Bellinzona",
+   "plz": [
+    "6584",
+    "6702",
+    "6523",
+    "6500",
+    "6513",
+    "6528",
+    "6503",
+    "6515",
+    "6518",
+    "6583",
+    "6582",
+    "6524",
+    "6525",
+    "6512",
+    "6514"
+   ],
+   "nachbarn": [
+    "5001",
+    "5003",
+    "5138",
+    "5009",
+    "5010",
+    "5212",
+    "5287",
+    "3834",
+    "3835",
+    "5017",
+    "5399"
+   ]
+  },
+  "5003": {
+   "name": "Cadenazzo",
+   "amtlich": "Cadenazzo",
+   "slug": "cadenazzo",
+   "kanton": "TI",
+   "bezirk": "Bellinzona",
+   "plz": [
+    "6593",
+    "6599"
+   ],
+   "nachbarn": [
+    "5002",
+    "5138",
+    "5398",
+    "5009",
+    "5113",
+    "5238",
+    "5017"
+   ]
+  },
+  "5009": {
+   "name": "Isone",
+   "amtlich": "Isone",
+   "slug": "isone",
+   "kanton": "TI",
+   "bezirk": "Bellinzona",
+   "plz": [
+    "6810"
+   ],
+   "nachbarn": [
+    "5002",
+    "5003",
+    "5226",
+    "5238",
+    "5212",
+    "5017"
+   ]
+  },
+  "5010": {
+   "name": "Lumino",
+   "amtlich": "Lumino",
+   "slug": "lumino",
+   "kanton": "TI",
+   "bezirk": "Bellinzona",
+   "plz": [
+    "6533"
+   ],
+   "nachbarn": [
+    "5001",
+    "5002",
+    "3834",
+    "3835"
+   ]
+  },
+  "5017": {
+   "name": "Sant'Antonino",
+   "amtlich": "Sant'Antonino",
+   "slug": "sant-antonino",
+   "kanton": "TI",
+   "bezirk": "Bellinzona",
+   "plz": [
+    "6592"
+   ],
+   "nachbarn": [
+    "5002",
+    "5003",
+    "5009"
+   ]
+  },
+  "5048": {
+   "name": "Acquarossa",
+   "amtlich": "Acquarossa",
+   "slug": "acquarossa",
+   "kanton": "TI",
+   "bezirk": "Blenio",
+   "plz": [
+    "6723",
+    "6722",
+    "6724",
+    "6716",
+    "6721",
+    "6715"
+   ],
+   "nachbarn": [
+    "5049",
+    "5072",
+    "5050"
+   ]
+  },
+  "5049": {
+   "name": "Blenio",
+   "amtlich": "Blenio",
+   "slug": "blenio",
+   "kanton": "TI",
+   "bezirk": "Blenio",
+   "plz": [
+    "6718",
+    "6719",
+    "6720",
+    "6717"
+   ],
+   "nachbarn": [
+    "5048",
+    "5072",
+    "3618",
+    "3983",
+    "5079",
+    "3714",
+    "5050",
+    "3603"
+   ]
+  },
+  "5050": {
+   "name": "Serravalle",
+   "amtlich": "Serravalle",
+   "slug": "serravalle",
+   "kanton": "TI",
+   "bezirk": "Blenio",
+   "plz": [
+    "6713",
+    "6714",
+    "6721"
+   ],
+   "nachbarn": [
+    "5048",
+    "5281",
+    "5049",
+    "5072",
+    "5073",
+    "3822",
+    "5077",
+    "3714",
+    "3808"
+   ]
+  },
+  "5061": {
+   "name": "Airolo",
+   "amtlich": "Airolo",
+   "slug": "airolo",
+   "kanton": "TI",
+   "bezirk": "Leventina",
+   "plz": [
+    "6780"
+   ],
+   "nachbarn": [
+    "1202",
+    "5063",
+    "1210",
+    "5323",
+    "5079",
+    "1212",
+    "3986"
+   ]
+  },
+  "5063": {
+   "name": "Bedretto",
+   "amtlich": "Bedretto",
+   "slug": "bedretto",
+   "kanton": "TI",
+   "bezirk": "Leventina",
+   "plz": [
+    "6781"
+   ],
+   "nachbarn": [
+    "5061",
+    "5310",
+    "5323",
+    "6076",
+    "1212"
+   ]
+  },
+  "5071": {
+   "name": "Dalpe",
+   "amtlich": "Dalpe",
+   "slug": "dalpe",
+   "kanton": "TI",
+   "bezirk": "Leventina",
+   "plz": [
+    "6774"
+   ],
+   "nachbarn": [
+    "5072",
+    "5323",
+    "5079"
+   ]
+  },
+  "5072": {
+   "name": "Faido",
+   "amtlich": "Faido",
+   "slug": "faido",
+   "kanton": "TI",
+   "bezirk": "Leventina",
+   "plz": [
+    "6747",
+    "6763",
+    "6748",
+    "6760",
+    "6749",
+    "6746",
+    "6764"
+   ],
+   "nachbarn": [
+    "5048",
+    "5049",
+    "5071",
+    "5073",
+    "5323",
+    "5079",
+    "5050",
+    "5399"
+   ]
+  },
+  "5073": {
+   "name": "Giornico",
+   "amtlich": "Giornico",
+   "slug": "giornico",
+   "kanton": "TI",
+   "bezirk": "Leventina",
+   "plz": [
+    "6745",
+    "6743"
+   ],
+   "nachbarn": [
+    "5072",
+    "5076",
+    "5077",
+    "5050",
+    "5399"
+   ]
+  },
+  "5076": {
+   "name": "Personico",
+   "amtlich": "Personico",
+   "slug": "personico",
+   "kanton": "TI",
+   "bezirk": "Leventina",
+   "plz": [
+    "6744"
+   ],
+   "nachbarn": [
+    "5073",
+    "5077",
+    "5287",
+    "5399"
+   ]
+  },
+  "5077": {
+   "name": "Pollegio",
+   "amtlich": "Pollegio",
+   "slug": "pollegio",
+   "kanton": "TI",
+   "bezirk": "Leventina",
+   "plz": [
+    "6742"
+   ],
+   "nachbarn": [
+    "5281",
+    "5073",
+    "5076",
+    "5287",
+    "5050"
+   ]
+  },
+  "5079": {
+   "name": "Quinto",
+   "amtlich": "Quinto",
+   "slug": "quinto",
+   "kanton": "TI",
+   "bezirk": "Leventina",
+   "plz": [
+    "6776",
+    "6777",
+    "6772",
+    "6775",
+    "6773"
+   ],
+   "nachbarn": [
+    "5061",
+    "5049",
+    "5071",
+    "5072",
+    "5323",
+    "3983",
+    "3986"
+   ]
+  },
+  "5091": {
+   "name": "Ascona",
+   "amtlich": "Ascona",
+   "slug": "ascona",
+   "kanton": "TI",
+   "bezirk": "Locarno",
+   "plz": [
+    "6612"
+   ],
+   "nachbarn": [
+    "5397",
+    "5398",
+    "5113",
+    "5115",
+    "5125"
+   ]
+  },
+  "5096": {
+   "name": "Brione sopra Minusio",
+   "amtlich": "Brione sopra Minusio",
+   "slug": "brione-sopra-minusio",
+   "kanton": "TI",
+   "bezirk": "Locarno",
+   "plz": [
+    "6645"
+   ],
+   "nachbarn": [
+    "5324",
+    "5117",
+    "5118",
+    "5131"
+   ]
+  },
+  "5097": {
+   "name": "Brissago",
+   "amtlich": "Brissago",
+   "slug": "brissago",
+   "kanton": "TI",
+   "bezirk": "Locarno",
+   "plz": [
+    "6614"
+   ],
+   "nachbarn": [
+    "5397",
+    "5125"
+   ]
+  },
+  "5108": {
+   "name": "Gordola",
+   "amtlich": "Gordola",
+   "slug": "gordola",
+   "kanton": "TI",
+   "bezirk": "Locarno",
+   "plz": [
+    "6596"
+   ],
+   "nachbarn": [
+    "5138",
+    "5112",
+    "5113",
+    "5117",
+    "5131",
+    "5399"
+   ]
+  },
+  "5112": {
+   "name": "Lavertezzo",
+   "amtlich": "Lavertezzo",
+   "slug": "lavertezzo",
+   "kanton": "TI",
+   "bezirk": "Locarno",
+   "plz": [
+    "6595"
+   ],
+   "nachbarn": [
+    "5138",
+    "5108",
+    "5113"
+   ]
+  },
+  "5113": {
+   "name": "Locarno",
+   "amtlich": "Locarno",
+   "slug": "locarno",
+   "kanton": "TI",
+   "bezirk": "Locarno",
+   "plz": [
+    "6596",
+    "6600",
+    "6605",
+    "6595"
+   ],
+   "nachbarn": [
+    "5091",
+    "5324",
+    "5003",
+    "5138",
+    "5398",
+    "5108",
+    "5112",
+    "5115",
+    "5118",
+    "5120",
+    "5121",
+    "5131",
+    "5396"
+   ]
+  },
+  "5115": {
+   "name": "Losone",
+   "amtlich": "Losone",
+   "slug": "losone",
+   "kanton": "TI",
+   "bezirk": "Locarno",
+   "plz": [
+    "6616",
+    "6618"
+   ],
+   "nachbarn": [
+    "5091",
+    "5397",
+    "5113",
+    "5396"
+   ]
+  },
+  "5117": {
+   "name": "Mergoscia",
+   "amtlich": "Mergoscia",
+   "slug": "mergoscia",
+   "kanton": "TI",
+   "bezirk": "Locarno",
+   "plz": [
+    "6647"
+   ],
+   "nachbarn": [
+    "5324",
+    "5096",
+    "5108",
+    "5131",
+    "5399"
+   ]
+  },
+  "5118": {
+   "name": "Minusio",
+   "amtlich": "Minusio",
+   "slug": "minusio",
+   "kanton": "TI",
+   "bezirk": "Locarno",
+   "plz": [
+    "6648",
+    "6645"
+   ],
+   "nachbarn": [
+    "5324",
+    "5096",
+    "5398",
+    "5113",
+    "5120",
+    "5121",
+    "5131"
+   ]
+  },
+  "5120": {
+   "name": "Muralto",
+   "amtlich": "Muralto",
+   "slug": "muralto",
+   "kanton": "TI",
+   "bezirk": "Locarno",
+   "plz": [
+    "6600"
+   ],
+   "nachbarn": [
+    "5113",
+    "5118",
+    "5121"
+   ]
+  },
+  "5121": {
+   "name": "Orselina",
+   "amtlich": "Orselina",
+   "slug": "orselina",
+   "kanton": "TI",
+   "bezirk": "Locarno",
+   "plz": [
+    "6644"
+   ],
+   "nachbarn": [
+    "5113",
+    "5118",
+    "5120"
+   ]
+  },
+  "5125": {
+   "name": "Ronco sopra Ascona",
+   "amtlich": "Ronco sopra Ascona",
+   "slug": "ronco-sopra-ascona",
+   "kanton": "TI",
+   "bezirk": "Locarno",
+   "plz": [
+    "6622",
+    "6613"
+   ],
+   "nachbarn": [
+    "5091",
+    "5097",
+    "5398"
+   ]
+  },
+  "5131": {
+   "name": "Tenero-Contra",
+   "amtlich": "Tenero-Contra",
+   "slug": "tenero-contra",
+   "kanton": "TI",
+   "bezirk": "Locarno",
+   "plz": [
+    "6598",
+    "6646"
+   ],
+   "nachbarn": [
+    "5096",
+    "5398",
+    "5108",
+    "5113",
+    "5117",
+    "5118"
+   ]
+  },
+  "5136": {
+   "name": "Onsernone",
+   "amtlich": "Onsernone",
+   "slug": "onsernone",
+   "kanton": "TI",
+   "bezirk": "Locarno",
+   "plz": [
+    "6661"
+   ],
+   "nachbarn": [
+    "5307",
+    "5397",
+    "5317",
+    "5396"
+   ]
+  },
+  "5138": {
+   "name": "Cugnasco-Gerra",
+   "amtlich": "Cugnasco-Gerra",
+   "slug": "cugnasco-gerra",
+   "kanton": "TI",
+   "bezirk": "Locarno",
+   "plz": [
+    "6516",
+    "6597"
+   ],
+   "nachbarn": [
+    "5002",
+    "5003",
+    "5108",
+    "5112",
+    "5113",
+    "5399"
+   ]
+  },
+  "5141": {
+   "name": "Agno",
+   "amtlich": "Agno",
+   "slug": "agno",
+   "kanton": "TI",
+   "bezirk": "Lugano",
+   "plz": [
+    "6982",
+    "6990"
+   ],
+   "nachbarn": [
+    "5151",
+    "5236",
+    "5193",
+    "5205",
+    "5206",
+    "5230"
+   ]
+  },
+  "5143": {
+   "name": "Aranno",
+   "amtlich": "Aranno",
+   "slug": "aranno",
+   "kanton": "TI",
+   "bezirk": "Lugano",
+   "plz": [
+    "6994"
+   ],
+   "nachbarn": [
+    "5237",
+    "5151",
+    "5161",
+    "5395"
+   ]
+  },
+  "5144": {
+   "name": "Arogno",
+   "amtlich": "Arogno",
+   "slug": "arogno",
+   "kanton": "TI",
+   "bezirk": "Lugano",
+   "plz": [
+    "6822"
+   ],
+   "nachbarn": [
+    "5154",
+    "7301",
+    "5192",
+    "5240"
+   ]
+  },
+  "5148": {
+   "name": "Bedano",
+   "amtlich": "Bedano",
+   "slug": "bedano",
+   "kanton": "TI",
+   "bezirk": "Lugano",
+   "plz": [
+    "6930"
+   ],
+   "nachbarn": [
+    "5237",
+    "5187",
+    "5189",
+    "5227"
+   ]
+  },
+  "5151": {
+   "name": "Bioggio",
+   "amtlich": "Bioggio",
+   "slug": "bioggio",
+   "kanton": "TI",
+   "bezirk": "Lugano",
+   "plz": [
+    "6934",
+    "6935",
+    "6992",
+    "6993"
+   ],
+   "nachbarn": [
+    "5141",
+    "5237",
+    "5143",
+    "5161",
+    "5395",
+    "5192",
+    "5194",
+    "5205",
+    "5230",
+    "5231"
+   ]
+  },
+  "5154": {
+   "name": "Bissone",
+   "amtlich": "Bissone",
+   "slug": "bissone",
+   "kanton": "TI",
+   "bezirk": "Lugano",
+   "plz": [
+    "6816"
+   ],
+   "nachbarn": [
+    "5144",
+    "5160",
+    "7301",
+    "5198",
+    "5263",
+    "5240"
+   ]
+  },
+  "5160": {
+   "name": "Brusino Arsizio",
+   "amtlich": "Brusino Arsizio",
+   "slug": "brusino-arsizio",
+   "kanton": "TI",
+   "bezirk": "Lugano",
+   "plz": [
+    "6827",
+    "6867"
+   ],
+   "nachbarn": [
+    "5154",
+    "5198",
+    "5254",
+    "5203",
+    "5263",
+    "5233"
+   ]
+  },
+  "5161": {
+   "name": "Cademario",
+   "amtlich": "Cademario",
+   "slug": "cademario",
+   "kanton": "TI",
+   "bezirk": "Lugano",
+   "plz": [
+    "6936"
+   ],
+   "nachbarn": [
+    "5237",
+    "5143",
+    "5151"
+   ]
+  },
+  "5162": {
+   "name": "Cadempino",
+   "amtlich": "Cadempino",
+   "slug": "cadempino",
+   "kanton": "TI",
+   "bezirk": "Lugano",
+   "plz": [
+    "6814"
+   ],
+   "nachbarn": [
+    "5180",
+    "5189",
+    "5194",
+    "5231"
+   ]
+  },
+  "5167": {
+   "name": "Canobbio",
+   "amtlich": "Canobbio",
+   "slug": "canobbio",
+   "kanton": "TI",
+   "bezirk": "Lugano",
+   "plz": [
+    "6952"
+   ],
+   "nachbarn": [
+    "5226",
+    "5176",
+    "5192",
+    "5214"
+   ]
+  },
+  "5171": {
+   "name": "Caslano",
+   "amtlich": "Caslano",
+   "slug": "caslano",
+   "kanton": "TI",
+   "bezirk": "Lugano",
+   "plz": [
+    "6987"
+   ],
+   "nachbarn": [
+    "5236",
+    "5192",
+    "5193",
+    "5216",
+    "5239"
+   ]
+  },
+  "5176": {
+   "name": "Comano",
+   "amtlich": "Comano",
+   "slug": "comano",
+   "kanton": "TI",
+   "bezirk": "Lugano",
+   "plz": [
+    "6949"
+   ],
+   "nachbarn": [
+    "5167",
+    "5226",
+    "5180",
+    "5208",
+    "5214"
+   ]
+  },
+  "5180": {
+   "name": "Cureglia",
+   "amtlich": "Cureglia",
+   "slug": "cureglia",
+   "kanton": "TI",
+   "bezirk": "Lugano",
+   "plz": [
+    "6944"
+   ],
+   "nachbarn": [
+    "5162",
+    "5176",
+    "5189",
+    "5208",
+    "5214",
+    "5231"
+   ]
+  },
+  "5186": {
+   "name": "Grancia",
+   "amtlich": "Grancia",
+   "slug": "grancia",
+   "kanton": "TI",
+   "bezirk": "Lugano",
+   "plz": [
+    "6916"
+   ],
+   "nachbarn": [
+    "5236",
+    "5192"
+   ]
+  },
+  "5187": {
+   "name": "Gravesano",
+   "amtlich": "Gravesano",
+   "slug": "gravesano",
+   "kanton": "TI",
+   "bezirk": "Lugano",
+   "plz": [
+    "6929"
+   ],
+   "nachbarn": [
+    "5237",
+    "5148",
+    "5189",
+    "5194"
+   ]
+  },
+  "5189": {
+   "name": "Lamone",
+   "amtlich": "Lamone",
+   "slug": "lamone",
+   "kanton": "TI",
+   "bezirk": "Lugano",
+   "plz": [
+    "6814"
+   ],
+   "nachbarn": [
+    "5148",
+    "5162",
+    "5180",
+    "5187",
+    "5194",
+    "5208",
+    "5227"
+   ]
+  },
+  "5192": {
+   "name": "Lugano",
+   "amtlich": "Lugano",
+   "slug": "lugano",
+   "kanton": "TI",
+   "bezirk": "Lugano",
+   "plz": [
+    "6823",
+    "6968",
+    "6959",
+    "6979",
+    "6965",
+    "6951",
+    "6976",
+    "6900",
+    "6966",
+    "6963",
+    "6978",
+    "6962",
+    "6932",
+    "6918",
+    "6914",
+    "6913",
+    "6964",
+    "6917",
+    "6912",
+    "6977",
+    "6974",
+    "6915",
+    "6967"
+   ],
+   "nachbarn": [
+    "5144",
+    "5151",
+    "7301",
+    "5167",
+    "5226",
+    "5171",
+    "5236",
+    "5186",
+    "5196",
+    "5198",
+    "5203",
+    "5205",
+    "5210",
+    "5212",
+    "5214",
+    "5221",
+    "5225",
+    "5231",
+    "5233"
+   ]
+  },
+  "5193": {
+   "name": "Magliaso",
+   "amtlich": "Magliaso",
+   "slug": "magliaso",
+   "kanton": "TI",
+   "bezirk": "Lugano",
+   "plz": [
+    "6983"
+   ],
+   "nachbarn": [
+    "5141",
+    "5171",
+    "5236",
+    "5206",
+    "5216"
+   ]
+  },
+  "5194": {
+   "name": "Manno",
+   "amtlich": "Manno",
+   "slug": "manno",
+   "kanton": "TI",
+   "bezirk": "Lugano",
+   "plz": [
+    "6928"
+   ],
+   "nachbarn": [
+    "5237",
+    "5151",
+    "5162",
+    "5187",
+    "5189",
+    "5231"
+   ]
+  },
+  "5196": {
+   "name": "Massagno",
+   "amtlich": "Massagno",
+   "slug": "massagno",
+   "kanton": "TI",
+   "bezirk": "Lugano",
+   "plz": [
+    "6900"
+   ],
+   "nachbarn": [
+    "5192",
+    "5221"
+   ]
+  },
+  "5198": {
+   "name": "Melide",
+   "amtlich": "Melide",
+   "slug": "melide",
+   "kanton": "TI",
+   "bezirk": "Lugano",
+   "plz": [
+    "6815"
+   ],
+   "nachbarn": [
+    "5154",
+    "5160",
+    "7301",
+    "5192",
+    "5233"
+   ]
+  },
+  "5199": {
+   "name": "Mezzovico-Vira",
+   "amtlich": "Mezzovico-Vira",
+   "slug": "mezzovico-vira",
+   "kanton": "TI",
+   "bezirk": "Lugano",
+   "plz": [
+    "6805"
+   ],
+   "nachbarn": [
+    "5237",
+    "5226",
+    "5398",
+    "5238",
+    "5227"
+   ]
+  },
+  "5203": {
+   "name": "Morcote",
+   "amtlich": "Morcote",
+   "slug": "morcote",
+   "kanton": "TI",
+   "bezirk": "Lugano",
+   "plz": [
+    "6922"
+   ],
+   "nachbarn": [
+    "5160",
+    "5192",
+    "5233"
+   ]
+  },
+  "5205": {
+   "name": "Muzzano",
+   "amtlich": "Muzzano",
+   "slug": "muzzano",
+   "kanton": "TI",
+   "bezirk": "Lugano",
+   "plz": [
+    "6933"
+   ],
+   "nachbarn": [
+    "5141",
+    "5151",
+    "5236",
+    "5192",
+    "5225"
+   ]
+  },
+  "5206": {
+   "name": "Neggio",
+   "amtlich": "Neggio",
+   "slug": "neggio",
+   "kanton": "TI",
+   "bezirk": "Lugano",
+   "plz": [
+    "6991"
+   ],
+   "nachbarn": [
+    "5141",
+    "5395",
+    "5193",
+    "5216",
+    "5230"
+   ]
+  },
+  "5208": {
+   "name": "Origlio",
+   "amtlich": "Origlio",
+   "slug": "origlio",
+   "kanton": "TI",
+   "bezirk": "Lugano",
+   "plz": [
+    "6945"
+   ],
+   "nachbarn": [
+    "5226",
+    "5176",
+    "5180",
+    "5189",
+    "5212",
+    "5227"
+   ]
+  },
+  "5210": {
+   "name": "Paradiso",
+   "amtlich": "Paradiso",
+   "slug": "paradiso",
+   "kanton": "TI",
+   "bezirk": "Lugano",
+   "plz": [
+    "6900"
+   ],
+   "nachbarn": [
+    "5192"
+   ]
+  },
+  "5212": {
+   "name": "Ponte Capriasca",
+   "amtlich": "Ponte Capriasca",
+   "slug": "ponte-capriasca",
+   "kanton": "TI",
+   "bezirk": "Lugano",
+   "plz": [
+    "6946"
+   ],
+   "nachbarn": [
+    "5002",
+    "5226",
+    "5009",
+    "5192",
+    "5238",
+    "5208",
+    "5227"
+   ]
+  },
+  "5214": {
+   "name": "Porza",
+   "amtlich": "Porza",
+   "slug": "porza",
+   "kanton": "TI",
+   "bezirk": "Lugano",
+   "plz": [
+    "6948"
+   ],
+   "nachbarn": [
+    "5167",
+    "5176",
+    "5180",
+    "5192",
+    "5221",
+    "5231"
+   ]
+  },
+  "5216": {
+   "name": "Pura",
+   "amtlich": "Pura",
+   "slug": "pura",
+   "kanton": "TI",
+   "bezirk": "Lugano",
+   "plz": [
+    "6984"
+   ],
+   "nachbarn": [
+    "5171",
+    "5395",
+    "5193",
+    "5206",
+    "5239"
+   ]
+  },
+  "5221": {
+   "name": "Savosa",
+   "amtlich": "Savosa",
+   "slug": "savosa",
+   "kanton": "TI",
+   "bezirk": "Lugano",
+   "plz": [
+    "6942"
+   ],
+   "nachbarn": [
+    "5192",
+    "5196",
+    "5214",
+    "5231"
+   ]
+  },
+  "5225": {
+   "name": "Sorengo",
+   "amtlich": "Sorengo",
+   "slug": "sorengo",
+   "kanton": "TI",
+   "bezirk": "Lugano",
+   "plz": [
+    "6924"
+   ],
+   "nachbarn": [
+    "5236",
+    "5192",
+    "5205"
+   ]
+  },
+  "5226": {
+   "name": "Capriasca",
+   "amtlich": "Capriasca",
+   "slug": "capriasca",
+   "kanton": "TI",
+   "bezirk": "Lugano",
+   "plz": [
+    "6960",
+    "6958",
+    "6954",
+    "6947",
+    "6953",
+    "6950",
+    "6957",
+    "6956",
+    "6955"
+   ],
+   "nachbarn": [
+    "5167",
+    "5176",
+    "5009",
+    "5192",
+    "5199",
+    "5238",
+    "5208",
+    "5212"
+   ]
+  },
+  "5227": {
+   "name": "Torricella-Taverne",
+   "amtlich": "Torricella-Taverne",
+   "slug": "torricella-taverne",
+   "kanton": "TI",
+   "bezirk": "Lugano",
+   "plz": [
+    "6808",
+    "6807"
+   ],
+   "nachbarn": [
+    "5237",
+    "5148",
+    "5189",
+    "5199",
+    "5238",
+    "5208",
+    "5212"
+   ]
+  },
+  "5230": {
+   "name": "Vernate",
+   "amtlich": "Vernate",
+   "slug": "vernate",
+   "kanton": "TI",
+   "bezirk": "Lugano",
+   "plz": [
+    "6992"
+   ],
+   "nachbarn": [
+    "5141",
+    "5151",
+    "5395",
+    "5206"
+   ]
+  },
+  "5231": {
+   "name": "Vezia",
+   "amtlich": "Vezia",
+   "slug": "vezia",
+   "kanton": "TI",
+   "bezirk": "Lugano",
+   "plz": [
+    "6943"
+   ],
+   "nachbarn": [
+    "5151",
+    "5162",
+    "5180",
+    "5192",
+    "5194",
+    "5214",
+    "5221"
+   ]
+  },
+  "5233": {
+   "name": "Vico Morcote",
+   "amtlich": "Vico Morcote",
+   "slug": "vico-morcote",
+   "kanton": "TI",
+   "bezirk": "Lugano",
+   "plz": [
+    "6921"
+   ],
+   "nachbarn": [
+    "5160",
+    "5192",
+    "5198",
+    "5203"
+   ]
+  },
+  "5236": {
+   "name": "Collina d'Oro",
+   "amtlich": "Collina d'Oro",
+   "slug": "collina-d-oro",
+   "kanton": "TI",
+   "bezirk": "Lugano",
+   "plz": [
+    "6926",
+    "6925",
+    "6927",
+    "6919"
+   ],
+   "nachbarn": [
+    "5141",
+    "5171",
+    "5186",
+    "5192",
+    "5193",
+    "5205",
+    "5225"
+   ]
+  },
+  "5237": {
+   "name": "Alto Malcantone",
+   "amtlich": "Alto Malcantone",
+   "slug": "alto-malcantone",
+   "kanton": "TI",
+   "bezirk": "Lugano",
+   "plz": [
+    "6939",
+    "6937",
+    "6938"
+   ],
+   "nachbarn": [
+    "5143",
+    "5148",
+    "5151",
+    "5161",
+    "5398",
+    "5187",
+    "5395",
+    "5194",
+    "5199",
+    "5227"
+   ]
+  },
+  "5238": {
+   "name": "Monteceneri",
+   "amtlich": "Monteceneri",
+   "slug": "monteceneri",
+   "kanton": "TI",
+   "bezirk": "Lugano",
+   "plz": [
+    "6802",
+    "6806",
+    "6809",
+    "6803",
+    "6804"
+   ],
+   "nachbarn": [
+    "5003",
+    "5226",
+    "5398",
+    "5009",
+    "5199",
+    "5212",
+    "5227"
+   ]
+  },
+  "5239": {
+   "name": "Tresa",
+   "amtlich": "Tresa",
+   "slug": "tresa",
+   "kanton": "TI",
+   "bezirk": "Lugano",
+   "plz": [
+    "6997",
+    "6998",
+    "6980",
+    "6989",
+    "6995",
+    "6988"
+   ],
+   "nachbarn": [
+    "5171",
+    "5395",
+    "5216"
+   ]
+  },
+  "5240": {
+   "name": "Val Mara",
+   "amtlich": "Val Mara",
+   "slug": "val-mara",
+   "kanton": "TI",
+   "bezirk": "Lugano",
+   "plz": [
+    "6821",
+    "6818",
+    "6817"
+   ],
+   "nachbarn": [
+    "5144",
+    "5154",
+    "5249",
+    "5254",
+    "5263"
+   ]
+  },
+  "5242": {
+   "name": "Balerna",
+   "amtlich": "Balerna",
+   "slug": "balerna",
+   "kanton": "TI",
+   "bezirk": "Mendrisio",
+   "plz": [
+    "6828"
+   ],
+   "nachbarn": [
+    "5249",
+    "5250",
+    "5251",
+    "5257",
+    "5260"
+   ]
+  },
+  "5249": {
+   "name": "Castel San Pietro",
+   "amtlich": "Castel San Pietro",
+   "slug": "castel-san-pietro",
+   "kanton": "TI",
+   "bezirk": "Mendrisio",
+   "plz": [
+    "6874",
+    "6875",
+    "6873"
+   ],
+   "nachbarn": [
+    "5242",
+    "5269",
+    "5251",
+    "5254",
+    "5257",
+    "5240"
+   ]
+  },
+  "5250": {
+   "name": "Chiasso",
+   "amtlich": "Chiasso",
+   "slug": "chiasso",
+   "kanton": "TI",
+   "bezirk": "Mendrisio",
+   "plz": [
+    "6832",
+    "6830"
+   ],
+   "nachbarn": [
+    "5242",
+    "5257",
+    "5260",
+    "5268"
+   ]
+  },
+  "5251": {
+   "name": "Coldrerio",
+   "amtlich": "Coldrerio",
+   "slug": "coldrerio",
+   "kanton": "TI",
+   "bezirk": "Mendrisio",
+   "plz": [
+    "6877"
+   ],
+   "nachbarn": [
+    "5242",
+    "5249",
+    "5254",
+    "5260"
+   ]
+  },
+  "5254": {
+   "name": "Mendrisio",
+   "amtlich": "Mendrisio",
+   "slug": "mendrisio",
+   "kanton": "TI",
+   "bezirk": "Mendrisio",
+   "plz": [
+    "6872",
+    "6866",
+    "6850",
+    "6864",
+    "6862",
+    "6825",
+    "6852",
+    "6865",
+    "6853",
+    "6863"
+   ],
+   "nachbarn": [
+    "5160",
+    "5249",
+    "5251",
+    "5260",
+    "5263",
+    "5266",
+    "5240"
+   ]
+  },
+  "5257": {
+   "name": "Morbio Inferiore",
+   "amtlich": "Morbio Inferiore",
+   "slug": "morbio-inferiore",
+   "kanton": "TI",
+   "bezirk": "Mendrisio",
+   "plz": [
+    "6834"
+   ],
+   "nachbarn": [
+    "5242",
+    "5269",
+    "5249",
+    "5250",
+    "5268"
+   ]
+  },
+  "5260": {
+   "name": "Novazzano",
+   "amtlich": "Novazzano",
+   "slug": "novazzano",
+   "kanton": "TI",
+   "bezirk": "Mendrisio",
+   "plz": [
+    "6883"
+   ],
+   "nachbarn": [
+    "5242",
+    "5250",
+    "5251",
+    "5254"
+   ]
+  },
+  "5263": {
+   "name": "Riva San Vitale",
+   "amtlich": "Riva San Vitale",
+   "slug": "riva-san-vitale",
+   "kanton": "TI",
+   "bezirk": "Mendrisio",
+   "plz": [
+    "6826"
+   ],
+   "nachbarn": [
+    "5154",
+    "5160",
+    "5254",
+    "5240"
+   ]
+  },
+  "5266": {
+   "name": "Stabio",
+   "amtlich": "Stabio",
+   "slug": "stabio",
+   "kanton": "TI",
+   "bezirk": "Mendrisio",
+   "plz": [
+    "6855",
+    "6854"
+   ],
+   "nachbarn": [
+    "5254"
+   ]
+  },
+  "5268": {
+   "name": "Vacallo",
+   "amtlich": "Vacallo",
+   "slug": "vacallo",
+   "kanton": "TI",
+   "bezirk": "Mendrisio",
+   "plz": [
+    "6833"
+   ],
+   "nachbarn": [
+    "5269",
+    "5250",
+    "5257"
+   ]
+  },
+  "5269": {
+   "name": "Breggia",
+   "amtlich": "Breggia",
+   "slug": "breggia",
+   "kanton": "TI",
+   "bezirk": "Mendrisio",
+   "plz": [
+    "6838",
+    "6837",
+    "6835",
+    "6839"
+   ],
+   "nachbarn": [
+    "5249",
+    "5257",
+    "5268"
+   ]
+  },
+  "5281": {
+   "name": "Biasca",
+   "amtlich": "Biasca",
+   "slug": "biasca",
+   "kanton": "TI",
+   "bezirk": "Riviera",
+   "plz": [
+    "6710"
+   ],
+   "nachbarn": [
+    "3837",
+    "5077",
+    "5287",
+    "3808",
+    "5050"
+   ]
+  },
+  "5287": {
+   "name": "Riviera",
+   "amtlich": "Riviera",
+   "slug": "riviera",
+   "kanton": "TI",
+   "bezirk": "Riviera",
+   "plz": [
+    "6526",
+    "6705",
+    "6707",
+    "6703",
+    "6527"
+   ],
+   "nachbarn": [
+    "5002",
+    "5281",
+    "3837",
+    "5076",
+    "5077",
+    "3835",
+    "5399"
+   ]
+  },
+  "5304": {
+   "name": "Bosco/Gurin",
+   "amtlich": "Bosco/Gurin",
+   "slug": "bosco-gurin",
+   "kanton": "TI",
+   "bezirk": "Vallemaggia",
+   "plz": [
+    "6685"
+   ],
+   "nachbarn": [
+    "5307",
+    "5309",
+    "5310"
+   ]
+  },
+  "5307": {
+   "name": "Campo (Vallemaggia)",
+   "amtlich": "Campo (Vallemaggia)",
+   "slug": "campo-vallemaggia",
+   "kanton": "TI",
+   "bezirk": "Vallemaggia",
+   "plz": [
+    "6684",
+    "6683"
+   ],
+   "nachbarn": [
+    "5304",
+    "5309",
+    "5310",
+    "5317",
+    "5136"
+   ]
+  },
+  "5309": {
+   "name": "Cerentino",
+   "amtlich": "Cerentino",
+   "slug": "cerentino",
+   "kanton": "TI",
+   "bezirk": "Vallemaggia",
+   "plz": [
+    "6683"
+   ],
+   "nachbarn": [
+    "5304",
+    "5307",
+    "5310",
+    "5315"
+   ]
+  },
+  "5310": {
+   "name": "Cevio",
+   "amtlich": "Cevio",
+   "slug": "cevio",
+   "kanton": "TI",
+   "bezirk": "Vallemaggia",
+   "plz": [
+    "6690",
+    "6676",
+    "6675"
+   ],
+   "nachbarn": [
+    "5063",
+    "5304",
+    "5307",
+    "5309",
+    "5323",
+    "5315",
+    "5317"
+   ]
+  },
+  "5315": {
+   "name": "Linescio",
+   "amtlich": "Linescio",
+   "slug": "linescio",
+   "kanton": "TI",
+   "bezirk": "Vallemaggia",
+   "plz": [
+    "6682"
+   ],
+   "nachbarn": [
+    "5309",
+    "5310"
+   ]
+  },
+  "5317": {
+   "name": "Maggia",
+   "amtlich": "Maggia",
+   "slug": "maggia",
+   "kanton": "TI",
+   "bezirk": "Vallemaggia",
+   "plz": [
+    "6674",
+    "6673",
+    "6678",
+    "6677"
+   ],
+   "nachbarn": [
+    "5324",
+    "5307",
+    "5310",
+    "5136",
+    "5396",
+    "5399"
+   ]
+  },
+  "5323": {
+   "name": "Lavizzara",
+   "amtlich": "Lavizzara",
+   "slug": "lavizzara",
+   "kanton": "TI",
+   "bezirk": "Vallemaggia",
+   "plz": [
+    "6696",
+    "6695",
+    "6694",
+    "6692",
+    "6693"
+   ],
+   "nachbarn": [
+    "5061",
+    "5063",
+    "5310",
+    "5071",
+    "5072",
+    "5079",
+    "5399"
+   ]
+  },
+  "5324": {
+   "name": "Avegno Gordevio",
+   "amtlich": "Avegno Gordevio",
+   "slug": "avegno-gordevio",
+   "kanton": "TI",
+   "bezirk": "Vallemaggia",
+   "plz": [
+    "6672",
+    "6670"
+   ],
+   "nachbarn": [
+    "5096",
+    "5113",
+    "5317",
+    "5117",
+    "5118",
+    "5396",
+    "5399"
+   ]
+  },
+  "5395": {
+   "name": "Lema",
+   "amtlich": "Lema",
+   "slug": "lema",
+   "kanton": "TI",
+   "bezirk": "Lugano",
+   "plz": [
+    "6986",
+    "6999",
+    "6981"
+   ],
+   "nachbarn": [
+    "5237",
+    "5143",
+    "5151",
+    "5206",
+    "5216",
+    "5239",
+    "5230"
+   ]
+  },
+  "5396": {
+   "name": "Terre di Pedemonte",
+   "amtlich": "Terre di Pedemonte",
+   "slug": "terre-di-pedemonte",
+   "kanton": "TI",
+   "bezirk": "Locarno",
+   "plz": [
+    "6654",
+    "6652",
+    "6653"
+   ],
+   "nachbarn": [
+    "5324",
+    "5397",
+    "5113",
+    "5115",
+    "5317",
+    "5136"
+   ]
+  },
+  "5397": {
+   "name": "Centovalli",
+   "amtlich": "Centovalli",
+   "slug": "centovalli",
+   "kanton": "TI",
+   "bezirk": "Locarno",
+   "plz": [
+    "6655",
+    "6658",
+    "6657",
+    "6659",
+    "6656"
+   ],
+   "nachbarn": [
+    "5091",
+    "5097",
+    "5115",
+    "5136",
+    "5396"
+   ]
+  },
+  "5398": {
+   "name": "Gambarogno",
+   "amtlich": "Gambarogno",
+   "slug": "gambarogno",
+   "kanton": "TI",
+   "bezirk": "Locarno",
+   "plz": [
+    "6574",
+    "6571",
+    "6577",
+    "6576",
+    "6579",
+    "6575",
+    "6578",
+    "6572",
+    "6573",
+    "6594"
+   ],
+   "nachbarn": [
+    "5237",
+    "5091",
+    "5003",
+    "5113",
+    "5199",
+    "5118",
+    "5238",
+    "5125",
+    "5131"
+   ]
+  },
+  "5399": {
+   "name": "Verzasca",
+   "amtlich": "Verzasca",
+   "slug": "verzasca",
+   "kanton": "TI",
+   "bezirk": "Locarno",
+   "plz": [
+    "6633",
+    "6634",
+    "6637",
+    "6632",
+    "6636",
+    "6635",
+    "6631"
+   ],
+   "nachbarn": [
+    "5324",
+    "5002",
+    "5138",
+    "5072",
+    "5073",
+    "5108",
+    "5323",
+    "5317",
+    "5117",
+    "5076",
+    "5287"
+   ]
+  },
+  "5401": {
+   "name": "Aigle",
+   "amtlich": "Aigle",
+   "slug": "aigle",
+   "kanton": "VD",
+   "bezirk": "Aigle",
+   "plz": [
+    "1860"
+   ],
+   "nachbarn": [
+    "6152",
+    "5407",
+    "5409",
+    "5410",
+    "6159",
+    "5415"
+   ]
+  },
+  "5402": {
+   "name": "Bex",
+   "amtlich": "Bex",
+   "slug": "bex",
+   "kanton": "VD",
+   "bezirk": "Aigle",
+   "plz": [
+    "1880",
+    "1882"
+   ],
+   "nachbarn": [
+    "6022",
+    "6211",
+    "6023",
+    "6133",
+    "5405",
+    "5406",
+    "6135",
+    "6215",
+    "6153",
+    "5409",
+    "5411",
+    "6217"
+   ]
+  },
+  "5403": {
+   "name": "Chessel",
+   "amtlich": "Chessel",
+   "slug": "chessel",
+   "kanton": "VD",
+   "bezirk": "Aigle",
+   "plz": [
+    "1846"
+   ],
+   "nachbarn": [
+    "5408",
+    "6154",
+    "5413",
+    "6159",
+    "5415"
+   ]
+  },
+  "5404": {
+   "name": "Corbeyrier",
+   "amtlich": "Corbeyrier",
+   "slug": "corbeyrier",
+   "kanton": "VD",
+   "bezirk": "Aigle",
+   "plz": [
+    "1856"
+   ],
+   "nachbarn": [
+    "5407",
+    "5410",
+    "5413",
+    "5414",
+    "5415"
+   ]
+  },
+  "5405": {
+   "name": "Gryon",
+   "amtlich": "Gryon",
+   "slug": "gryon",
+   "kanton": "VD",
+   "bezirk": "Aigle",
+   "plz": [
+    "1882"
+   ],
+   "nachbarn": [
+    "5402",
+    "5409",
+    "5411"
+   ]
+  },
+  "5406": {
+   "name": "Lavey-Morcles",
+   "amtlich": "Lavey-Morcles",
+   "slug": "lavey-morcles",
+   "kanton": "VD",
+   "bezirk": "Aigle",
+   "plz": [
+    "1892"
+   ],
+   "nachbarn": [
+    "5402",
+    "6211",
+    "6217"
+   ]
+  },
+  "5407": {
+   "name": "Leysin",
+   "amtlich": "Leysin",
+   "slug": "leysin",
+   "kanton": "VD",
+   "bezirk": "Aigle",
+   "plz": [
+    "1854"
+   ],
+   "nachbarn": [
+    "5401",
+    "5404",
+    "5410",
+    "5415"
+   ]
+  },
+  "5408": {
+   "name": "Noville",
+   "amtlich": "Noville",
+   "slug": "noville",
+   "kanton": "VD",
+   "bezirk": "Aigle",
+   "plz": [
+    "1845"
+   ],
+   "nachbarn": [
+    "5403",
+    "5889",
+    "5886",
+    "6154",
+    "5412",
+    "5413",
+    "6155",
+    "5890",
+    "5414"
+   ]
+  },
+  "5409": {
+   "name": "Ollon",
+   "amtlich": "Ollon",
+   "slug": "ollon",
+   "kanton": "VD",
+   "bezirk": "Aigle",
+   "plz": [
+    "1884",
+    "1867",
+    "1885"
+   ],
+   "nachbarn": [
+    "5401",
+    "5402",
+    "6152",
+    "5405",
+    "6153",
+    "5410",
+    "5411"
+   ]
+  },
+  "5410": {
+   "name": "Ormont-Dessous",
+   "amtlich": "Ormont-Dessous",
+   "slug": "ormont-dessous",
+   "kanton": "VD",
+   "bezirk": "Aigle",
+   "plz": [
+    "1863",
+    "1862",
+    "1866"
+   ],
+   "nachbarn": [
+    "5401",
+    "5841",
+    "5404",
+    "5407",
+    "5409",
+    "5411",
+    "5414"
+   ]
+  },
+  "5411": {
+   "name": "Ormont-Dessus",
+   "amtlich": "Ormont-Dessus",
+   "slug": "ormont-dessus",
+   "kanton": "VD",
+   "bezirk": "Aigle",
+   "plz": [
+    "1865",
+    "1864"
+   ],
+   "nachbarn": [
+    "5402",
+    "5841",
+    "6023",
+    "5405",
+    "841",
+    "5409",
+    "5410",
+    "6265"
+   ]
+  },
+  "5412": {
+   "name": "Rennaz",
+   "amtlich": "Rennaz",
+   "slug": "rennaz",
+   "kanton": "VD",
+   "bezirk": "Aigle",
+   "plz": [
+    "1847"
+   ],
+   "nachbarn": [
+    "5408",
+    "5413",
+    "5414"
+   ]
+  },
+  "5413": {
+   "name": "Roche",
+   "amtlich": "Roche (VD)",
+   "slug": "roche-vd",
+   "kanton": "VD",
+   "bezirk": "Aigle",
+   "plz": [
+    "1852"
+   ],
+   "nachbarn": [
+    "5403",
+    "5404",
+    "5408",
+    "5412",
+    "5414",
+    "5415"
+   ]
+  },
+  "5414": {
+   "name": "Villeneuve",
+   "amtlich": "Villeneuve (VD)",
+   "slug": "villeneuve-vd",
+   "kanton": "VD",
+   "bezirk": "Aigle",
+   "plz": [
+    "1844"
+   ],
+   "nachbarn": [
+    "5841",
+    "5404",
+    "5408",
+    "5410",
+    "5412",
+    "5413",
+    "5842",
+    "5891"
+   ]
+  },
+  "5415": {
+   "name": "Yvorne",
+   "amtlich": "Yvorne",
+   "slug": "yvorne",
+   "kanton": "VD",
+   "bezirk": "Aigle",
+   "plz": [
+    "1853"
+   ],
+   "nachbarn": [
+    "5401",
+    "5403",
+    "5404",
+    "5407",
+    "5413",
+    "6159"
+   ]
+  },
+  "5422": {
+   "name": "Aubonne",
+   "amtlich": "Aubonne",
+   "slug": "aubonne",
+   "kanton": "VD",
+   "bezirk": "Morges",
+   "plz": [
+    "1170",
+    "1174"
+   ],
+   "nachbarn": [
+    "5851",
+    "5425",
+    "5426",
+    "5856",
+    "5636",
+    "5427",
+    "5428",
+    "5637",
+    "5435"
+   ]
+  },
+  "5423": {
+   "name": "Ballens",
+   "amtlich": "Ballens",
+   "slug": "ballens",
+   "kanton": "VD",
+   "bezirk": "Morges",
+   "plz": [
+    "1144"
+   ],
+   "nachbarn": [
+    "5424",
+    "5425",
+    "5656",
+    "5431",
+    "5655"
+   ]
+  },
+  "5424": {
+   "name": "Berolle",
+   "amtlich": "Berolle",
+   "slug": "berolle",
+   "kanton": "VD",
+   "bezirk": "Morges",
+   "plz": [
+    "1149"
+   ],
+   "nachbarn": [
+    "5423",
+    "5425",
+    "5940",
+    "5431",
+    "5492"
+   ]
+  },
+  "5425": {
+   "name": "Bière",
+   "amtlich": "Bière",
+   "slug": "biere",
+   "kanton": "VD",
+   "bezirk": "Morges",
+   "plz": [
+    "1145"
+   ],
+   "nachbarn": [
+    "5422",
+    "5423",
+    "5424",
+    "5428",
+    "5940",
+    "5435",
+    "5655"
+   ]
+  },
+  "5426": {
+   "name": "Bougy-Villars",
+   "amtlich": "Bougy-Villars",
+   "slug": "bougy-villars",
+   "kanton": "VD",
+   "bezirk": "Morges",
+   "plz": [
+    "1172"
+   ],
+   "nachbarn": [
+    "5422",
+    "5856",
+    "5427",
+    "5859",
+    "5860"
+   ]
+  },
+  "5427": {
+   "name": "Féchy",
+   "amtlich": "Féchy",
+   "slug": "fechy",
+   "kanton": "VD",
+   "bezirk": "Morges",
+   "plz": [
+    "1173"
+   ],
+   "nachbarn": [
+    "5851",
+    "5422",
+    "5426",
+    "5860"
+   ]
+  },
+  "5428": {
+   "name": "Gimel",
+   "amtlich": "Gimel",
+   "slug": "gimel",
+   "kanton": "VD",
+   "bezirk": "Morges",
+   "plz": [
+    "1188",
+    "1189",
+    "1187"
+   ],
+   "nachbarn": [
+    "5422",
+    "5425",
+    "5854",
+    "5856",
+    "5940",
+    "5429",
+    "5434"
+   ]
+  },
+  "5429": {
+   "name": "Longirod",
+   "amtlich": "Longirod",
+   "slug": "longirod",
+   "kanton": "VD",
+   "bezirk": "Nyon",
+   "plz": [
+    "1261"
+   ],
+   "nachbarn": [
+    "5854",
+    "5428",
+    "5940",
+    "5430",
+    "5434"
+   ]
+  },
+  "5430": {
+   "name": "Marchissy",
+   "amtlich": "Marchissy",
+   "slug": "marchissy",
+   "kanton": "VD",
+   "bezirk": "Nyon",
+   "plz": [
+    "1261"
+   ],
+   "nachbarn": [
+    "5703",
+    "5854",
+    "5940",
+    "5731",
+    "5429"
+   ]
+  },
+  "5431": {
+   "name": "Mollens",
+   "amtlich": "Mollens (VD)",
+   "slug": "mollens-vd",
+   "kanton": "VD",
+   "bezirk": "Morges",
+   "plz": [
+    "1146"
+   ],
+   "nachbarn": [
+    "5423",
+    "5424",
+    "5656",
+    "5492"
+   ]
+  },
+  "5434": {
+   "name": "Saint-George",
+   "amtlich": "Saint-George",
+   "slug": "saint-george",
+   "kanton": "VD",
+   "bezirk": "Nyon",
+   "plz": [
+    "1188"
+   ],
+   "nachbarn": [
+    "5428",
+    "5940",
+    "5429"
+   ]
+  },
+  "5435": {
+   "name": "Saint-Livres",
+   "amtlich": "Saint-Livres",
+   "slug": "saint-livres",
+   "kanton": "VD",
+   "bezirk": "Morges",
+   "plz": [
+    "1176"
+   ],
+   "nachbarn": [
+    "5422",
+    "5425",
+    "5637",
+    "5655"
+   ]
+  },
+  "5451": {
+   "name": "Avenches",
+   "amtlich": "Avenches",
+   "slug": "avenches",
+   "kanton": "VD",
+   "bezirk": "Broye-Vully",
+   "plz": [
+    "1580"
+   ],
+   "nachbarn": [
+    "2053",
+    "2254",
+    "5458",
+    "2272",
+    "2041",
+    "5464"
+   ]
+  },
+  "5456": {
+   "name": "Cudrefin",
+   "amtlich": "Cudrefin",
+   "slug": "cudrefin",
+   "kanton": "VD",
+   "bezirk": "Broye-Vully",
+   "plz": [
+    "1588"
+   ],
+   "nachbarn": [
+    "6513",
+    "2284",
+    "5464"
+   ]
+  },
+  "5458": {
+   "name": "Faoug",
+   "amtlich": "Faoug",
+   "slug": "faoug",
+   "kanton": "VD",
+   "bezirk": "Broye-Vully",
+   "plz": [
+    "1595"
+   ],
+   "nachbarn": [
+    "5451",
+    "2250",
+    "2254",
+    "2261",
+    "2275"
+   ]
+  },
+  "5464": {
+   "name": "Vully-les-Lacs",
+   "amtlich": "Vully-les-Lacs",
+   "slug": "vully-les-lacs",
+   "kanton": "VD",
+   "bezirk": "Broye-Vully",
+   "plz": [
+    "1589",
+    "1585",
+    "1586",
+    "1584",
+    "1787",
+    "1587"
+   ],
+   "nachbarn": [
+    "5451",
+    "5456",
+    "2051",
+    "2284",
+    "2041"
+   ]
+  },
+  "5471": {
+   "name": "Bettens",
+   "amtlich": "Bettens",
+   "slug": "bettens",
+   "kanton": "VD",
+   "bezirk": "Gros-de-Vaud",
+   "plz": [
+    "1042"
+   ],
+   "nachbarn": [
+    "5511",
+    "5472",
+    "5473",
+    "5480",
+    "5529",
+    "5535"
+   ]
+  },
+  "5472": {
+   "name": "Bournens",
+   "amtlich": "Bournens",
+   "slug": "bournens",
+   "kanton": "VD",
+   "bezirk": "Gros-de-Vaud",
+   "plz": [
+    "1035"
+   ],
+   "nachbarn": [
+    "5471",
+    "5473",
+    "5480",
+    "5496",
+    "5501"
+   ]
+  },
+  "5473": {
+   "name": "Boussens",
+   "amtlich": "Boussens",
+   "slug": "boussens",
+   "kanton": "VD",
+   "bezirk": "Gros-de-Vaud",
+   "plz": [
+    "1034"
+   ],
+   "nachbarn": [
+    "5511",
+    "5471",
+    "5472",
+    "5582",
+    "5521",
+    "5501"
+   ]
+  },
+  "5474": {
+   "name": "La Chaux (Cossonay)",
+   "amtlich": "La Chaux (Cossonay)",
+   "slug": "la-chaux-cossonay",
+   "kanton": "VD",
+   "bezirk": "Morges",
+   "plz": [
+    "1308"
+   ],
+   "nachbarn": [
+    "5475",
+    "5476",
+    "5477",
+    "5479",
+    "5481",
+    "5485",
+    "5490",
+    "5499"
+   ]
+  },
+  "5475": {
+   "name": "Chavannes-le-Veyron",
+   "amtlich": "Chavannes-le-Veyron",
+   "slug": "chavannes-le-veyron",
+   "kanton": "VD",
+   "bezirk": "Morges",
+   "plz": [
+    "1148"
+   ],
+   "nachbarn": [
+    "5479",
+    "5485",
+    "5656",
+    "5486",
+    "5474"
+   ]
+  },
+  "5476": {
+   "name": "Chevilly",
+   "amtlich": "Chevilly",
+   "slug": "chevilly",
+   "kanton": "VD",
+   "bezirk": "Morges",
+   "plz": [
+    "1316"
+   ],
+   "nachbarn": [
+    "5481",
+    "5483",
+    "5474",
+    "5498",
+    "5490"
+   ]
+  },
+  "5477": {
+   "name": "Cossonay",
+   "amtlich": "Cossonay",
+   "slug": "cossonay",
+   "kanton": "VD",
+   "bezirk": "Morges",
+   "plz": [
+    "1304"
+   ],
+   "nachbarn": [
+    "5481",
+    "5484",
+    "5474",
+    "5487",
+    "5495",
+    "5499"
+   ]
+  },
+  "5479": {
+   "name": "Cuarnens",
+   "amtlich": "Cuarnens",
+   "slug": "cuarnens",
+   "kanton": "VD",
+   "bezirk": "Morges",
+   "plz": [
+    "1148"
+   ],
+   "nachbarn": [
+    "5475",
+    "5486",
+    "5474",
+    "5490",
+    "5491"
+   ]
+  },
+  "5480": {
+   "name": "Daillens",
+   "amtlich": "Daillens",
+   "slug": "daillens",
+   "kanton": "VD",
+   "bezirk": "Gros-de-Vaud",
+   "plz": [
+    "1306"
+   ],
+   "nachbarn": [
+    "5471",
+    "5472",
+    "5482",
+    "5487",
+    "5529",
+    "5495",
+    "5496"
+   ]
+  },
+  "5481": {
+   "name": "Dizy",
+   "amtlich": "Dizy",
+   "slug": "dizy",
+   "kanton": "VD",
+   "bezirk": "Morges",
+   "plz": [
+    "1304"
+   ],
+   "nachbarn": [
+    "5476",
+    "5477",
+    "5474",
+    "5498",
+    "5487"
+   ]
+  },
+  "5482": {
+   "name": "Eclépens",
+   "amtlich": "Eclépens",
+   "slug": "eclepens",
+   "kanton": "VD",
+   "bezirk": "Morges",
+   "plz": [
+    "1312"
+   ],
+   "nachbarn": [
+    "5746",
+    "5480",
+    "5498",
+    "5487",
+    "5493",
+    "5529"
+   ]
+  },
+  "5483": {
+   "name": "Ferreyres",
+   "amtlich": "Ferreyres",
+   "slug": "ferreyres",
+   "kanton": "VD",
+   "bezirk": "Morges",
+   "plz": [
+    "1313"
+   ],
+   "nachbarn": [
+    "5476",
+    "5752",
+    "5498",
+    "5490",
+    "5761"
+   ]
+  },
+  "5484": {
+   "name": "Gollion",
+   "amtlich": "Gollion",
+   "slug": "gollion",
+   "kanton": "VD",
+   "bezirk": "Morges",
+   "plz": [
+    "1124"
+   ],
+   "nachbarn": [
+    "5621",
+    "5477",
+    "5495",
+    "5496",
+    "5499",
+    "5503",
+    "5654"
+   ]
+  },
+  "5485": {
+   "name": "Grancy",
+   "amtlich": "Grancy",
+   "slug": "grancy",
+   "kanton": "VD",
+   "bezirk": "Morges",
+   "plz": [
+    "1117"
+   ],
+   "nachbarn": [
+    "5475",
+    "5656",
+    "5474",
+    "5499",
+    "5654"
+   ]
+  },
+  "5486": {
+   "name": "L'Isle",
+   "amtlich": "L'Isle",
+   "slug": "l-isle",
+   "kanton": "VD",
+   "bezirk": "Morges",
+   "plz": [
+    "1148"
+   ],
+   "nachbarn": [
+    "5475",
+    "5479",
+    "5656",
+    "5940",
+    "5488",
+    "5491",
+    "5492"
+   ]
+  },
+  "5487": {
+   "name": "Lussery-Villars",
+   "amtlich": "Lussery-Villars",
+   "slug": "lussery-villars",
+   "kanton": "VD",
+   "bezirk": "Gros-de-Vaud",
+   "plz": [
+    "1307"
+   ],
+   "nachbarn": [
+    "5477",
+    "5480",
+    "5481",
+    "5482",
+    "5498",
+    "5495"
+   ]
+  },
+  "5488": {
+   "name": "Mauraz",
+   "amtlich": "Mauraz",
+   "slug": "mauraz",
+   "kanton": "VD",
+   "bezirk": "Morges",
+   "plz": [
+    "1148"
+   ],
+   "nachbarn": [
+    "5656",
+    "5486",
+    "5492"
+   ]
+  },
+  "5489": {
+   "name": "Mex",
+   "amtlich": "Mex (VD)",
+   "slug": "mex-vd",
+   "kanton": "VD",
+   "bezirk": "Gros-de-Vaud",
+   "plz": [
+    "1031"
+   ],
+   "nachbarn": [
+    "5583",
+    "5501",
+    "5651",
+    "5503"
+   ]
+  },
+  "5490": {
+   "name": "Moiry",
+   "amtlich": "Moiry",
+   "slug": "moiry",
+   "kanton": "VD",
+   "bezirk": "Morges",
+   "plz": [
+    "1148"
+   ],
+   "nachbarn": [
+    "5476",
+    "5752",
+    "5479",
+    "5483",
+    "5754",
+    "5474",
+    "5758",
+    "5491",
+    "5761"
+   ]
+  },
+  "5491": {
+   "name": "Mont-la-Ville",
+   "amtlich": "Mont-la-Ville",
+   "slug": "mont-la-ville",
+   "kanton": "VD",
+   "bezirk": "Morges",
+   "plz": [
+    "1148"
+   ],
+   "nachbarn": [
+    "5479",
+    "5754",
+    "5486",
+    "5758",
+    "5940",
+    "5490",
+    "5765"
+   ]
+  },
+  "5492": {
+   "name": "Montricher",
+   "amtlich": "Montricher",
+   "slug": "montricher",
+   "kanton": "VD",
+   "bezirk": "Morges",
+   "plz": [
+    "1147"
+   ],
+   "nachbarn": [
+    "5424",
+    "5656",
+    "5486",
+    "5940",
+    "5488",
+    "5431"
+   ]
+  },
+  "5493": {
+   "name": "Orny",
+   "amtlich": "Orny",
+   "slug": "orny",
+   "kanton": "VD",
+   "bezirk": "Morges",
+   "plz": [
+    "1317"
+   ],
+   "nachbarn": [
+    "5746",
+    "5482",
+    "5498",
+    "5497"
+   ]
+  },
+  "5495": {
+   "name": "Penthalaz",
+   "amtlich": "Penthalaz",
+   "slug": "penthalaz",
+   "kanton": "VD",
+   "bezirk": "Gros-de-Vaud",
+   "plz": [
+    "1305"
+   ],
+   "nachbarn": [
+    "5477",
+    "5480",
+    "5484",
+    "5487",
+    "5496"
+   ]
+  },
+  "5496": {
+   "name": "Penthaz",
+   "amtlich": "Penthaz",
+   "slug": "penthaz",
+   "kanton": "VD",
+   "bezirk": "Gros-de-Vaud",
+   "plz": [
+    "1303"
+   ],
+   "nachbarn": [
+    "5472",
+    "5480",
+    "5484",
+    "5495",
+    "5501",
+    "5503"
+   ]
+  },
+  "5497": {
+   "name": "Pompaples",
+   "amtlich": "Pompaples",
+   "slug": "pompaples",
+   "kanton": "VD",
+   "bezirk": "Morges",
+   "plz": [
+    "1318"
+   ],
+   "nachbarn": [
+    "5743",
+    "5746",
+    "5498",
+    "5493"
+   ]
+  },
+  "5498": {
+   "name": "La Sarraz",
+   "amtlich": "La Sarraz",
+   "slug": "la-sarraz",
+   "kanton": "VD",
+   "bezirk": "Morges",
+   "plz": [
+    "1315"
+   ],
+   "nachbarn": [
+    "5743",
+    "5476",
+    "5752",
+    "5481",
+    "5482",
+    "5483",
+    "5487",
+    "5493",
+    "5497",
+    "5761"
+   ]
+  },
+  "5499": {
+   "name": "Senarclens",
+   "amtlich": "Senarclens",
+   "slug": "senarclens",
+   "kanton": "VD",
+   "bezirk": "Morges",
+   "plz": [
+    "1304"
+   ],
+   "nachbarn": [
+    "5477",
+    "5484",
+    "5485",
+    "5474",
+    "5654"
+   ]
+  },
+  "5501": {
+   "name": "Sullens",
+   "amtlich": "Sullens",
+   "slug": "sullens",
+   "kanton": "VD",
+   "bezirk": "Gros-de-Vaud",
+   "plz": [
+    "1036"
+   ],
+   "nachbarn": [
+    "5472",
+    "5473",
+    "5582",
+    "5583",
+    "5489",
+    "5496",
+    "5503"
+   ]
+  },
+  "5503": {
+   "name": "Vufflens-la-Ville",
+   "amtlich": "Vufflens-la-Ville",
+   "slug": "vufflens-la-ville",
+   "kanton": "VD",
+   "bezirk": "Gros-de-Vaud",
+   "plz": [
+    "1302"
+   ],
+   "nachbarn": [
+    "5621",
+    "5624",
+    "5484",
+    "5489",
+    "5496",
+    "5501",
+    "5651"
+   ]
+  },
+  "5511": {
+   "name": "Assens",
+   "amtlich": "Assens",
+   "slug": "assens",
+   "kanton": "VD",
+   "bezirk": "Gros-de-Vaud",
+   "plz": [
+    "1042"
+   ],
+   "nachbarn": [
+    "5471",
+    "5514",
+    "5473",
+    "5515",
+    "5518",
+    "5521",
+    "5527",
+    "5535"
+   ]
+  },
+  "5512": {
+   "name": "Bercher",
+   "amtlich": "Bercher",
+   "slug": "bercher",
+   "kanton": "VD",
+   "bezirk": "Gros-de-Vaud",
+   "plz": [
+    "1038"
+   ],
+   "nachbarn": [
+    "5661",
+    "5522",
+    "5693",
+    "5680",
+    "5923",
+    "5534"
+   ]
+  },
+  "5514": {
+   "name": "Bottens",
+   "amtlich": "Bottens",
+   "slug": "bottens",
+   "kanton": "VD",
+   "bezirk": "Gros-de-Vaud",
+   "plz": [
+    "1041"
+   ],
+   "nachbarn": [
+    "5511",
+    "5515",
+    "5518",
+    "5523",
+    "5586",
+    "5540",
+    "5533"
+   ]
+  },
+  "5515": {
+   "name": "Bretigny-sur-Morrens",
+   "amtlich": "Bretigny-sur-Morrens",
+   "slug": "bretigny-sur-morrens",
+   "kanton": "VD",
+   "bezirk": "Gros-de-Vaud",
+   "plz": [
+    "1053"
+   ],
+   "nachbarn": [
+    "5511",
+    "5514",
+    "5516",
+    "5586",
+    "5527"
+   ]
+  },
+  "5516": {
+   "name": "Cugy",
+   "amtlich": "Cugy (VD)",
+   "slug": "cugy-vd",
+   "kanton": "VD",
+   "bezirk": "Gros-de-Vaud",
+   "plz": [
+    "1053"
+   ],
+   "nachbarn": [
+    "5515",
+    "5586",
+    "5587",
+    "5527"
+   ]
+  },
+  "5518": {
+   "name": "Echallens",
+   "amtlich": "Echallens",
+   "slug": "echallens",
+   "kanton": "VD",
+   "bezirk": "Gros-de-Vaud",
+   "plz": [
+    "1040"
+   ],
+   "nachbarn": [
+    "5511",
+    "5514",
+    "5541",
+    "5540",
+    "5535",
+    "5537"
+   ]
+  },
+  "5520": {
+   "name": "Essertines-sur-Yverdon",
+   "amtlich": "Essertines-sur-Yverdon",
+   "slug": "essertines-sur-yverdon",
+   "kanton": "VD",
+   "bezirk": "Gros-de-Vaud",
+   "plz": [
+    "1417"
+   ],
+   "nachbarn": [
+    "5902",
+    "5749",
+    "5925",
+    "5530",
+    "5929",
+    "5932",
+    "5934",
+    "5539",
+    "5938"
+   ]
+  },
+  "5521": {
+   "name": "Etagnières",
+   "amtlich": "Etagnières",
+   "slug": "etagnieres",
+   "kanton": "VD",
+   "bezirk": "Gros-de-Vaud",
+   "plz": [
+    "1037"
+   ],
+   "nachbarn": [
+    "5511",
+    "5473",
+    "5582",
+    "5527"
+   ]
+  },
+  "5522": {
+   "name": "Fey",
+   "amtlich": "Fey",
+   "slug": "fey",
+   "kanton": "VD",
+   "bezirk": "Gros-de-Vaud",
+   "plz": [
+    "1044"
+   ],
+   "nachbarn": [
+    "5512",
+    "5661",
+    "5693",
+    "5540",
+    "5530",
+    "5534",
+    "5537",
+    "5539"
+   ]
+  },
+  "5523": {
+   "name": "Froideville",
+   "amtlich": "Froideville",
+   "slug": "froideville",
+   "kanton": "VD",
+   "bezirk": "Gros-de-Vaud",
+   "plz": [
+    "1055"
+   ],
+   "nachbarn": [
+    "5514",
+    "5785",
+    "5804",
+    "5586",
+    "5792",
+    "5533"
+   ]
+  },
+  "5527": {
+   "name": "Morrens",
+   "amtlich": "Morrens (VD)",
+   "slug": "morrens-vd",
+   "kanton": "VD",
+   "bezirk": "Gros-de-Vaud",
+   "plz": [
+    "1054"
+   ],
+   "nachbarn": [
+    "5511",
+    "5515",
+    "5582",
+    "5516",
+    "5521",
+    "5586"
+   ]
+  },
+  "5529": {
+   "name": "Oulens-sous-Echallens",
+   "amtlich": "Oulens-sous-Echallens",
+   "slug": "oulens-sous-echallens",
+   "kanton": "VD",
+   "bezirk": "Gros-de-Vaud",
+   "plz": [
+    "1377"
+   ],
+   "nachbarn": [
+    "5746",
+    "5471",
+    "5480",
+    "5482",
+    "5541",
+    "5535"
+   ]
+  },
+  "5530": {
+   "name": "Pailly",
+   "amtlich": "Pailly",
+   "slug": "pailly",
+   "kanton": "VD",
+   "bezirk": "Gros-de-Vaud",
+   "plz": [
+    "1416"
+   ],
+   "nachbarn": [
+    "5520",
+    "5522",
+    "5923",
+    "5925",
+    "5534",
+    "5539"
+   ]
+  },
+  "5531": {
+   "name": "Penthéréaz",
+   "amtlich": "Penthéréaz",
+   "slug": "penthereaz",
+   "kanton": "VD",
+   "bezirk": "Gros-de-Vaud",
+   "plz": [
+    "1375"
+   ],
+   "nachbarn": [
+    "5746",
+    "5749",
+    "5541",
+    "5537",
+    "5539"
+   ]
+  },
+  "5533": {
+   "name": "Poliez-Pittet",
+   "amtlich": "Poliez-Pittet",
+   "slug": "poliez-pittet",
+   "kanton": "VD",
+   "bezirk": "Gros-de-Vaud",
+   "plz": [
+    "1041"
+   ],
+   "nachbarn": [
+    "5514",
+    "5523",
+    "5804",
+    "5540"
+   ]
+  },
+  "5534": {
+   "name": "Rueyres",
+   "amtlich": "Rueyres",
+   "slug": "rueyres",
+   "kanton": "VD",
+   "bezirk": "Gros-de-Vaud",
+   "plz": [
+    "1046"
+   ],
+   "nachbarn": [
+    "5512",
+    "5522",
+    "5923",
+    "5530"
+   ]
+  },
+  "5535": {
+   "name": "Saint-Barthélemy",
+   "amtlich": "Saint-Barthélemy (VD)",
+   "slug": "saint-barthelemy-vd",
+   "kanton": "VD",
+   "bezirk": "Gros-de-Vaud",
+   "plz": [
+    "1040"
+   ],
+   "nachbarn": [
+    "5511",
+    "5471",
+    "5518",
+    "5541",
+    "5529"
+   ]
+  },
+  "5537": {
+   "name": "Villars-le-Terroir",
+   "amtlich": "Villars-le-Terroir",
+   "slug": "villars-le-terroir",
+   "kanton": "VD",
+   "bezirk": "Gros-de-Vaud",
+   "plz": [
+    "1040"
+   ],
+   "nachbarn": [
+    "5518",
+    "5522",
+    "5541",
+    "5540",
+    "5531",
+    "5539"
+   ]
+  },
+  "5539": {
+   "name": "Vuarrens",
+   "amtlich": "Vuarrens",
+   "slug": "vuarrens",
+   "kanton": "VD",
+   "bezirk": "Gros-de-Vaud",
+   "plz": [
+    "1418"
+   ],
+   "nachbarn": [
+    "5749",
+    "5520",
+    "5522",
+    "5530",
+    "5531",
+    "5537"
+   ]
+  },
+  "5540": {
+   "name": "Montilliez",
+   "amtlich": "Montilliez",
+   "slug": "montilliez",
+   "kanton": "VD",
+   "bezirk": "Gros-de-Vaud",
+   "plz": [
+    "1041",
+    "1043"
+   ],
+   "nachbarn": [
+    "5514",
+    "5518",
+    "5522",
+    "5804",
+    "5693",
+    "5533",
+    "5537"
+   ]
+  },
+  "5541": {
+   "name": "Goumoëns",
+   "amtlich": "Goumoëns",
+   "slug": "goumoens",
+   "kanton": "VD",
+   "bezirk": "Gros-de-Vaud",
+   "plz": [
+    "1376"
+   ],
+   "nachbarn": [
+    "5746",
+    "5518",
+    "5529",
+    "5531",
+    "5535",
+    "5537"
+   ]
+  },
+  "5551": {
+   "name": "Bonvillars",
+   "amtlich": "Bonvillars",
+   "slug": "bonvillars",
+   "kanton": "VD",
+   "bezirk": "Jura-Nord vaudois",
+   "plz": [
+    "1427",
+    "1423"
+   ],
+   "nachbarn": [
+    "5553",
+    "5909",
+    "5554",
+    "5555",
+    "5561",
+    "5565",
+    "5566",
+    "5571"
+   ]
+  },
+  "5552": {
+   "name": "Bullet",
+   "amtlich": "Bullet",
+   "slug": "bullet",
+   "kanton": "VD",
+   "bezirk": "Jura-Nord vaudois",
+   "plz": [
+    "1453",
+    "1452"
+   ],
+   "nachbarn": [
+    "5556",
+    "5557",
+    "5560",
+    "5564",
+    "5568",
+    "5937",
+    "5766"
+   ]
+  },
+  "5553": {
+   "name": "Champagne",
+   "amtlich": "Champagne",
+   "slug": "champagne",
+   "kanton": "VD",
+   "bezirk": "Jura-Nord vaudois",
+   "plz": [
+    "1424"
+   ],
+   "nachbarn": [
+    "5551",
+    "5556",
+    "5557",
+    "5561",
+    "5571"
+   ]
+  },
+  "5554": {
+   "name": "Concise",
+   "amtlich": "Concise",
+   "slug": "concise",
+   "kanton": "VD",
+   "bezirk": "Jura-Nord vaudois",
+   "plz": [
+    "1426"
+   ],
+   "nachbarn": [
+    "5551",
+    "2055",
+    "5555",
+    "6417",
+    "5563",
+    "5566"
+   ]
+  },
+  "5555": {
+   "name": "Corcelles-près-Concise",
+   "amtlich": "Corcelles-près-Concise",
+   "slug": "corcelles-pres-concise",
+   "kanton": "VD",
+   "bezirk": "Jura-Nord vaudois",
+   "plz": [
+    "1426"
+   ],
+   "nachbarn": [
+    "5551",
+    "5554",
+    "5565",
+    "5939"
+   ]
+  },
+  "5556": {
+   "name": "Fiez",
+   "amtlich": "Fiez",
+   "slug": "fiez",
+   "kanton": "VD",
+   "bezirk": "Jura-Nord vaudois",
+   "plz": [
+    "1453",
+    "1420"
+   ],
+   "nachbarn": [
+    "5552",
+    "5553",
+    "5557",
+    "5559",
+    "5561",
+    "5568",
+    "6512"
+   ]
+  },
+  "5557": {
+   "name": "Fontaines-sur-Grandson",
+   "amtlich": "Fontaines-sur-Grandson",
+   "slug": "fontaines-sur-grandson",
+   "kanton": "VD",
+   "bezirk": "Jura-Nord vaudois",
+   "plz": [
+    "1453",
+    "1421"
+   ],
+   "nachbarn": [
+    "5552",
+    "5553",
+    "5556",
+    "5559",
+    "5560",
+    "5562",
+    "5564",
+    "5571",
+    "6512"
+   ]
+  },
+  "5559": {
+   "name": "Giez",
+   "amtlich": "Giez",
+   "slug": "giez",
+   "kanton": "VD",
+   "bezirk": "Jura-Nord vaudois",
+   "plz": [
+    "1429"
+   ],
+   "nachbarn": [
+    "5556",
+    "5557",
+    "5561",
+    "5564",
+    "5924",
+    "5933",
+    "5937"
+   ]
+  },
+  "5560": {
+   "name": "Grandevent",
+   "amtlich": "Grandevent",
+   "slug": "grandevent",
+   "kanton": "VD",
+   "bezirk": "Jura-Nord vaudois",
+   "plz": [
+    "1421",
+    "1453"
+   ],
+   "nachbarn": [
+    "5552",
+    "5557",
+    "5564"
+   ]
+  },
+  "5561": {
+   "name": "Grandson",
+   "amtlich": "Grandson",
+   "slug": "grandson",
+   "kanton": "VD",
+   "bezirk": "Jura-Nord vaudois",
+   "plz": [
+    "1422"
+   ],
+   "nachbarn": [
+    "5551",
+    "5553",
+    "5909",
+    "5556",
+    "5559",
+    "5922",
+    "5933",
+    "5938"
+   ]
+  },
+  "5562": {
+   "name": "Mauborget",
+   "amtlich": "Mauborget",
+   "slug": "mauborget",
+   "kanton": "VD",
+   "bezirk": "Jura-Nord vaudois",
+   "plz": [
+    "1453"
+   ],
+   "nachbarn": [
+    "5557",
+    "5571",
+    "6512"
+   ]
+  },
+  "5563": {
+   "name": "Mutrux",
+   "amtlich": "Mutrux",
+   "slug": "mutrux",
+   "kanton": "VD",
+   "bezirk": "Jura-Nord vaudois",
+   "plz": [
+    "1428"
+   ],
+   "nachbarn": [
+    "5554",
+    "6417",
+    "5566"
+   ]
+  },
+  "5564": {
+   "name": "Novalles",
+   "amtlich": "Novalles",
+   "slug": "novalles",
+   "kanton": "VD",
+   "bezirk": "Jura-Nord vaudois",
+   "plz": [
+    "1431"
+   ],
+   "nachbarn": [
+    "5552",
+    "5557",
+    "5559",
+    "5560",
+    "5937"
+   ]
+  },
+  "5565": {
+   "name": "Onnens",
+   "amtlich": "Onnens (VD)",
+   "slug": "onnens-vd",
+   "kanton": "VD",
+   "bezirk": "Jura-Nord vaudois",
+   "plz": [
+    "1425"
+   ],
+   "nachbarn": [
+    "5551",
+    "5909",
+    "5555"
+   ]
+  },
+  "5566": {
+   "name": "Provence",
+   "amtlich": "Provence",
+   "slug": "provence",
+   "kanton": "VD",
+   "bezirk": "Jura-Nord vaudois",
+   "plz": [
+    "1428",
+    "2108"
+   ],
+   "nachbarn": [
+    "5551",
+    "5554",
+    "6417",
+    "5563",
+    "5571",
+    "6512"
+   ]
+  },
+  "5568": {
+   "name": "Sainte-Croix",
+   "amtlich": "Sainte-Croix",
+   "slug": "sainte-croix",
+   "kanton": "VD",
+   "bezirk": "Jura-Nord vaudois",
+   "plz": [
+    "1450",
+    "1454"
+   ],
+   "nachbarn": [
+    "5745",
+    "5552",
+    "5556",
+    "6504",
+    "5766"
+   ]
+  },
+  "5571": {
+   "name": "Tévenon",
+   "amtlich": "Tévenon",
+   "slug": "tevenon",
+   "kanton": "VD",
+   "bezirk": "Jura-Nord vaudois",
+   "plz": [
+    "1453",
+    "1423"
+   ],
+   "nachbarn": [
+    "5551",
+    "5553",
+    "5557",
+    "5562",
+    "5566",
+    "6512"
+   ]
+  },
+  "5581": {
+   "name": "Belmont-sur-Lausanne",
+   "amtlich": "Belmont-sur-Lausanne",
+   "slug": "belmont-sur-lausanne",
+   "kanton": "VD",
+   "bezirk": "Lavaux-Oron",
+   "plz": [
+    "1092"
+   ],
+   "nachbarn": [
+    "5606",
+    "5588",
+    "5590",
+    "5611"
+   ]
+  },
+  "5582": {
+   "name": "Cheseaux-sur-Lausanne",
+   "amtlich": "Cheseaux-sur-Lausanne",
+   "slug": "cheseaux-sur-lausanne",
+   "kanton": "VD",
+   "bezirk": "Lausanne",
+   "plz": [
+    "1033"
+   ],
+   "nachbarn": [
+    "5473",
+    "5583",
+    "5521",
+    "5586",
+    "5527",
+    "5501"
+   ]
+  },
+  "5583": {
+   "name": "Crissier",
+   "amtlich": "Crissier",
+   "slug": "crissier",
+   "kanton": "VD",
+   "bezirk": "Ouest lausannois",
+   "plz": [
+    "1023"
+   ],
+   "nachbarn": [
+    "5624",
+    "5582",
+    "5635",
+    "5585",
+    "5586",
+    "5489",
+    "5591",
+    "5501",
+    "5651"
+   ]
+  },
+  "5584": {
+   "name": "Epalinges",
+   "amtlich": "Epalinges",
+   "slug": "epalinges",
+   "kanton": "VD",
+   "bezirk": "Lausanne",
+   "plz": [
+    "1066"
+   ],
+   "nachbarn": [
+    "5586",
+    "5587"
+   ]
+  },
+  "5585": {
+   "name": "Jouxtens-Mézery",
+   "amtlich": "Jouxtens-Mézery",
+   "slug": "jouxtens-mezery",
+   "kanton": "VD",
+   "bezirk": "Lausanne",
+   "plz": [
+    "1008"
+   ],
+   "nachbarn": [
+    "5583",
+    "5586",
+    "5589",
+    "5591",
+    "5592"
+   ]
+  },
+  "5586": {
+   "name": "Lausanne",
+   "amtlich": "Lausanne",
+   "slug": "lausanne",
+   "kanton": "VD",
+   "bezirk": "Lausanne",
+   "plz": [
+    "1007",
+    "1000",
+    "1006",
+    "1053",
+    "1032",
+    "1004",
+    "1018",
+    "1010",
+    "1005",
+    "1012",
+    "1011",
+    "1003"
+   ],
+   "nachbarn": [
+    "5514",
+    "5515",
+    "5627",
+    "5582",
+    "5583",
+    "5516",
+    "5584",
+    "5523",
+    "5585",
+    "5587",
+    "5792",
+    "5527",
+    "5589",
+    "5590",
+    "5591",
+    "5592",
+    "5648",
+    "5611"
+   ]
+  },
+  "5587": {
+   "name": "Le Mont-sur-Lausanne",
+   "amtlich": "Le Mont-sur-Lausanne",
+   "slug": "le-mont-sur-lausanne",
+   "kanton": "VD",
+   "bezirk": "Lausanne",
+   "plz": [
+    "1052"
+   ],
+   "nachbarn": [
+    "5516",
+    "5584",
+    "5586",
+    "5592"
+   ]
+  },
+  "5588": {
+   "name": "Paudex",
+   "amtlich": "Paudex",
+   "slug": "paudex",
+   "kanton": "VD",
+   "bezirk": "Lavaux-Oron",
+   "plz": [
+    "1094"
+   ],
+   "nachbarn": [
+    "5581",
+    "5606",
+    "5590"
+   ]
+  },
+  "5589": {
+   "name": "Prilly",
+   "amtlich": "Prilly",
+   "slug": "prilly",
+   "kanton": "VD",
+   "bezirk": "Ouest lausannois",
+   "plz": [
+    "1008"
+   ],
+   "nachbarn": [
+    "5585",
+    "5586",
+    "5591",
+    "5592"
+   ]
+  },
+  "5590": {
+   "name": "Pully",
+   "amtlich": "Pully",
+   "slug": "pully",
+   "kanton": "VD",
+   "bezirk": "Lavaux-Oron",
+   "plz": [
+    "1009",
+    "1068"
+   ],
+   "nachbarn": [
+    "5581",
+    "5586",
+    "5588",
+    "5611"
+   ]
+  },
+  "5591": {
+   "name": "Renens",
+   "amtlich": "Renens (VD)",
+   "slug": "renens-vd",
+   "kanton": "VD",
+   "bezirk": "Ouest lausannois",
+   "plz": [
+    "1020"
+   ],
+   "nachbarn": [
+    "5627",
+    "5583",
+    "5635",
+    "5585",
+    "5586",
+    "5589"
+   ]
+  },
+  "5592": {
+   "name": "Romanel-sur-Lausanne",
+   "amtlich": "Romanel-sur-Lausanne",
+   "slug": "romanel-sur-lausanne",
+   "kanton": "VD",
+   "bezirk": "Lausanne",
+   "plz": [
+    "1032"
+   ],
+   "nachbarn": [
+    "5585",
+    "5586",
+    "5587",
+    "5589"
+   ]
+  },
+  "5601": {
+   "name": "Chexbres",
+   "amtlich": "Chexbres",
+   "slug": "chexbres",
+   "kanton": "VD",
+   "bezirk": "Lavaux-Oron",
+   "plz": [
+    "1071"
+   ],
+   "nachbarn": [
+    "5607",
+    "5609",
+    "5610"
+   ]
+  },
+  "5604": {
+   "name": "Forel (Lavaux)",
+   "amtlich": "Forel (Lavaux)",
+   "slug": "forel-lavaux",
+   "kanton": "VD",
+   "bezirk": "Lavaux-Oron",
+   "plz": [
+    "1072"
+   ],
+   "nachbarn": [
+    "5613",
+    "5805",
+    "5607",
+    "5611",
+    "5799"
+   ]
+  },
+  "5606": {
+   "name": "Lutry",
+   "amtlich": "Lutry",
+   "slug": "lutry",
+   "kanton": "VD",
+   "bezirk": "Lavaux-Oron",
+   "plz": [
+    "1095",
+    "1090",
+    "1093"
+   ],
+   "nachbarn": [
+    "5581",
+    "5613",
+    "5588",
+    "5611"
+   ]
+  },
+  "5607": {
+   "name": "Puidoux",
+   "amtlich": "Puidoux",
+   "slug": "puidoux",
+   "kanton": "VD",
+   "bezirk": "Lavaux-Oron",
+   "plz": [
+    "1070"
+   ],
+   "nachbarn": [
+    "5613",
+    "5882",
+    "5601",
+    "5604",
+    "2328",
+    "5805",
+    "5609",
+    "5610"
+   ]
+  },
+  "5609": {
+   "name": "Rivaz",
+   "amtlich": "Rivaz",
+   "slug": "rivaz",
+   "kanton": "VD",
+   "bezirk": "Lavaux-Oron",
+   "plz": [
+    "1071"
+   ],
+   "nachbarn": [
+    "5601",
+    "5607",
+    "5610"
+   ]
+  },
+  "5610": {
+   "name": "Saint-Saphorin (Lavaux)",
+   "amtlich": "Saint-Saphorin (Lavaux)",
+   "slug": "saint-saphorin-lavaux",
+   "kanton": "VD",
+   "bezirk": "Lavaux-Oron",
+   "plz": [
+    "1071"
+   ],
+   "nachbarn": [
+    "5882",
+    "5601",
+    "5607",
+    "5609"
+   ]
+  },
+  "5611": {
+   "name": "Savigny",
+   "amtlich": "Savigny",
+   "slug": "savigny",
+   "kanton": "VD",
+   "bezirk": "Lavaux-Oron",
+   "plz": [
+    "1073"
+   ],
+   "nachbarn": [
+    "5581",
+    "5613",
+    "5604",
+    "5586",
+    "5606",
+    "5792",
+    "5590",
+    "5799"
+   ]
+  },
+  "5613": {
+   "name": "Bourg-en-Lavaux",
+   "amtlich": "Bourg-en-Lavaux",
+   "slug": "bourg-en-lavaux",
+   "kanton": "VD",
+   "bezirk": "Lavaux-Oron",
+   "plz": [
+    "1096",
+    "1091",
+    "1097",
+    "1098"
+   ],
+   "nachbarn": [
+    "5604",
+    "5606",
+    "5607",
+    "5611"
+   ]
+  },
+  "5621": {
+   "name": "Aclens",
+   "amtlich": "Aclens",
+   "slug": "aclens",
+   "kanton": "VD",
+   "bezirk": "Morges",
+   "plz": [
+    "1123"
+   ],
+   "nachbarn": [
+    "5622",
+    "5624",
+    "5634",
+    "5484",
+    "5645",
+    "5503",
+    "5654"
+   ]
+  },
+  "5622": {
+   "name": "Bremblens",
+   "amtlich": "Bremblens",
+   "slug": "bremblens",
+   "kanton": "VD",
+   "bezirk": "Morges",
+   "plz": [
+    "1121"
+   ],
+   "nachbarn": [
+    "5621",
+    "5624",
+    "5633",
+    "5634",
+    "5638",
+    "5645"
+   ]
+  },
+  "5623": {
+   "name": "Buchillon",
+   "amtlich": "Buchillon",
+   "slug": "buchillon",
+   "kanton": "VD",
+   "bezirk": "Morges",
+   "plz": [
+    "1164"
+   ],
+   "nachbarn": [
+    "5851",
+    "5636",
+    "5646"
+   ]
+  },
+  "5624": {
+   "name": "Bussigny",
+   "amtlich": "Bussigny",
+   "slug": "bussigny",
+   "kanton": "VD",
+   "bezirk": "Ouest lausannois",
+   "plz": [
+    "1030"
+   ],
+   "nachbarn": [
+    "5621",
+    "5622",
+    "5583",
+    "5633",
+    "5635",
+    "5651",
+    "5503"
+   ]
+  },
+  "5627": {
+   "name": "Chavannes-près-Renens",
+   "amtlich": "Chavannes-près-Renens",
+   "slug": "chavannes-pres-renens",
+   "kanton": "VD",
+   "bezirk": "Ouest lausannois",
+   "plz": [
+    "1022"
+   ],
+   "nachbarn": [
+    "5635",
+    "5586",
+    "5591"
+   ]
+  },
+  "5628": {
+   "name": "Chigny",
+   "amtlich": "Chigny",
+   "slug": "chigny",
+   "kanton": "VD",
+   "bezirk": "Morges",
+   "plz": [
+    "1134"
+   ],
+   "nachbarn": [
+    "5639",
+    "5642",
+    "5649",
+    "5653"
+   ]
+  },
+  "5629": {
+   "name": "Clarmont",
+   "amtlich": "Clarmont",
+   "slug": "clarmont",
+   "kanton": "VD",
+   "bezirk": "Morges",
+   "plz": [
+    "1127"
+   ],
+   "nachbarn": [
+    "5634",
+    "5656",
+    "5650"
+   ]
+  },
+  "5631": {
+   "name": "Denens",
+   "amtlich": "Denens",
+   "slug": "denens",
+   "kanton": "VD",
+   "bezirk": "Morges",
+   "plz": [
+    "1135"
+   ],
+   "nachbarn": [
+    "5656",
+    "5639",
+    "5640",
+    "5652",
+    "5653",
+    "5655"
+   ]
+  },
+  "5632": {
+   "name": "Denges",
+   "amtlich": "Denges",
+   "slug": "denges",
+   "kanton": "VD",
+   "bezirk": "Morges",
+   "plz": [
+    "1026"
+   ],
+   "nachbarn": [
+    "5633",
+    "5635",
+    "5638",
+    "5643",
+    "5648"
+   ]
+  },
+  "5633": {
+   "name": "Echandens",
+   "amtlich": "Echandens",
+   "slug": "echandens",
+   "kanton": "VD",
+   "bezirk": "Morges",
+   "plz": [
+    "1026"
+   ],
+   "nachbarn": [
+    "5622",
+    "5624",
+    "5632",
+    "5635",
+    "5638"
+   ]
+  },
+  "5634": {
+   "name": "Echichens",
+   "amtlich": "Echichens",
+   "slug": "echichens",
+   "kanton": "VD",
+   "bezirk": "Morges",
+   "plz": [
+    "1114",
+    "1113",
+    "1112",
+    "1125"
+   ],
+   "nachbarn": [
+    "5621",
+    "5622",
+    "5629",
+    "5656",
+    "5638",
+    "5642",
+    "5645",
+    "5650",
+    "5653",
+    "5654"
+   ]
+  },
+  "5635": {
+   "name": "Ecublens",
+   "amtlich": "Ecublens (VD)",
+   "slug": "ecublens-vd",
+   "kanton": "VD",
+   "bezirk": "Ouest lausannois",
+   "plz": [
+    "1024",
+    "1015"
+   ],
+   "nachbarn": [
+    "5624",
+    "5627",
+    "5583",
+    "5632",
+    "5633",
+    "5591",
+    "5648"
+   ]
+  },
+  "5636": {
+   "name": "Etoy",
+   "amtlich": "Etoy",
+   "slug": "etoy",
+   "kanton": "VD",
+   "bezirk": "Morges",
+   "plz": [
+    "1163"
+   ],
+   "nachbarn": [
+    "5851",
+    "5422",
+    "5623",
+    "5637",
+    "5646",
+    "5652"
+   ]
+  },
+  "5637": {
+   "name": "Lavigny",
+   "amtlich": "Lavigny",
+   "slug": "lavigny",
+   "kanton": "VD",
+   "bezirk": "Morges",
+   "plz": [
+    "1175"
+   ],
+   "nachbarn": [
+    "5422",
+    "5636",
+    "5435",
+    "5652",
+    "5655"
+   ]
+  },
+  "5638": {
+   "name": "Lonay",
+   "amtlich": "Lonay",
+   "slug": "lonay",
+   "kanton": "VD",
+   "bezirk": "Morges",
+   "plz": [
+    "1027"
+   ],
+   "nachbarn": [
+    "5622",
+    "5632",
+    "5633",
+    "5634",
+    "5642",
+    "5643"
+   ]
+  },
+  "5639": {
+   "name": "Lully",
+   "amtlich": "Lully (VD)",
+   "slug": "lully-vd",
+   "kanton": "VD",
+   "bezirk": "Morges",
+   "plz": [
+    "1132",
+    "1162"
+   ],
+   "nachbarn": [
+    "5628",
+    "5631",
+    "5640",
+    "5646",
+    "5649",
+    "5653"
+   ]
+  },
+  "5640": {
+   "name": "Lussy-sur-Morges",
+   "amtlich": "Lussy-sur-Morges",
+   "slug": "lussy-sur-morges",
+   "kanton": "VD",
+   "bezirk": "Morges",
+   "plz": [
+    "1167"
+   ],
+   "nachbarn": [
+    "5631",
+    "5639",
+    "5646",
+    "5652"
+   ]
+  },
+  "5642": {
+   "name": "Morges",
+   "amtlich": "Morges",
+   "slug": "morges",
+   "kanton": "VD",
+   "bezirk": "Morges",
+   "plz": [
+    "1110"
+   ],
+   "nachbarn": [
+    "5628",
+    "5634",
+    "5638",
+    "5643",
+    "5649",
+    "5653"
+   ]
+  },
+  "5643": {
+   "name": "Préverenges",
+   "amtlich": "Préverenges",
+   "slug": "preverenges",
+   "kanton": "VD",
+   "bezirk": "Morges",
+   "plz": [
+    "1028"
+   ],
+   "nachbarn": [
+    "5632",
+    "5638",
+    "5642",
+    "5648"
+   ]
+  },
+  "5645": {
+   "name": "Romanel-sur-Morges",
+   "amtlich": "Romanel-sur-Morges",
+   "slug": "romanel-sur-morges",
+   "kanton": "VD",
+   "bezirk": "Morges",
+   "plz": [
+    "1122"
+   ],
+   "nachbarn": [
+    "5621",
+    "5622",
+    "5634"
+   ]
+  },
+  "5646": {
+   "name": "Saint-Prex",
+   "amtlich": "Saint-Prex",
+   "slug": "saint-prex",
+   "kanton": "VD",
+   "bezirk": "Morges",
+   "plz": [
+    "1162"
+   ],
+   "nachbarn": [
+    "5623",
+    "5636",
+    "5639",
+    "5640",
+    "5649",
+    "5652"
+   ]
+  },
+  "5648": {
+   "name": "Saint-Sulpice",
+   "amtlich": "Saint-Sulpice (VD)",
+   "slug": "saint-sulpice-vd",
+   "kanton": "VD",
+   "bezirk": "Ouest lausannois",
+   "plz": [
+    "1025"
+   ],
+   "nachbarn": [
+    "5632",
+    "5635",
+    "5586",
+    "5643"
+   ]
+  },
+  "5649": {
+   "name": "Tolochenaz",
+   "amtlich": "Tolochenaz",
+   "slug": "tolochenaz",
+   "kanton": "VD",
+   "bezirk": "Morges",
+   "plz": [
+    "1131"
+   ],
+   "nachbarn": [
+    "5628",
+    "5639",
+    "5642",
+    "5646"
+   ]
+  },
+  "5650": {
+   "name": "Vaux-sur-Morges",
+   "amtlich": "Vaux-sur-Morges",
+   "slug": "vaux-sur-morges",
+   "kanton": "VD",
+   "bezirk": "Morges",
+   "plz": [
+    "1126"
+   ],
+   "nachbarn": [
+    "5629",
+    "5634",
+    "5656",
+    "5653"
+   ]
+  },
+  "5651": {
+   "name": "Villars-Sainte-Croix",
+   "amtlich": "Villars-Sainte-Croix",
+   "slug": "villars-sainte-croix",
+   "kanton": "VD",
+   "bezirk": "Ouest lausannois",
+   "plz": [
+    "1029"
+   ],
+   "nachbarn": [
+    "5624",
+    "5583",
+    "5489",
+    "5503"
+   ]
+  },
+  "5652": {
+   "name": "Villars-sous-Yens",
+   "amtlich": "Villars-sous-Yens",
+   "slug": "villars-sous-yens",
+   "kanton": "VD",
+   "bezirk": "Morges",
+   "plz": [
+    "1168"
+   ],
+   "nachbarn": [
+    "5631",
+    "5636",
+    "5637",
+    "5640",
+    "5646",
+    "5655"
+   ]
+  },
+  "5653": {
+   "name": "Vufflens-le-Château",
+   "amtlich": "Vufflens-le-Château",
+   "slug": "vufflens-le-chateau",
+   "kanton": "VD",
+   "bezirk": "Morges",
+   "plz": [
+    "1134"
+   ],
+   "nachbarn": [
+    "5628",
+    "5631",
+    "5634",
+    "5656",
+    "5639",
+    "5642",
+    "5650"
+   ]
+  },
+  "5654": {
+   "name": "Vullierens",
+   "amtlich": "Vullierens",
+   "slug": "vullierens",
+   "kanton": "VD",
+   "bezirk": "Morges",
+   "plz": [
+    "1115"
+   ],
+   "nachbarn": [
+    "5621",
+    "5634",
+    "5484",
+    "5485",
+    "5656",
+    "5499"
+   ]
+  },
+  "5655": {
+   "name": "Yens",
+   "amtlich": "Yens",
+   "slug": "yens",
+   "kanton": "VD",
+   "bezirk": "Morges",
+   "plz": [
+    "1169"
+   ],
+   "nachbarn": [
+    "5423",
+    "5425",
+    "5631",
+    "5656",
+    "5637",
+    "5435",
+    "5652"
+   ]
+  },
+  "5656": {
+   "name": "Hautemorges",
+   "amtlich": "Hautemorges",
+   "slug": "hautemorges",
+   "kanton": "VD",
+   "bezirk": "Morges",
+   "plz": [
+    "1143",
+    "1142",
+    "1136",
+    "1141",
+    "1116",
+    "1128"
+   ],
+   "nachbarn": [
+    "5423",
+    "5475",
+    "5629",
+    "5631",
+    "5634",
+    "5485",
+    "5486",
+    "5488",
+    "5431",
+    "5492",
+    "5650",
+    "5653",
+    "5654",
+    "5655"
+   ]
+  },
+  "5661": {
+   "name": "Boulens",
+   "amtlich": "Boulens",
+   "slug": "boulens",
+   "kanton": "VD",
+   "bezirk": "Gros-de-Vaud",
+   "plz": [
+    "1063"
+   ],
+   "nachbarn": [
+    "5512",
+    "5522",
+    "5693"
+   ]
+  },
+  "5663": {
+   "name": "Bussy-sur-Moudon",
+   "amtlich": "Bussy-sur-Moudon",
+   "slug": "bussy-sur-moudon",
+   "kanton": "VD",
+   "bezirk": "Broye-Vully",
+   "plz": [
+    "1514"
+   ],
+   "nachbarn": [
+    "5675",
+    "5693",
+    "5678"
+   ]
+  },
+  "5665": {
+   "name": "Chavannes-sur-Moudon",
+   "amtlich": "Chavannes-sur-Moudon",
+   "slug": "chavannes-sur-moudon",
+   "kanton": "VD",
+   "bezirk": "Broye-Vully",
+   "plz": [
+    "1512"
+   ],
+   "nachbarn": [
+    "5675",
+    "5678",
+    "2102",
+    "5803"
+   ]
+  },
+  "5671": {
+   "name": "Dompierre",
+   "amtlich": "Dompierre (VD)",
+   "slug": "dompierre-vd",
+   "kanton": "VD",
+   "bezirk": "Broye-Vully",
+   "plz": [
+    "1682"
+   ],
+   "nachbarn": [
+    "5674",
+    "5675",
+    "5683",
+    "2096",
+    "5831"
+   ]
+  },
+  "5673": {
+   "name": "Hermenches",
+   "amtlich": "Hermenches",
+   "slug": "hermenches",
+   "kanton": "VD",
+   "bezirk": "Broye-Vully",
+   "plz": [
+    "1513"
+   ],
+   "nachbarn": [
+    "5785",
+    "5804",
+    "5678",
+    "5798",
+    "5684",
+    "5688",
+    "5692"
+   ]
+  },
+  "5674": {
+   "name": "Lovatens",
+   "amtlich": "Lovatens",
+   "slug": "lovatens",
+   "kanton": "VD",
+   "bezirk": "Broye-Vully",
+   "plz": [
+    "1682"
+   ],
+   "nachbarn": [
+    "2063",
+    "5671",
+    "5675",
+    "5683"
+   ]
+  },
+  "5675": {
+   "name": "Lucens",
+   "amtlich": "Lucens",
+   "slug": "lucens",
+   "kanton": "VD",
+   "bezirk": "Broye-Vully",
+   "plz": [
+    "1522",
+    "1521",
+    "1683",
+    "1526"
+   ],
+   "nachbarn": [
+    "2063",
+    "5663",
+    "5665",
+    "5671",
+    "5674",
+    "5693",
+    "5678",
+    "2038",
+    "2099",
+    "2044",
+    "2102",
+    "5831",
+    "5690"
+   ]
+  },
+  "5678": {
+   "name": "Moudon",
+   "amtlich": "Moudon",
+   "slug": "moudon",
+   "kanton": "VD",
+   "bezirk": "Broye-Vully",
+   "plz": [
+    "1510"
+   ],
+   "nachbarn": [
+    "5663",
+    "5665",
+    "5673",
+    "5804",
+    "5675",
+    "5693",
+    "5684",
+    "5688",
+    "5803"
+   ]
+  },
+  "5680": {
+   "name": "Ogens",
+   "amtlich": "Ogens",
+   "slug": "ogens",
+   "kanton": "VD",
+   "bezirk": "Gros-de-Vaud",
+   "plz": [
+    "1045"
+   ],
+   "nachbarn": [
+    "5512",
+    "5903",
+    "5693",
+    "5923"
+   ]
+  },
+  "5683": {
+   "name": "Prévonloup",
+   "amtlich": "Prévonloup",
+   "slug": "prevonloup",
+   "kanton": "VD",
+   "bezirk": "Broye-Vully",
+   "plz": [
+    "1682"
+   ],
+   "nachbarn": [
+    "2063",
+    "5671",
+    "5674",
+    "2096"
+   ]
+  },
+  "5684": {
+   "name": "Rossenges",
+   "amtlich": "Rossenges",
+   "slug": "rossenges",
+   "kanton": "VD",
+   "bezirk": "Broye-Vully",
+   "plz": [
+    "1513"
+   ],
+   "nachbarn": [
+    "5673",
+    "5678",
+    "5688"
+   ]
+  },
+  "5688": {
+   "name": "Syens",
+   "amtlich": "Syens",
+   "slug": "syens",
+   "kanton": "VD",
+   "bezirk": "Broye-Vully",
+   "plz": [
+    "1510"
+   ],
+   "nachbarn": [
+    "5673",
+    "5678",
+    "5684",
+    "5692",
+    "5803"
+   ]
+  },
+  "5690": {
+   "name": "Villars-le-Comte",
+   "amtlich": "Villars-le-Comte",
+   "slug": "villars-le-comte",
+   "kanton": "VD",
+   "bezirk": "Broye-Vully",
+   "plz": [
+    "1515"
+   ],
+   "nachbarn": [
+    "5675",
+    "5693",
+    "2038"
+   ]
+  },
+  "5692": {
+   "name": "Vucherens",
+   "amtlich": "Vucherens",
+   "slug": "vucherens",
+   "kanton": "VD",
+   "bezirk": "Broye-Vully",
+   "plz": [
+    "1509"
+   ],
+   "nachbarn": [
+    "5673",
+    "5806",
+    "5798",
+    "5688",
+    "5803"
+   ]
+  },
+  "5693": {
+   "name": "Montanaire",
+   "amtlich": "Montanaire",
+   "slug": "montanaire",
+   "kanton": "VD",
+   "bezirk": "Gros-de-Vaud",
+   "plz": [
+    "1410",
+    "1063",
+    "1515",
+    "1409"
+   ],
+   "nachbarn": [
+    "5512",
+    "5903",
+    "5661",
+    "5663",
+    "5913",
+    "5912",
+    "2054",
+    "5522",
+    "5804",
+    "5675",
+    "5540",
+    "5678",
+    "5680",
+    "2038",
+    "5831",
+    "5690"
+   ]
+  },
+  "5701": {
+   "name": "Arnex-sur-Nyon",
+   "amtlich": "Arnex-sur-Nyon",
+   "slug": "arnex-sur-nyon",
+   "kanton": "VD",
+   "bezirk": "Nyon",
+   "plz": [
+    "1277"
+   ],
+   "nachbarn": [
+    "5706",
+    "5713",
+    "5714",
+    "5716"
+   ]
+  },
+  "5702": {
+   "name": "Arzier-Le Muids",
+   "amtlich": "Arzier-Le Muids",
+   "slug": "arzier-le-muids",
+   "kanton": "VD",
+   "bezirk": "Nyon",
+   "plz": [
+    "1273"
+   ],
+   "nachbarn": [
+    "5703",
+    "5718",
+    "5720",
+    "5940",
+    "5727",
+    "5732"
+   ]
+  },
+  "5703": {
+   "name": "Bassins",
+   "amtlich": "Bassins",
+   "slug": "bassins",
+   "kanton": "VD",
+   "bezirk": "Nyon",
+   "plz": [
+    "1269"
+   ],
+   "nachbarn": [
+    "5702",
+    "5704",
+    "5940",
+    "5731",
+    "5430",
+    "5732"
+   ]
+  },
+  "5704": {
+   "name": "Begnins",
+   "amtlich": "Begnins",
+   "slug": "begnins",
+   "kanton": "VD",
+   "bezirk": "Nyon",
+   "plz": [
+    "1268"
+   ],
+   "nachbarn": [
+    "5703",
+    "5854",
+    "5721",
+    "5731",
+    "5858",
+    "5732"
+   ]
+  },
+  "5705": {
+   "name": "Bogis-Bossey",
+   "amtlich": "Bogis-Bossey",
+   "slug": "bogis-bossey",
+   "kanton": "VD",
+   "bezirk": "Nyon",
+   "plz": [
+    "1279"
+   ],
+   "nachbarn": [
+    "5707",
+    "5714",
+    "6610",
+    "5717"
+   ]
+  },
+  "5706": {
+   "name": "Borex",
+   "amtlich": "Borex",
+   "slug": "borex",
+   "kanton": "VD",
+   "bezirk": "Nyon",
+   "plz": [
+    "1277"
+   ],
+   "nachbarn": [
+    "5701",
+    "5709",
+    "5714",
+    "5716",
+    "5722",
+    "5728"
+   ]
+  },
+  "5707": {
+   "name": "Chavannes-de-Bogis",
+   "amtlich": "Chavannes-de-Bogis",
+   "slug": "chavannes-de-bogis",
+   "kanton": "VD",
+   "bezirk": "Nyon",
+   "plz": [
+    "1279"
+   ],
+   "nachbarn": [
+    "5705",
+    "5711",
+    "6610",
+    "5717"
+   ]
+  },
+  "5708": {
+   "name": "Chavannes-des-Bois",
+   "amtlich": "Chavannes-des-Bois",
+   "slug": "chavannes-des-bois",
+   "kanton": "VD",
+   "bezirk": "Nyon",
+   "plz": [
+    "1290"
+   ],
+   "nachbarn": [
+    "5711",
+    "5723",
+    "5729",
+    "6644"
+   ]
+  },
+  "5709": {
+   "name": "Chéserex",
+   "amtlich": "Chéserex",
+   "slug": "cheserex",
+   "kanton": "VD",
+   "bezirk": "Nyon",
+   "plz": [
+    "1275"
+   ],
+   "nachbarn": [
+    "5706",
+    "5714",
+    "5719",
+    "5722",
+    "5726"
+   ]
+  },
+  "5710": {
+   "name": "Coinsins",
+   "amtlich": "Coinsins",
+   "slug": "coinsins",
+   "kanton": "VD",
+   "bezirk": "Nyon",
+   "plz": [
+    "1267"
+   ],
+   "nachbarn": [
+    "5715",
+    "5718",
+    "5725",
+    "5732"
+   ]
+  },
+  "5711": {
+   "name": "Commugny",
+   "amtlich": "Commugny",
+   "slug": "commugny",
+   "kanton": "VD",
+   "bezirk": "Nyon",
+   "plz": [
+    "1291"
+   ],
+   "nachbarn": [
+    "5707",
+    "5708",
+    "5712",
+    "5717",
+    "5729"
+   ]
+  },
+  "5712": {
+   "name": "Coppet",
+   "amtlich": "Coppet",
+   "slug": "coppet",
+   "kanton": "VD",
+   "bezirk": "Nyon",
+   "plz": [
+    "1296"
+   ],
+   "nachbarn": [
+    "5711",
+    "5717",
+    "6625",
+    "5729"
+   ]
+  },
+  "5713": {
+   "name": "Crans",
+   "amtlich": "Crans (VD)",
+   "slug": "crans-vd",
+   "kanton": "VD",
+   "bezirk": "Nyon",
+   "plz": [
+    "1299"
+   ],
+   "nachbarn": [
+    "5701",
+    "6610",
+    "5716",
+    "5724"
+   ]
+  },
+  "5714": {
+   "name": "Crassier",
+   "amtlich": "Crassier",
+   "slug": "crassier",
+   "kanton": "VD",
+   "bezirk": "Nyon",
+   "plz": [
+    "1263"
+   ],
+   "nachbarn": [
+    "5701",
+    "5705",
+    "5706",
+    "5709",
+    "6610",
+    "5726"
+   ]
+  },
+  "5715": {
+   "name": "Duillier",
+   "amtlich": "Duillier",
+   "slug": "duillier",
+   "kanton": "VD",
+   "bezirk": "Nyon",
+   "plz": [
+    "1266"
+   ],
+   "nachbarn": [
+    "5710",
+    "5718",
+    "5720",
+    "5724",
+    "5725",
+    "5730"
+   ]
+  },
+  "5716": {
+   "name": "Eysins",
+   "amtlich": "Eysins",
+   "slug": "eysins",
+   "kanton": "VD",
+   "bezirk": "Nyon",
+   "plz": [
+    "1262"
+   ],
+   "nachbarn": [
+    "5701",
+    "5706",
+    "5713",
+    "5724",
+    "5728"
+   ]
+  },
+  "5717": {
+   "name": "Founex",
+   "amtlich": "Founex",
+   "slug": "founex",
+   "kanton": "VD",
+   "bezirk": "Nyon",
+   "plz": [
+    "1297"
+   ],
+   "nachbarn": [
+    "5705",
+    "5707",
+    "5711",
+    "5712",
+    "6610"
+   ]
+  },
+  "5718": {
+   "name": "Genolier",
+   "amtlich": "Genolier",
+   "slug": "genolier",
+   "kanton": "VD",
+   "bezirk": "Nyon",
+   "plz": [
+    "1272"
+   ],
+   "nachbarn": [
+    "5702",
+    "5710",
+    "5715",
+    "5720",
+    "5732"
+   ]
+  },
+  "5719": {
+   "name": "Gingins",
+   "amtlich": "Gingins",
+   "slug": "gingins",
+   "kanton": "VD",
+   "bezirk": "Nyon",
+   "plz": [
+    "1276"
+   ],
+   "nachbarn": [
+    "5709",
+    "5722",
+    "5726",
+    "5727",
+    "5730"
+   ]
+  },
+  "5720": {
+   "name": "Givrins",
+   "amtlich": "Givrins",
+   "slug": "givrins",
+   "kanton": "VD",
+   "bezirk": "Nyon",
+   "plz": [
+    "1271"
+   ],
+   "nachbarn": [
+    "5702",
+    "5715",
+    "5718",
+    "5727",
+    "5730"
+   ]
+  },
+  "5721": {
+   "name": "Gland",
+   "amtlich": "Gland",
+   "slug": "gland",
+   "kanton": "VD",
+   "bezirk": "Nyon",
+   "plz": [
+    "1196"
+   ],
+   "nachbarn": [
+    "5704",
+    "5855",
+    "5858",
+    "5725",
+    "5732"
+   ]
+  },
+  "5722": {
+   "name": "Grens",
+   "amtlich": "Grens",
+   "slug": "grens",
+   "kanton": "VD",
+   "bezirk": "Nyon",
+   "plz": [
+    "1274"
+   ],
+   "nachbarn": [
+    "5706",
+    "5709",
+    "5719",
+    "5724",
+    "5728",
+    "5730"
+   ]
+  },
+  "5723": {
+   "name": "Mies",
+   "amtlich": "Mies",
+   "slug": "mies",
+   "kanton": "VD",
+   "bezirk": "Nyon",
+   "plz": [
+    "1295"
+   ],
+   "nachbarn": [
+    "6602",
+    "5708",
+    "5729",
+    "6644"
+   ]
+  },
+  "5724": {
+   "name": "Nyon",
+   "amtlich": "Nyon",
+   "slug": "nyon",
+   "kanton": "VD",
+   "bezirk": "Nyon",
+   "plz": [
+    "1260"
+   ],
+   "nachbarn": [
+    "5713",
+    "5715",
+    "5716",
+    "5722",
+    "5725",
+    "5728",
+    "5730"
+   ]
+  },
+  "5725": {
+   "name": "Prangins",
+   "amtlich": "Prangins",
+   "slug": "prangins",
+   "kanton": "VD",
+   "bezirk": "Nyon",
+   "plz": [
+    "1197"
+   ],
+   "nachbarn": [
+    "5710",
+    "5715",
+    "5721",
+    "5724",
+    "5732"
+   ]
+  },
+  "5726": {
+   "name": "La Rippe",
+   "amtlich": "La Rippe",
+   "slug": "la-rippe",
+   "kanton": "VD",
+   "bezirk": "Nyon",
+   "plz": [
+    "1278"
+   ],
+   "nachbarn": [
+    "5709",
+    "5714",
+    "5719"
+   ]
+  },
+  "5727": {
+   "name": "Saint-Cergue",
+   "amtlich": "Saint-Cergue",
+   "slug": "saint-cergue",
+   "kanton": "VD",
+   "bezirk": "Nyon",
+   "plz": [
+    "1264",
+    "1265"
+   ],
+   "nachbarn": [
+    "5702",
+    "5719",
+    "5720",
+    "5730"
+   ]
+  },
+  "5728": {
+   "name": "Signy-Avenex",
+   "amtlich": "Signy-Avenex",
+   "slug": "signy-avenex",
+   "kanton": "VD",
+   "bezirk": "Nyon",
+   "plz": [
+    "1274"
+   ],
+   "nachbarn": [
+    "5706",
+    "5716",
+    "5722",
+    "5724"
+   ]
+  },
+  "5729": {
+   "name": "Tannay",
+   "amtlich": "Tannay",
+   "slug": "tannay",
+   "kanton": "VD",
+   "bezirk": "Nyon",
+   "plz": [
+    "1295"
+   ],
+   "nachbarn": [
+    "6602",
+    "5708",
+    "5711",
+    "5712",
+    "6625",
+    "5723"
+   ]
+  },
+  "5730": {
+   "name": "Trélex",
+   "amtlich": "Trélex",
+   "slug": "trelex",
+   "kanton": "VD",
+   "bezirk": "Nyon",
+   "plz": [
+    "1270"
+   ],
+   "nachbarn": [
+    "5715",
+    "5719",
+    "5720",
+    "5722",
+    "5724",
+    "5727"
+   ]
+  },
+  "5731": {
+   "name": "Le Vaud",
+   "amtlich": "Le Vaud",
+   "slug": "le-vaud",
+   "kanton": "VD",
+   "bezirk": "Nyon",
+   "plz": [
+    "1261"
+   ],
+   "nachbarn": [
+    "5703",
+    "5704",
+    "5854",
+    "5430"
+   ]
+  },
+  "5732": {
+   "name": "Vich",
+   "amtlich": "Vich",
+   "slug": "vich",
+   "kanton": "VD",
+   "bezirk": "Nyon",
+   "plz": [
+    "1267"
+   ],
+   "nachbarn": [
+    "5702",
+    "5703",
+    "5704",
+    "5710",
+    "5718",
+    "5721",
+    "5725"
+   ]
+  },
+  "5741": {
+   "name": "L'Abergement",
+   "amtlich": "L'Abergement",
+   "slug": "l-abergement",
+   "kanton": "VD",
+   "bezirk": "Jura-Nord vaudois",
+   "plz": [
+    "1355",
+    "1357"
+   ],
+   "nachbarn": [
+    "5745",
+    "5750",
+    "5755",
+    "5760",
+    "5762"
+   ]
+  },
+  "5742": {
+   "name": "Agiez",
+   "amtlich": "Agiez",
+   "slug": "agiez",
+   "kanton": "VD",
+   "bezirk": "Jura-Nord vaudois",
+   "plz": [
+    "1352"
+   ],
+   "nachbarn": [
+    "5743",
+    "5747",
+    "5748",
+    "5750",
+    "5756",
+    "5757"
+   ]
+  },
+  "5743": {
+   "name": "Arnex-sur-Orbe",
+   "amtlich": "Arnex-sur-Orbe",
+   "slug": "arnex-sur-orbe",
+   "kanton": "VD",
+   "bezirk": "Jura-Nord vaudois",
+   "plz": [
+    "1321"
+   ],
+   "nachbarn": [
+    "5742",
+    "5746",
+    "5747",
+    "5749",
+    "5752",
+    "5498",
+    "5757",
+    "5497"
+   ]
+  },
+  "5744": {
+   "name": "Ballaigues",
+   "amtlich": "Ballaigues",
+   "slug": "ballaigues",
+   "kanton": "VD",
+   "bezirk": "Jura-Nord vaudois",
+   "plz": [
+    "1338"
+   ],
+   "nachbarn": [
+    "5750",
+    "5755",
+    "5764"
+   ]
+  },
+  "5745": {
+   "name": "Baulmes",
+   "amtlich": "Baulmes",
+   "slug": "baulmes",
+   "kanton": "VD",
+   "bezirk": "Jura-Nord vaudois",
+   "plz": [
+    "1446"
+   ],
+   "nachbarn": [
+    "5905",
+    "5741",
+    "5760",
+    "5568",
+    "5766"
+   ]
+  },
+  "5746": {
+   "name": "Bavois",
+   "amtlich": "Bavois",
+   "slug": "bavois",
+   "kanton": "VD",
+   "bezirk": "Jura-Nord vaudois",
+   "plz": [
+    "1372"
+   ],
+   "nachbarn": [
+    "5743",
+    "5749",
+    "5482",
+    "5541",
+    "5493",
+    "5529",
+    "5531",
+    "5497"
+   ]
+  },
+  "5747": {
+   "name": "Bofflens",
+   "amtlich": "Bofflens",
+   "slug": "bofflens",
+   "kanton": "VD",
+   "bezirk": "Jura-Nord vaudois",
+   "plz": [
+    "1353"
+   ],
+   "nachbarn": [
+    "5742",
+    "5743",
+    "5748",
+    "5752",
+    "5761"
+   ]
+  },
+  "5748": {
+   "name": "Bretonnières",
+   "amtlich": "Bretonnières",
+   "slug": "bretonnieres",
+   "kanton": "VD",
+   "bezirk": "Jura-Nord vaudois",
+   "plz": [
+    "1329"
+   ],
+   "nachbarn": [
+    "5742",
+    "5747",
+    "5750",
+    "5759",
+    "5761"
+   ]
+  },
+  "5749": {
+   "name": "Chavornay",
+   "amtlich": "Chavornay",
+   "slug": "chavornay",
+   "kanton": "VD",
+   "bezirk": "Jura-Nord vaudois",
+   "plz": [
+    "1373",
+    "1374",
+    "1435"
+   ],
+   "nachbarn": [
+    "5743",
+    "5746",
+    "5914",
+    "5520",
+    "5757",
+    "5531",
+    "5929",
+    "5539"
+   ]
+  },
+  "5750": {
+   "name": "Les Clées",
+   "amtlich": "Les Clées",
+   "slug": "les-clees",
+   "kanton": "VD",
+   "bezirk": "Jura-Nord vaudois",
+   "plz": [
+    "1356"
+   ],
+   "nachbarn": [
+    "5742",
+    "5744",
+    "5748",
+    "5741",
+    "5755",
+    "5756",
+    "5759",
+    "5762",
+    "5764"
+   ]
+  },
+  "5752": {
+   "name": "Croy",
+   "amtlich": "Croy",
+   "slug": "croy",
+   "kanton": "VD",
+   "bezirk": "Jura-Nord vaudois",
+   "plz": [
+    "1322"
+   ],
+   "nachbarn": [
+    "5743",
+    "5747",
+    "5483",
+    "5498",
+    "5490",
+    "5761"
+   ]
+  },
+  "5754": {
+   "name": "Juriens",
+   "amtlich": "Juriens",
+   "slug": "juriens",
+   "kanton": "VD",
+   "bezirk": "Jura-Nord vaudois",
+   "plz": [
+    "1326"
+   ],
+   "nachbarn": [
+    "5758",
+    "5490",
+    "5491",
+    "5761",
+    "5765"
+   ]
+  },
+  "5755": {
+   "name": "Lignerolle",
+   "amtlich": "Lignerolle",
+   "slug": "lignerolle",
+   "kanton": "VD",
+   "bezirk": "Jura-Nord vaudois",
+   "plz": [
+    "1357"
+   ],
+   "nachbarn": [
+    "5744",
+    "5741",
+    "5750"
+   ]
+  },
+  "5756": {
+   "name": "Montcherand",
+   "amtlich": "Montcherand",
+   "slug": "montcherand",
+   "kanton": "VD",
+   "bezirk": "Jura-Nord vaudois",
+   "plz": [
+    "1354"
+   ],
+   "nachbarn": [
+    "5742",
+    "5750",
+    "5757",
+    "5762",
+    "5763"
+   ]
+  },
+  "5757": {
+   "name": "Orbe",
+   "amtlich": "Orbe",
+   "slug": "orbe",
+   "kanton": "VD",
+   "bezirk": "Jura-Nord vaudois",
+   "plz": [
+    "1350"
+   ],
+   "nachbarn": [
+    "5742",
+    "5743",
+    "5749",
+    "5914",
+    "5941",
+    "5756",
+    "5763"
+   ]
+  },
+  "5758": {
+   "name": "La Praz",
+   "amtlich": "La Praz",
+   "slug": "la-praz",
+   "kanton": "VD",
+   "bezirk": "Jura-Nord vaudois",
+   "plz": [
+    "1148"
+   ],
+   "nachbarn": [
+    "5754",
+    "5490",
+    "5491"
+   ]
+  },
+  "5759": {
+   "name": "Premier",
+   "amtlich": "Premier",
+   "slug": "premier",
+   "kanton": "VD",
+   "bezirk": "Jura-Nord vaudois",
+   "plz": [
+    "1324"
+   ],
+   "nachbarn": [
+    "5748",
+    "5750",
+    "5761",
+    "5764",
+    "5765"
+   ]
+  },
+  "5760": {
+   "name": "Rances",
+   "amtlich": "Rances",
+   "slug": "rances",
+   "kanton": "VD",
+   "bezirk": "Jura-Nord vaudois",
+   "plz": [
+    "1439"
+   ],
+   "nachbarn": [
+    "5745",
+    "5905",
+    "5741",
+    "5941",
+    "5762",
+    "5763"
+   ]
+  },
+  "5761": {
+   "name": "Romainmôtier-Envy",
+   "amtlich": "Romainmôtier-Envy",
+   "slug": "romainmotier-envy",
+   "kanton": "VD",
+   "bezirk": "Jura-Nord vaudois",
+   "plz": [
+    "1323"
+   ],
+   "nachbarn": [
+    "5747",
+    "5748",
+    "5752",
+    "5483",
+    "5754",
+    "5498",
+    "5490",
+    "5759",
+    "5765"
+   ]
+  },
+  "5762": {
+   "name": "Sergey",
+   "amtlich": "Sergey",
+   "slug": "sergey",
+   "kanton": "VD",
+   "bezirk": "Jura-Nord vaudois",
+   "plz": [
+    "1355"
+   ],
+   "nachbarn": [
+    "5741",
+    "5750",
+    "5756",
+    "5760",
+    "5763"
+   ]
+  },
+  "5763": {
+   "name": "Valeyres-sous-Rances",
+   "amtlich": "Valeyres-sous-Rances",
+   "slug": "valeyres-sous-rances",
+   "kanton": "VD",
+   "bezirk": "Jura-Nord vaudois",
+   "plz": [
+    "1358"
+   ],
+   "nachbarn": [
+    "5941",
+    "5756",
+    "5757",
+    "5760",
+    "5762"
+   ]
+  },
+  "5764": {
+   "name": "Vallorbe",
+   "amtlich": "Vallorbe",
+   "slug": "vallorbe",
+   "kanton": "VD",
+   "bezirk": "Jura-Nord vaudois",
+   "plz": [
+    "1337"
+   ],
+   "nachbarn": [
+    "5744",
+    "5940",
+    "5750",
+    "5759",
+    "5765"
+   ]
+  },
+  "5765": {
+   "name": "Vaulion",
+   "amtlich": "Vaulion",
+   "slug": "vaulion",
+   "kanton": "VD",
+   "bezirk": "Jura-Nord vaudois",
+   "plz": [
+    "1325"
+   ],
+   "nachbarn": [
+    "5754",
+    "5940",
+    "5491",
+    "5759",
+    "5761",
+    "5764"
+   ]
+  },
+  "5766": {
+   "name": "Vuiteboeuf",
+   "amtlich": "Vuiteboeuf",
+   "slug": "vuiteboeuf",
+   "kanton": "VD",
+   "bezirk": "Jura-Nord vaudois",
+   "plz": [
+    "1445"
+   ],
+   "nachbarn": [
+    "5745",
+    "5552",
+    "5905",
+    "5924",
+    "5568",
+    "5937"
+   ]
+  },
+  "5785": {
+   "name": "Corcelles-le-Jorat",
+   "amtlich": "Corcelles-le-Jorat",
+   "slug": "corcelles-le-jorat",
+   "kanton": "VD",
+   "bezirk": "Broye-Vully",
+   "plz": [
+    "1082"
+   ],
+   "nachbarn": [
+    "5523",
+    "5673",
+    "5804",
+    "5792",
+    "5798"
+   ]
+  },
+  "5790": {
+   "name": "Maracon",
+   "amtlich": "Maracon",
+   "slug": "maracon",
+   "kanton": "VD",
+   "bezirk": "Lavaux-Oron",
+   "plz": [
+    "1613"
+   ],
+   "nachbarn": [
+    "2325",
+    "5805",
+    "2333",
+    "2335",
+    "2336"
+   ]
+  },
+  "5792": {
+   "name": "Montpreveyres",
+   "amtlich": "Montpreveyres",
+   "slug": "montpreveyres",
+   "kanton": "VD",
+   "bezirk": "Lavaux-Oron",
+   "plz": [
+    "1081"
+   ],
+   "nachbarn": [
+    "5785",
+    "5523",
+    "5806",
+    "5586",
+    "5798",
+    "5611",
+    "5799"
+   ]
+  },
+  "5798": {
+   "name": "Ropraz",
+   "amtlich": "Ropraz",
+   "slug": "ropraz",
+   "kanton": "VD",
+   "bezirk": "Broye-Vully",
+   "plz": [
+    "1088"
+   ],
+   "nachbarn": [
+    "5785",
+    "5673",
+    "5806",
+    "5792",
+    "5692"
+   ]
+  },
+  "5799": {
+   "name": "Servion",
+   "amtlich": "Servion",
+   "slug": "servion",
+   "kanton": "VD",
+   "bezirk": "Lavaux-Oron",
+   "plz": [
+    "1077",
+    "1080"
+   ],
+   "nachbarn": [
+    "5604",
+    "5806",
+    "5792",
+    "5805",
+    "2097",
+    "5611"
+   ]
+  },
+  "5803": {
+   "name": "Vulliens",
+   "amtlich": "Vulliens",
+   "slug": "vulliens",
+   "kanton": "VD",
+   "bezirk": "Broye-Vully",
+   "plz": [
+    "1085"
+   ],
+   "nachbarn": [
+    "5665",
+    "5806",
+    "5678",
+    "2097",
+    "5688",
+    "2102",
+    "5692"
+   ]
+  },
+  "5804": {
+   "name": "Jorat-Menthue",
+   "amtlich": "Jorat-Menthue",
+   "slug": "jorat-menthue",
+   "kanton": "VD",
+   "bezirk": "Gros-de-Vaud",
+   "plz": [
+    "1058",
+    "1062",
+    "1059",
+    "1041",
+    "1061"
+   ],
+   "nachbarn": [
+    "5785",
+    "5523",
+    "5673",
+    "5693",
+    "5540",
+    "5678",
+    "5533"
+   ]
+  },
+  "5805": {
+   "name": "Oron",
+   "amtlich": "Oron",
+   "slug": "oron",
+   "kanton": "VD",
+   "bezirk": "Lavaux-Oron",
+   "plz": [
+    "1607",
+    "1612",
+    "1610",
+    "1608",
+    "1078"
+   ],
+   "nachbarn": [
+    "2321",
+    "2323",
+    "5604",
+    "2328",
+    "2337",
+    "5790",
+    "5607",
+    "2333",
+    "2097",
+    "2335",
+    "5799"
+   ]
+  },
+  "5806": {
+   "name": "Jorat-Mézières",
+   "amtlich": "Jorat-Mézières",
+   "slug": "jorat-mezieres",
+   "kanton": "VD",
+   "bezirk": "Lavaux-Oron",
+   "plz": [
+    "1084",
+    "1083",
+    "1076"
+   ],
+   "nachbarn": [
+    "5792",
+    "5798",
+    "2097",
+    "5799",
+    "5692",
+    "5803"
+   ]
+  },
+  "5812": {
+   "name": "Champtauroz",
+   "amtlich": "Champtauroz",
+   "slug": "champtauroz",
+   "kanton": "VD",
+   "bezirk": "Broye-Vully",
+   "plz": [
+    "1537"
+   ],
+   "nachbarn": [
+    "5907",
+    "5908",
+    "5912",
+    "2054",
+    "5828",
+    "5831"
+   ]
+  },
+  "5813": {
+   "name": "Chevroux",
+   "amtlich": "Chevroux",
+   "slug": "chevroux",
+   "kanton": "VD",
+   "bezirk": "Broye-Vully",
+   "plz": [
+    "1545"
+   ],
+   "nachbarn": [
+    "2054",
+    "2022",
+    "5817"
+   ]
+  },
+  "5816": {
+   "name": "Corcelles-près-Payerne",
+   "amtlich": "Corcelles-près-Payerne",
+   "slug": "corcelles-pres-payerne",
+   "kanton": "VD",
+   "bezirk": "Broye-Vully",
+   "plz": [
+    "1562"
+   ],
+   "nachbarn": [
+    "2053",
+    "5817",
+    "5821",
+    "2029",
+    "5822",
+    "2045"
+   ]
+  },
+  "5817": {
+   "name": "Grandcour",
+   "amtlich": "Grandcour",
+   "slug": "grandcour",
+   "kanton": "VD",
+   "bezirk": "Broye-Vully",
+   "plz": [
+    "1543"
+   ],
+   "nachbarn": [
+    "5813",
+    "5816",
+    "2054",
+    "2022",
+    "5822",
+    "2045"
+   ]
+  },
+  "5819": {
+   "name": "Henniez",
+   "amtlich": "Henniez",
+   "slug": "henniez",
+   "kanton": "VD",
+   "bezirk": "Broye-Vully",
+   "plz": [
+    "1525"
+   ],
+   "nachbarn": [
+    "2044",
+    "5831",
+    "5830"
+   ]
+  },
+  "5821": {
+   "name": "Missy",
+   "amtlich": "Missy",
+   "slug": "missy",
+   "kanton": "VD",
+   "bezirk": "Broye-Vully",
+   "plz": [
+    "1565"
+   ],
+   "nachbarn": [
+    "2053",
+    "5816",
+    "2041",
+    "2045"
+   ]
+  },
+  "5822": {
+   "name": "Payerne",
+   "amtlich": "Payerne",
+   "slug": "payerne",
+   "kanton": "VD",
+   "bezirk": "Broye-Vully",
+   "plz": [
+    "1530",
+    "1551"
+   ],
+   "nachbarn": [
+    "5816",
+    "2011",
+    "2054",
+    "2056",
+    "5817",
+    "2029",
+    "2115",
+    "5827"
+   ]
+  },
+  "5827": {
+   "name": "Trey",
+   "amtlich": "Trey",
+   "slug": "trey",
+   "kanton": "VD",
+   "bezirk": "Broye-Vully",
+   "plz": [
+    "1552"
+   ],
+   "nachbarn": [
+    "2068",
+    "2056",
+    "5822",
+    "2115",
+    "5831"
+   ]
+  },
+  "5828": {
+   "name": "Treytorrens (Payerne)",
+   "amtlich": "Treytorrens (Payerne)",
+   "slug": "treytorrens-payerne",
+   "kanton": "VD",
+   "bezirk": "Broye-Vully",
+   "plz": [
+    "1538"
+   ],
+   "nachbarn": [
+    "5812",
+    "5907",
+    "2054",
+    "2035",
+    "5831"
+   ]
+  },
+  "5830": {
+   "name": "Villarzel",
+   "amtlich": "Villarzel",
+   "slug": "villarzel",
+   "kanton": "VD",
+   "bezirk": "Broye-Vully",
+   "plz": [
+    "1555",
+    "1554"
+   ],
+   "nachbarn": [
+    "2068",
+    "5819",
+    "2096",
+    "5831",
+    "2117"
+   ]
+  },
+  "5831": {
+   "name": "Valbroye",
+   "amtlich": "Valbroye",
+   "slug": "valbroye",
+   "kanton": "VD",
+   "bezirk": "Broye-Vully",
+   "plz": [
+    "1523",
+    "1535",
+    "1536",
+    "1525",
+    "1534",
+    "1682",
+    "1524"
+   ],
+   "nachbarn": [
+    "5812",
+    "2068",
+    "5671",
+    "2054",
+    "2056",
+    "5819",
+    "2050",
+    "5675",
+    "5693",
+    "2035",
+    "2038",
+    "2096",
+    "2044",
+    "5827",
+    "5828",
+    "5830"
+   ]
+  },
+  "5841": {
+   "name": "Château-d'Oex",
+   "amtlich": "Château-d'Oex",
+   "slug": "chateau-d-oex",
+   "kanton": "VD",
+   "bezirk": "Riviera-Pays-d'Enhaut",
+   "plz": [
+    "1660"
+   ],
+   "nachbarn": [
+    "2134",
+    "841",
+    "2121",
+    "5410",
+    "5411",
+    "5842",
+    "5843",
+    "843",
+    "2163",
+    "5414"
+   ]
+  },
+  "5842": {
+   "name": "Rossinière",
+   "amtlich": "Rossinière",
+   "slug": "rossiniere",
+   "kanton": "VD",
+   "bezirk": "Riviera-Pays-d'Enhaut",
+   "plz": [
+    "1658"
+   ],
+   "nachbarn": [
+    "5841",
+    "2121",
+    "5891",
+    "5414"
+   ]
+  },
+  "5843": {
+   "name": "Rougemont",
+   "amtlich": "Rougemont",
+   "slug": "rougemont",
+   "kanton": "VD",
+   "bezirk": "Riviera-Pays-d'Enhaut",
+   "plz": [
+    "1659"
+   ],
+   "nachbarn": [
+    "5841",
+    "843",
+    "2163"
+   ]
+  },
+  "5851": {
+   "name": "Allaman",
+   "amtlich": "Allaman",
+   "slug": "allaman",
+   "kanton": "VD",
+   "bezirk": "Morges",
+   "plz": [
+    "1165"
+   ],
+   "nachbarn": [
+    "5422",
+    "5623",
+    "5636",
+    "5427",
+    "5860"
+   ]
+  },
+  "5852": {
+   "name": "Bursinel",
+   "amtlich": "Bursinel",
+   "slug": "bursinel",
+   "kanton": "VD",
+   "bezirk": "Nyon",
+   "plz": [
+    "1195"
+   ],
+   "nachbarn": [
+    "5853",
+    "5855",
+    "5857",
+    "5861"
+   ]
+  },
+  "5853": {
+   "name": "Bursins",
+   "amtlich": "Bursins",
+   "slug": "bursins",
+   "kanton": "VD",
+   "bezirk": "Nyon",
+   "plz": [
+    "1183",
+    "1268"
+   ],
+   "nachbarn": [
+    "5852",
+    "5854",
+    "5855",
+    "5857",
+    "5858",
+    "5863"
+   ]
+  },
+  "5854": {
+   "name": "Burtigny",
+   "amtlich": "Burtigny",
+   "slug": "burtigny",
+   "kanton": "VD",
+   "bezirk": "Nyon",
+   "plz": [
+    "1268"
+   ],
+   "nachbarn": [
+    "5704",
+    "5853",
+    "5856",
+    "5857",
+    "5428",
+    "5731",
+    "5429",
+    "5858",
+    "5430",
+    "5863"
+   ]
+  },
+  "5855": {
+   "name": "Dully",
+   "amtlich": "Dully",
+   "slug": "dully",
+   "kanton": "VD",
+   "bezirk": "Nyon",
+   "plz": [
+    "1195"
+   ],
+   "nachbarn": [
+    "5852",
+    "5853",
+    "5721",
+    "5858"
+   ]
+  },
+  "5856": {
+   "name": "Essertines-sur-Rolle",
+   "amtlich": "Essertines-sur-Rolle",
+   "slug": "essertines-sur-rolle",
+   "kanton": "VD",
+   "bezirk": "Nyon",
+   "plz": [
+    "1186"
+   ],
+   "nachbarn": [
+    "5422",
+    "5426",
+    "5854",
+    "5857",
+    "5428",
+    "5859",
+    "5862"
+   ]
+  },
+  "5857": {
+   "name": "Gilly",
+   "amtlich": "Gilly",
+   "slug": "gilly",
+   "kanton": "VD",
+   "bezirk": "Nyon",
+   "plz": [
+    "1182",
+    "1180"
+   ],
+   "nachbarn": [
+    "5852",
+    "5853",
+    "5854",
+    "5856",
+    "5861",
+    "5862"
+   ]
+  },
+  "5858": {
+   "name": "Luins",
+   "amtlich": "Luins",
+   "slug": "luins",
+   "kanton": "VD",
+   "bezirk": "Nyon",
+   "plz": [
+    "1184"
+   ],
+   "nachbarn": [
+    "5704",
+    "5853",
+    "5854",
+    "5855",
+    "5721",
+    "5863"
+   ]
+  },
+  "5859": {
+   "name": "Mont-sur-Rolle",
+   "amtlich": "Mont-sur-Rolle",
+   "slug": "mont-sur-rolle",
+   "kanton": "VD",
+   "bezirk": "Nyon",
+   "plz": [
+    "1185"
+   ],
+   "nachbarn": [
+    "5426",
+    "5856",
+    "5860",
+    "5861",
+    "5862"
+   ]
+  },
+  "5860": {
+   "name": "Perroy",
+   "amtlich": "Perroy",
+   "slug": "perroy",
+   "kanton": "VD",
+   "bezirk": "Nyon",
+   "plz": [
+    "1166"
+   ],
+   "nachbarn": [
+    "5851",
+    "5426",
+    "5427",
+    "5859",
+    "5861"
+   ]
+  },
+  "5861": {
+   "name": "Rolle",
+   "amtlich": "Rolle",
+   "slug": "rolle",
+   "kanton": "VD",
+   "bezirk": "Nyon",
+   "plz": [
+    "1180"
+   ],
+   "nachbarn": [
+    "5852",
+    "5857",
+    "5859",
+    "5860",
+    "5862"
+   ]
+  },
+  "5862": {
+   "name": "Tartegnin",
+   "amtlich": "Tartegnin",
+   "slug": "tartegnin",
+   "kanton": "VD",
+   "bezirk": "Nyon",
+   "plz": [
+    "1180",
+    "1186"
+   ],
+   "nachbarn": [
+    "5856",
+    "5857",
+    "5859",
+    "5861"
+   ]
+  },
+  "5863": {
+   "name": "Vinzel",
+   "amtlich": "Vinzel",
+   "slug": "vinzel",
+   "kanton": "VD",
+   "bezirk": "Nyon",
+   "plz": [
+    "1184",
+    "1268"
+   ],
+   "nachbarn": [
+    "5853",
+    "5854",
+    "5858"
+   ]
+  },
+  "5882": {
+   "name": "Chardonne",
+   "amtlich": "Chardonne",
+   "slug": "chardonne",
+   "kanton": "VD",
+   "bezirk": "Riviera-Pays-d'Enhaut",
+   "plz": [
+    "1803",
+    "1801"
+   ],
+   "nachbarn": [
+    "2321",
+    "5883",
+    "5884",
+    "2328",
+    "5885",
+    "5607",
+    "5610"
+   ]
+  },
+  "5883": {
+   "name": "Corseaux",
+   "amtlich": "Corseaux",
+   "slug": "corseaux",
+   "kanton": "VD",
+   "bezirk": "Riviera-Pays-d'Enhaut",
+   "plz": [
+    "1802"
+   ],
+   "nachbarn": [
+    "5882",
+    "5884",
+    "5890"
+   ]
+  },
+  "5884": {
+   "name": "Corsier-sur-Vevey",
+   "amtlich": "Corsier-sur-Vevey",
+   "slug": "corsier-sur-vevey",
+   "kanton": "VD",
+   "bezirk": "Riviera-Pays-d'Enhaut",
+   "plz": [
+    "1808",
+    "1804",
+    "1809"
+   ],
+   "nachbarn": [
+    "2321",
+    "5892",
+    "5882",
+    "2325",
+    "5883",
+    "5885",
+    "2333",
+    "5890"
+   ]
+  },
+  "5885": {
+   "name": "Jongny",
+   "amtlich": "Jongny",
+   "slug": "jongny",
+   "kanton": "VD",
+   "bezirk": "Riviera-Pays-d'Enhaut",
+   "plz": [
+    "1805"
+   ],
+   "nachbarn": [
+    "2321",
+    "5882",
+    "5884"
+   ]
+  },
+  "5886": {
+   "name": "Montreux",
+   "amtlich": "Montreux",
+   "slug": "montreux",
+   "kanton": "VD",
+   "bezirk": "Riviera-Pays-d'Enhaut",
+   "plz": [
+    "1833",
+    "1815",
+    "1824",
+    "1820",
+    "1832",
+    "1823",
+    "1822",
+    "1816",
+    "1817"
+   ],
+   "nachbarn": [
+    "5892",
+    "2121",
+    "5889",
+    "5408",
+    "5891"
+   ]
+  },
+  "5889": {
+   "name": "La Tour-de-Peilz",
+   "amtlich": "La Tour-de-Peilz",
+   "slug": "la-tour-de-peilz",
+   "kanton": "VD",
+   "bezirk": "Riviera-Pays-d'Enhaut",
+   "plz": [
+    "1814"
+   ],
+   "nachbarn": [
+    "5892",
+    "5886",
+    "5408",
+    "5890"
+   ]
+  },
+  "5890": {
+   "name": "Vevey",
+   "amtlich": "Vevey",
+   "slug": "vevey",
+   "kanton": "VD",
+   "bezirk": "Riviera-Pays-d'Enhaut",
+   "plz": [
+    "1800"
+   ],
+   "nachbarn": [
+    "5892",
+    "5883",
+    "5884",
+    "5889",
+    "5408",
+    "6155"
+   ]
+  },
+  "5891": {
+   "name": "Veytaux",
+   "amtlich": "Veytaux",
+   "slug": "veytaux",
+   "kanton": "VD",
+   "bezirk": "Riviera-Pays-d'Enhaut",
+   "plz": [
+    "1820"
+   ],
+   "nachbarn": [
+    "2121",
+    "5886",
+    "5842",
+    "5414"
+   ]
+  },
+  "5892": {
+   "name": "Blonay - Saint-Légier",
+   "amtlich": "Blonay - Saint-Légier",
+   "slug": "blonay-saint-legier",
+   "kanton": "VD",
+   "bezirk": "Riviera-Pays-d'Enhaut",
+   "plz": [
+    "1807",
+    "1806"
+   ],
+   "nachbarn": [
+    "2325",
+    "5884",
+    "2121",
+    "5889",
+    "5886",
+    "5890"
+   ]
+  },
+  "5902": {
+   "name": "Belmont-sur-Yverdon",
+   "amtlich": "Belmont-sur-Yverdon",
+   "slug": "belmont-sur-yverdon",
+   "kanton": "VD",
+   "bezirk": "Jura-Nord vaudois",
+   "plz": [
+    "1432"
+   ],
+   "nachbarn": [
+    "5914",
+    "5520",
+    "5929",
+    "5938"
+   ]
+  },
+  "5903": {
+   "name": "Bioley-Magnoux",
+   "amtlich": "Bioley-Magnoux",
+   "slug": "bioley-magnoux",
+   "kanton": "VD",
+   "bezirk": "Jura-Nord vaudois",
+   "plz": [
+    "1407"
+   ],
+   "nachbarn": [
+    "5913",
+    "5693",
+    "5680",
+    "5923",
+    "5925"
+   ]
+  },
+  "5904": {
+   "name": "Chamblon",
+   "amtlich": "Chamblon",
+   "slug": "chamblon",
+   "kanton": "VD",
+   "bezirk": "Jura-Nord vaudois",
+   "plz": [
+    "1436"
+   ],
+   "nachbarn": [
+    "5905",
+    "5941",
+    "5922",
+    "5931"
+   ]
+  },
+  "5905": {
+   "name": "Champvent",
+   "amtlich": "Champvent",
+   "slug": "champvent",
+   "kanton": "VD",
+   "bezirk": "Jura-Nord vaudois",
+   "plz": [
+    "1443"
+   ],
+   "nachbarn": [
+    "5745",
+    "5904",
+    "5941",
+    "5922",
+    "5924",
+    "5760",
+    "5933",
+    "5766"
+   ]
+  },
+  "5907": {
+   "name": "Chavannes-le-Chêne",
+   "amtlich": "Chavannes-le-Chêne",
+   "slug": "chavannes-le-chene",
+   "kanton": "VD",
+   "bezirk": "Jura-Nord vaudois",
+   "plz": [
+    "1464"
+   ],
+   "nachbarn": [
+    "5812",
+    "2055",
+    "5908",
+    "2054",
+    "5921",
+    "5928",
+    "5828"
+   ]
+  },
+  "5908": {
+   "name": "Chêne-Pâquier",
+   "amtlich": "Chêne-Pâquier",
+   "slug": "chene-paquier",
+   "kanton": "VD",
+   "bezirk": "Jura-Nord vaudois",
+   "plz": [
+    "1464"
+   ],
+   "nachbarn": [
+    "5812",
+    "5907",
+    "5912",
+    "5921"
+   ]
+  },
+  "5909": {
+   "name": "Cheseaux-Noréaz",
+   "amtlich": "Cheseaux-Noréaz",
+   "slug": "cheseaux-noreaz",
+   "kanton": "VD",
+   "bezirk": "Jura-Nord vaudois",
+   "plz": [
+    "1400"
+   ],
+   "nachbarn": [
+    "5551",
+    "5911",
+    "5561",
+    "5565",
+    "5935",
+    "5938",
+    "5939"
+   ]
+  },
+  "5910": {
+   "name": "Cronay",
+   "amtlich": "Cronay",
+   "slug": "cronay",
+   "kanton": "VD",
+   "bezirk": "Jura-Nord vaudois",
+   "plz": [
+    "1406"
+   ],
+   "nachbarn": [
+    "5911",
+    "5913",
+    "5925",
+    "5926",
+    "5932",
+    "5939"
+   ]
+  },
+  "5911": {
+   "name": "Cuarny",
+   "amtlich": "Cuarny",
+   "slug": "cuarny",
+   "kanton": "VD",
+   "bezirk": "Jura-Nord vaudois",
+   "plz": [
+    "1404"
+   ],
+   "nachbarn": [
+    "5909",
+    "5910",
+    "5926",
+    "5935",
+    "5938",
+    "5939"
+   ]
+  },
+  "5912": {
+   "name": "Démoret",
+   "amtlich": "Démoret",
+   "slug": "demoret",
+   "kanton": "VD",
+   "bezirk": "Jura-Nord vaudois",
+   "plz": [
+    "1415"
+   ],
+   "nachbarn": [
+    "5812",
+    "5908",
+    "5913",
+    "2054",
+    "5921",
+    "5693"
+   ]
+  },
+  "5913": {
+   "name": "Donneloye",
+   "amtlich": "Donneloye",
+   "slug": "donneloye",
+   "kanton": "VD",
+   "bezirk": "Jura-Nord vaudois",
+   "plz": [
+    "1407",
+    "1408"
+   ],
+   "nachbarn": [
+    "5903",
+    "5910",
+    "5912",
+    "5921",
+    "5693",
+    "5925",
+    "5939"
+   ]
+  },
+  "5914": {
+   "name": "Ependes",
+   "amtlich": "Ependes (VD)",
+   "slug": "ependes-vd",
+   "kanton": "VD",
+   "bezirk": "Jura-Nord vaudois",
+   "plz": [
+    "1434"
+   ],
+   "nachbarn": [
+    "5902",
+    "5749",
+    "5941",
+    "5757",
+    "5929",
+    "5931",
+    "5938"
+   ]
+  },
+  "5921": {
+   "name": "Molondin",
+   "amtlich": "Molondin",
+   "slug": "molondin",
+   "kanton": "VD",
+   "bezirk": "Jura-Nord vaudois",
+   "plz": [
+    "1415"
+   ],
+   "nachbarn": [
+    "5907",
+    "5908",
+    "5913",
+    "5912",
+    "5928",
+    "5939"
+   ]
+  },
+  "5922": {
+   "name": "Montagny-près-Yverdon",
+   "amtlich": "Montagny-près-Yverdon",
+   "slug": "montagny-pres-yverdon",
+   "kanton": "VD",
+   "bezirk": "Jura-Nord vaudois",
+   "plz": [
+    "1442"
+   ],
+   "nachbarn": [
+    "5904",
+    "5905",
+    "5561",
+    "5931",
+    "5933",
+    "5938"
+   ]
+  },
+  "5923": {
+   "name": "Oppens",
+   "amtlich": "Oppens",
+   "slug": "oppens",
+   "kanton": "VD",
+   "bezirk": "Gros-de-Vaud",
+   "plz": [
+    "1047"
+   ],
+   "nachbarn": [
+    "5512",
+    "5903",
+    "5680",
+    "5925",
+    "5530",
+    "5534"
+   ]
+  },
+  "5924": {
+   "name": "Orges",
+   "amtlich": "Orges",
+   "slug": "orges",
+   "kanton": "VD",
+   "bezirk": "Jura-Nord vaudois",
+   "plz": [
+    "1430"
+   ],
+   "nachbarn": [
+    "5905",
+    "5559",
+    "5933",
+    "5937",
+    "5766"
+   ]
+  },
+  "5925": {
+   "name": "Orzens",
+   "amtlich": "Orzens",
+   "slug": "orzens",
+   "kanton": "VD",
+   "bezirk": "Jura-Nord vaudois",
+   "plz": [
+    "1413"
+   ],
+   "nachbarn": [
+    "5903",
+    "5910",
+    "5913",
+    "5520",
+    "5923",
+    "5530",
+    "5932"
+   ]
+  },
+  "5926": {
+   "name": "Pomy",
+   "amtlich": "Pomy",
+   "slug": "pomy",
+   "kanton": "VD",
+   "bezirk": "Jura-Nord vaudois",
+   "plz": [
+    "1405"
+   ],
+   "nachbarn": [
+    "5910",
+    "5911",
+    "5932",
+    "5934",
+    "5938"
+   ]
+  },
+  "5928": {
+   "name": "Rovray",
+   "amtlich": "Rovray",
+   "slug": "rovray",
+   "kanton": "VD",
+   "bezirk": "Jura-Nord vaudois",
+   "plz": [
+    "1463"
+   ],
+   "nachbarn": [
+    "5907",
+    "2055",
+    "5921",
+    "5939"
+   ]
+  },
+  "5929": {
+   "name": "Suchy",
+   "amtlich": "Suchy",
+   "slug": "suchy",
+   "kanton": "VD",
+   "bezirk": "Jura-Nord vaudois",
+   "plz": [
+    "1433"
+   ],
+   "nachbarn": [
+    "5902",
+    "5749",
+    "5914",
+    "5520"
+   ]
+  },
+  "5931": {
+   "name": "Treycovagnes",
+   "amtlich": "Treycovagnes",
+   "slug": "treycovagnes",
+   "kanton": "VD",
+   "bezirk": "Jura-Nord vaudois",
+   "plz": [
+    "1436"
+   ],
+   "nachbarn": [
+    "5904",
+    "5914",
+    "5941",
+    "5922",
+    "5938"
+   ]
+  },
+  "5932": {
+   "name": "Ursins",
+   "amtlich": "Ursins",
+   "slug": "ursins",
+   "kanton": "VD",
+   "bezirk": "Jura-Nord vaudois",
+   "plz": [
+    "1412"
+   ],
+   "nachbarn": [
+    "5910",
+    "5520",
+    "5925",
+    "5926",
+    "5934"
+   ]
+  },
+  "5933": {
+   "name": "Valeyres-sous-Montagny",
+   "amtlich": "Valeyres-sous-Montagny",
+   "slug": "valeyres-sous-montagny",
+   "kanton": "VD",
+   "bezirk": "Jura-Nord vaudois",
+   "plz": [
+    "1441"
+   ],
+   "nachbarn": [
+    "5905",
+    "5559",
+    "5561",
+    "5922",
+    "5924"
+   ]
+  },
+  "5934": {
+   "name": "Valeyres-sous-Ursins",
+   "amtlich": "Valeyres-sous-Ursins",
+   "slug": "valeyres-sous-ursins",
+   "kanton": "VD",
+   "bezirk": "Jura-Nord vaudois",
+   "plz": [
+    "1412"
+   ],
+   "nachbarn": [
+    "5520",
+    "5926",
+    "5932",
+    "5938"
+   ]
+  },
+  "5935": {
+   "name": "Villars-Epeney",
+   "amtlich": "Villars-Epeney",
+   "slug": "villars-epeney",
+   "kanton": "VD",
+   "bezirk": "Jura-Nord vaudois",
+   "plz": [
+    "1404"
+   ],
+   "nachbarn": [
+    "5909",
+    "5911",
+    "5939"
+   ]
+  },
+  "5937": {
+   "name": "Vugelles-La Mothe",
+   "amtlich": "Vugelles-La Mothe",
+   "slug": "vugelles-la-mothe",
+   "kanton": "VD",
+   "bezirk": "Jura-Nord vaudois",
+   "plz": [
+    "1431"
+   ],
+   "nachbarn": [
+    "5552",
+    "5559",
+    "5564",
+    "5924",
+    "5766"
+   ]
+  },
+  "5938": {
+   "name": "Yverdon-les-Bains",
+   "amtlich": "Yverdon-les-Bains",
+   "slug": "yverdon-les-bains",
+   "kanton": "VD",
+   "bezirk": "Jura-Nord vaudois",
+   "plz": [
+    "1400",
+    "1432"
+   ],
+   "nachbarn": [
+    "5902",
+    "5909",
+    "5911",
+    "5914",
+    "5520",
+    "5561",
+    "5922",
+    "5926",
+    "5931",
+    "5934"
+   ]
+  },
+  "5939": {
+   "name": "Yvonand",
+   "amtlich": "Yvonand",
+   "slug": "yvonand",
+   "kanton": "VD",
+   "bezirk": "Jura-Nord vaudois",
+   "plz": [
+    "1462"
+   ],
+   "nachbarn": [
+    "5909",
+    "2055",
+    "5555",
+    "5910",
+    "5911",
+    "5913",
+    "5921",
+    "5928",
+    "5935"
+   ]
+  },
+  "5940": {
+   "name": "La Vallée de Joux",
+   "amtlich": "La Vallée de Joux",
+   "slug": "la-vallee-de-joux",
+   "kanton": "VD",
+   "bezirk": "Jura-Nord vaudois",
+   "plz": [
+    "1348",
+    "1346",
+    "1345",
+    "1343",
+    "1341",
+    "1347",
+    "1344",
+    "1342"
+   ],
+   "nachbarn": [
+    "5702",
+    "5703",
+    "5424",
+    "5425",
+    "5428",
+    "5486",
+    "5429",
+    "5430",
+    "5491",
+    "5492",
+    "5434",
+    "5764",
+    "5765"
+   ]
+  },
+  "5941": {
+   "name": "Mathod-Suscévaz",
+   "amtlich": "Mathod-Suscévaz",
+   "slug": "mathod-suscevaz",
+   "kanton": "VD",
+   "bezirk": "Jura-Nord vaudois",
+   "plz": [
+    "1438",
+    "1437"
+   ],
+   "nachbarn": [
+    "5904",
+    "5905",
+    "5914",
+    "5757",
+    "5760",
+    "5931",
+    "5763"
+   ]
+  },
   "6002": {
    "name": "Brig-Glis",
    "amtlich": "Brig-Glis",
@@ -24383,6 +34300,200 @@
     "6009"
    ]
   },
+  "6021": {
+   "name": "Ardon",
+   "amtlich": "Ardon",
+   "slug": "ardon",
+   "kanton": "VS",
+   "bezirk": "Conthey",
+   "plz": [
+    "1957"
+   ],
+   "nachbarn": [
+    "6022",
+    "6023",
+    "6024",
+    "6025"
+   ]
+  },
+  "6022": {
+   "name": "Chamoson",
+   "amtlich": "Chamoson",
+   "slug": "chamoson",
+   "kanton": "VS",
+   "bezirk": "Conthey",
+   "plz": [
+    "1955"
+   ],
+   "nachbarn": [
+    "6021",
+    "5402",
+    "6023",
+    "6135",
+    "6024",
+    "6139"
+   ]
+  },
+  "6023": {
+   "name": "Conthey",
+   "amtlich": "Conthey",
+   "slug": "conthey",
+   "kanton": "VS",
+   "bezirk": "Conthey",
+   "plz": [
+    "1976",
+    "1964",
+    "1975"
+   ],
+   "nachbarn": [
+    "6021",
+    "5402",
+    "6022",
+    "6024",
+    "5411",
+    "6265",
+    "6266",
+    "6025"
+   ]
+  },
+  "6024": {
+   "name": "Nendaz",
+   "amtlich": "Nendaz",
+   "slug": "nendaz",
+   "kanton": "VS",
+   "bezirk": "Conthey",
+   "plz": [
+    "1997",
+    "1996",
+    "1993",
+    "1994"
+   ],
+   "nachbarn": [
+    "6021",
+    "6022",
+    "6023",
+    "6084",
+    "6134",
+    "6139",
+    "6266",
+    "6037",
+    "6089",
+    "6267",
+    "6025"
+   ]
+  },
+  "6025": {
+   "name": "Vétroz",
+   "amtlich": "Vétroz",
+   "slug": "vetroz",
+   "kanton": "VS",
+   "bezirk": "Conthey",
+   "plz": [
+    "1963",
+    "1976"
+   ],
+   "nachbarn": [
+    "6021",
+    "6023",
+    "6024"
+   ]
+  },
+  "6032": {
+   "name": "Bourg-Saint-Pierre",
+   "amtlich": "Bourg-Saint-Pierre",
+   "slug": "bourg-saint-pierre",
+   "kanton": "VS",
+   "bezirk": "Entremont",
+   "plz": [
+    "1946"
+   ],
+   "nachbarn": [
+    "6033",
+    "6034",
+    "6037"
+   ]
+  },
+  "6033": {
+   "name": "Liddes",
+   "amtlich": "Liddes",
+   "slug": "liddes",
+   "kanton": "VS",
+   "bezirk": "Entremont",
+   "plz": [
+    "1945"
+   ],
+   "nachbarn": [
+    "6032",
+    "6034",
+    "6037"
+   ]
+  },
+  "6034": {
+   "name": "Orsières",
+   "amtlich": "Orsières",
+   "slug": "orsieres",
+   "kanton": "VS",
+   "bezirk": "Entremont",
+   "plz": [
+    "1944",
+    "1943",
+    "1937",
+    "1938"
+   ],
+   "nachbarn": [
+    "6032",
+    "6131",
+    "6033",
+    "6137",
+    "6035",
+    "6142",
+    "6037"
+   ]
+  },
+  "6035": {
+   "name": "Sembrancher",
+   "amtlich": "Sembrancher",
+   "slug": "sembrancher",
+   "kanton": "VS",
+   "bezirk": "Entremont",
+   "plz": [
+    "1933"
+   ],
+   "nachbarn": [
+    "6131",
+    "6034",
+    "6037"
+   ]
+  },
+  "6037": {
+   "name": "Val de Bagnes",
+   "amtlich": "Val de Bagnes",
+   "slug": "val-de-bagnes",
+   "kanton": "VS",
+   "bezirk": "Entremont",
+   "plz": [
+    "1948",
+    "1936",
+    "1934",
+    "1947",
+    "1942",
+    "1941",
+    "1933"
+   ],
+   "nachbarn": [
+    "6032",
+    "6131",
+    "6083",
+    "6084",
+    "6033",
+    "6136",
+    "6024",
+    "6034",
+    "6139",
+    "6141",
+    "6035"
+   ]
+  },
   "6054": {
    "name": "Binn",
    "amtlich": "Binn",
@@ -24472,6 +34583,139 @@
     "782",
     "6076",
     "6078"
+   ]
+  },
+  "6078": {
+   "name": "Unnergoms",
+   "amtlich": "Unnergoms",
+   "slug": "unnergoms",
+   "kanton": "VS",
+   "bezirk": "Goms",
+   "plz": [
+    "3997",
+    "3984",
+    "3994"
+   ],
+   "nachbarn": [
+    "6205",
+    "6056",
+    "6058",
+    "6077",
+    "6177"
+   ]
+  },
+  "6082": {
+   "name": "Ayent",
+   "amtlich": "Ayent",
+   "slug": "ayent",
+   "kanton": "VS",
+   "bezirk": "Hérens",
+   "plz": [
+    "1972",
+    "1966"
+   ],
+   "nachbarn": [
+    "6261",
+    "6263",
+    "6239",
+    "842",
+    "792",
+    "6246",
+    "6265",
+    "6266"
+   ]
+  },
+  "6083": {
+   "name": "Evolène",
+   "amtlich": "Evolène",
+   "slug": "evolene",
+   "kanton": "VS",
+   "bezirk": "Hérens",
+   "plz": [
+    "1986",
+    "1985",
+    "1984",
+    "1983"
+   ],
+   "nachbarn": [
+    "6252",
+    "6084",
+    "6087",
+    "6037",
+    "6300"
+   ]
+  },
+  "6084": {
+   "name": "Hérémence",
+   "amtlich": "Hérémence",
+   "slug": "heremence",
+   "kanton": "VS",
+   "bezirk": "Hérens",
+   "plz": [
+    "1987"
+   ],
+   "nachbarn": [
+    "6083",
+    "6024",
+    "6087",
+    "6037",
+    "6089"
+   ]
+  },
+  "6087": {
+   "name": "Saint-Martin",
+   "amtlich": "Saint-Martin (VS)",
+   "slug": "saint-martin-vs",
+   "kanton": "VS",
+   "bezirk": "Hérens",
+   "plz": [
+    "1969",
+    "1982"
+   ],
+   "nachbarn": [
+    "6252",
+    "6083",
+    "6084",
+    "6090",
+    "6089"
+   ]
+  },
+  "6089": {
+   "name": "Vex",
+   "amtlich": "Vex",
+   "slug": "vex",
+   "kanton": "VS",
+   "bezirk": "Hérens",
+   "plz": [
+    "1981",
+    "1988",
+    "1992"
+   ],
+   "nachbarn": [
+    "6084",
+    "6090",
+    "6024",
+    "6087",
+    "6266"
+   ]
+  },
+  "6090": {
+   "name": "Mont-Noble",
+   "amtlich": "Mont-Noble",
+   "slug": "mont-noble",
+   "kanton": "VS",
+   "bezirk": "Hérens",
+   "plz": [
+    "1968",
+    "1973",
+    "1961"
+   ],
+   "nachbarn": [
+    "6252",
+    "6238",
+    "6087",
+    "6266",
+    "6089"
    ]
   },
   "6101": {
@@ -24693,6 +34937,341 @@
     "6287",
     "6292",
     "6204"
+   ]
+  },
+  "6131": {
+   "name": "Bovernier",
+   "amtlich": "Bovernier",
+   "slug": "bovernier",
+   "kanton": "VS",
+   "bezirk": "Martigny",
+   "plz": [
+    "1932"
+   ],
+   "nachbarn": [
+    "6136",
+    "6137",
+    "6034",
+    "6035",
+    "6037"
+   ]
+  },
+  "6133": {
+   "name": "Fully",
+   "amtlich": "Fully",
+   "slug": "fully",
+   "kanton": "VS",
+   "bezirk": "Martigny",
+   "plz": [
+    "1926"
+   ],
+   "nachbarn": [
+    "5402",
+    "6211",
+    "6212",
+    "6135",
+    "6136",
+    "6140",
+    "6141"
+   ]
+  },
+  "6134": {
+   "name": "Isérables",
+   "amtlich": "Isérables",
+   "slug": "iserables",
+   "kanton": "VS",
+   "bezirk": "Martigny",
+   "plz": [
+    "1914"
+   ],
+   "nachbarn": [
+    "6024",
+    "6139"
+   ]
+  },
+  "6135": {
+   "name": "Leytron",
+   "amtlich": "Leytron",
+   "slug": "leytron",
+   "kanton": "VS",
+   "bezirk": "Martigny",
+   "plz": [
+    "1911",
+    "1912"
+   ],
+   "nachbarn": [
+    "5402",
+    "6022",
+    "6133",
+    "6139",
+    "6140"
+   ]
+  },
+  "6136": {
+   "name": "Martigny",
+   "amtlich": "Martigny",
+   "slug": "martigny",
+   "kanton": "VS",
+   "bezirk": "Martigny",
+   "plz": [
+    "1920",
+    "1906",
+    "1927"
+   ],
+   "nachbarn": [
+    "6131",
+    "6212",
+    "6133",
+    "6137",
+    "6218",
+    "6141",
+    "6037",
+    "6219"
+   ]
+  },
+  "6137": {
+   "name": "Martigny-Combe",
+   "amtlich": "Martigny-Combe",
+   "slug": "martigny-combe",
+   "kanton": "VS",
+   "bezirk": "Martigny",
+   "plz": [
+    "1921",
+    "1928"
+   ],
+   "nachbarn": [
+    "6131",
+    "6136",
+    "6034",
+    "6218",
+    "6142"
+   ]
+  },
+  "6139": {
+   "name": "Riddes",
+   "amtlich": "Riddes",
+   "slug": "riddes",
+   "kanton": "VS",
+   "bezirk": "Martigny",
+   "plz": [
+    "1918",
+    "1908",
+    "1914"
+   ],
+   "nachbarn": [
+    "6022",
+    "6134",
+    "6135",
+    "6024",
+    "6140",
+    "6141",
+    "6037"
+   ]
+  },
+  "6140": {
+   "name": "Saillon",
+   "amtlich": "Saillon",
+   "slug": "saillon",
+   "kanton": "VS",
+   "bezirk": "Martigny",
+   "plz": [
+    "1913",
+    "1911"
+   ],
+   "nachbarn": [
+    "6133",
+    "6135",
+    "6139",
+    "6141"
+   ]
+  },
+  "6141": {
+   "name": "Saxon",
+   "amtlich": "Saxon",
+   "slug": "saxon",
+   "kanton": "VS",
+   "bezirk": "Martigny",
+   "plz": [
+    "1907"
+   ],
+   "nachbarn": [
+    "6133",
+    "6136",
+    "6139",
+    "6140",
+    "6037"
+   ]
+  },
+  "6142": {
+   "name": "Trient",
+   "amtlich": "Trient",
+   "slug": "trient",
+   "kanton": "VS",
+   "bezirk": "Martigny",
+   "plz": [
+    "1929"
+   ],
+   "nachbarn": [
+    "6214",
+    "6137",
+    "6034",
+    "6218"
+   ]
+  },
+  "6151": {
+   "name": "Champéry",
+   "amtlich": "Champéry",
+   "slug": "champery",
+   "kanton": "VS",
+   "bezirk": "Monthey",
+   "plz": [
+    "1874"
+   ],
+   "nachbarn": [
+    "6213",
+    "6157"
+   ]
+  },
+  "6152": {
+   "name": "Collombey-Muraz",
+   "amtlich": "Collombey-Muraz",
+   "slug": "collombey-muraz",
+   "kanton": "VS",
+   "bezirk": "Monthey",
+   "plz": [
+    "1893",
+    "1868"
+   ],
+   "nachbarn": [
+    "5401",
+    "6153",
+    "5409",
+    "6156",
+    "6158",
+    "6159"
+   ]
+  },
+  "6153": {
+   "name": "Monthey",
+   "amtlich": "Monthey",
+   "slug": "monthey",
+   "kanton": "VS",
+   "bezirk": "Monthey",
+   "plz": [
+    "1870",
+    "1871"
+   ],
+   "nachbarn": [
+    "5402",
+    "6152",
+    "6215",
+    "5409",
+    "6156",
+    "6157",
+    "6158",
+    "6220"
+   ]
+  },
+  "6154": {
+   "name": "Port-Valais",
+   "amtlich": "Port-Valais",
+   "slug": "port-valais",
+   "kanton": "VS",
+   "bezirk": "Monthey",
+   "plz": [
+    "1897"
+   ],
+   "nachbarn": [
+    "5403",
+    "5408",
+    "6155",
+    "6159"
+   ]
+  },
+  "6155": {
+   "name": "Saint-Gingolph",
+   "amtlich": "Saint-Gingolph",
+   "slug": "saint-gingolph",
+   "kanton": "VS",
+   "bezirk": "Monthey",
+   "plz": [
+    "1898"
+   ],
+   "nachbarn": [
+    "5408",
+    "6154",
+    "5890",
+    "6159"
+   ]
+  },
+  "6156": {
+   "name": "Troistorrents",
+   "amtlich": "Troistorrents",
+   "slug": "troistorrents",
+   "kanton": "VS",
+   "bezirk": "Monthey",
+   "plz": [
+    "1875",
+    "1872"
+   ],
+   "nachbarn": [
+    "6152",
+    "6153",
+    "6157",
+    "6220"
+   ]
+  },
+  "6157": {
+   "name": "Val-d'Illiez",
+   "amtlich": "Val-d'Illiez",
+   "slug": "val-d-illiez",
+   "kanton": "VS",
+   "bezirk": "Monthey",
+   "plz": [
+    "1873"
+   ],
+   "nachbarn": [
+    "6151",
+    "6213",
+    "6153",
+    "6217",
+    "6156",
+    "6220"
+   ]
+  },
+  "6158": {
+   "name": "Vionnaz",
+   "amtlich": "Vionnaz",
+   "slug": "vionnaz",
+   "kanton": "VS",
+   "bezirk": "Monthey",
+   "plz": [
+    "1899",
+    "1895"
+   ],
+   "nachbarn": [
+    "6152",
+    "6153",
+    "6159"
+   ]
+  },
+  "6159": {
+   "name": "Vouvry",
+   "amtlich": "Vouvry",
+   "slug": "vouvry",
+   "kanton": "VS",
+   "bezirk": "Monthey",
+   "plz": [
+    "1896"
+   ],
+   "nachbarn": [
+    "5401",
+    "5403",
+    "6152",
+    "6154",
+    "6155",
+    "6158",
+    "5415"
    ]
   },
   "6172": {
@@ -24995,6 +35574,453 @@
     "6007",
     "6181",
     "6078"
+   ]
+  },
+  "6211": {
+   "name": "Collonges",
+   "amtlich": "Collonges",
+   "slug": "collonges",
+   "kanton": "VS",
+   "bezirk": "Saint-Maurice",
+   "plz": [
+    "1903"
+   ],
+   "nachbarn": [
+    "5402",
+    "6212",
+    "6213",
+    "6133",
+    "5406",
+    "6217"
+   ]
+  },
+  "6212": {
+   "name": "Dorénaz",
+   "amtlich": "Dorénaz",
+   "slug": "dorenaz",
+   "kanton": "VS",
+   "bezirk": "Saint-Maurice",
+   "plz": [
+    "1905"
+   ],
+   "nachbarn": [
+    "6211",
+    "6213",
+    "6133",
+    "6136",
+    "6219"
+   ]
+  },
+  "6213": {
+   "name": "Evionnaz",
+   "amtlich": "Evionnaz",
+   "slug": "evionnaz",
+   "kanton": "VS",
+   "bezirk": "Saint-Maurice",
+   "plz": [
+    "1902"
+   ],
+   "nachbarn": [
+    "6151",
+    "6211",
+    "6212",
+    "6217",
+    "6218",
+    "6157",
+    "6219"
+   ]
+  },
+  "6214": {
+   "name": "Finhaut",
+   "amtlich": "Finhaut",
+   "slug": "finhaut",
+   "kanton": "VS",
+   "bezirk": "Saint-Maurice",
+   "plz": [
+    "1925"
+   ],
+   "nachbarn": [
+    "6218",
+    "6142"
+   ]
+  },
+  "6215": {
+   "name": "Massongex",
+   "amtlich": "Massongex",
+   "slug": "massongex",
+   "kanton": "VS",
+   "bezirk": "Saint-Maurice",
+   "plz": [
+    "1869"
+   ],
+   "nachbarn": [
+    "5402",
+    "6153",
+    "6217",
+    "6220"
+   ]
+  },
+  "6217": {
+   "name": "Saint-Maurice",
+   "amtlich": "Saint-Maurice",
+   "slug": "saint-maurice",
+   "kanton": "VS",
+   "bezirk": "Saint-Maurice",
+   "plz": [
+    "1890"
+   ],
+   "nachbarn": [
+    "5402",
+    "6211",
+    "6213",
+    "5406",
+    "6215",
+    "6157",
+    "6220"
+   ]
+  },
+  "6218": {
+   "name": "Salvan",
+   "amtlich": "Salvan",
+   "slug": "salvan",
+   "kanton": "VS",
+   "bezirk": "Saint-Maurice",
+   "plz": [
+    "1923",
+    "1922"
+   ],
+   "nachbarn": [
+    "6213",
+    "6214",
+    "6136",
+    "6137",
+    "6142",
+    "6219"
+   ]
+  },
+  "6219": {
+   "name": "Vernayaz",
+   "amtlich": "Vernayaz",
+   "slug": "vernayaz",
+   "kanton": "VS",
+   "bezirk": "Saint-Maurice",
+   "plz": [
+    "1904",
+    "1920"
+   ],
+   "nachbarn": [
+    "6212",
+    "6213",
+    "6136",
+    "6218"
+   ]
+  },
+  "6220": {
+   "name": "Vérossaz",
+   "amtlich": "Vérossaz",
+   "slug": "verossaz",
+   "kanton": "VS",
+   "bezirk": "Saint-Maurice",
+   "plz": [
+    "1891"
+   ],
+   "nachbarn": [
+    "6215",
+    "6153",
+    "6217",
+    "6156",
+    "6157"
+   ]
+  },
+  "6232": {
+   "name": "Chalais",
+   "amtlich": "Chalais",
+   "slug": "chalais",
+   "kanton": "VS",
+   "bezirk": "Sierre",
+   "plz": [
+    "3967",
+    "3966"
+   ],
+   "nachbarn": [
+    "6252",
+    "6235",
+    "6238",
+    "6248"
+   ]
+  },
+  "6235": {
+   "name": "Chippis",
+   "amtlich": "Chippis",
+   "slug": "chippis",
+   "kanton": "VS",
+   "bezirk": "Sierre",
+   "plz": [
+    "3965"
+   ],
+   "nachbarn": [
+    "6252",
+    "6232",
+    "6248"
+   ]
+  },
+  "6238": {
+   "name": "Grône",
+   "amtlich": "Grône",
+   "slug": "grone",
+   "kanton": "VS",
+   "bezirk": "Sierre",
+   "plz": [
+    "3979"
+   ],
+   "nachbarn": [
+    "6252",
+    "6232",
+    "6090",
+    "6246",
+    "6248",
+    "6266"
+   ]
+  },
+  "6239": {
+   "name": "Icogne",
+   "amtlich": "Icogne",
+   "slug": "icogne",
+   "kanton": "VS",
+   "bezirk": "Sierre",
+   "plz": [
+    "1977"
+   ],
+   "nachbarn": [
+    "6082",
+    "6253",
+    "792",
+    "6240",
+    "6246"
+   ]
+  },
+  "6240": {
+   "name": "Lens",
+   "amtlich": "Lens",
+   "slug": "lens",
+   "kanton": "VS",
+   "bezirk": "Sierre",
+   "plz": [
+    "3963",
+    "1978",
+    "3978"
+   ],
+   "nachbarn": [
+    "6253",
+    "6239",
+    "6246",
+    "6248"
+   ]
+  },
+  "6246": {
+   "name": "Saint-Léonard",
+   "amtlich": "Saint-Léonard",
+   "slug": "saint-leonard",
+   "kanton": "VS",
+   "bezirk": "Sierre",
+   "plz": [
+    "1958"
+   ],
+   "nachbarn": [
+    "6082",
+    "6238",
+    "6239",
+    "6240",
+    "6248",
+    "6266"
+   ]
+  },
+  "6248": {
+   "name": "Sierre",
+   "amtlich": "Sierre",
+   "slug": "sierre",
+   "kanton": "VS",
+   "bezirk": "Sierre",
+   "plz": [
+    "3960",
+    "3977",
+    "3976",
+    "3966"
+   ],
+   "nachbarn": [
+    "6252",
+    "6232",
+    "6235",
+    "6253",
+    "6238",
+    "6240",
+    "6254",
+    "6246",
+    "6113"
+   ]
+  },
+  "6252": {
+   "name": "Anniviers",
+   "amtlich": "Anniviers",
+   "slug": "anniviers",
+   "kanton": "VS",
+   "bezirk": "Sierre",
+   "plz": [
+    "3961",
+    "3960"
+   ],
+   "nachbarn": [
+    "6101",
+    "6232",
+    "6235",
+    "6083",
+    "6238",
+    "6110",
+    "6090",
+    "6112",
+    "6287",
+    "6087",
+    "6113",
+    "6248",
+    "6295",
+    "6300"
+   ]
+  },
+  "6253": {
+   "name": "Crans-Montana",
+   "amtlich": "Crans-Montana",
+   "slug": "crans-montana",
+   "kanton": "VS",
+   "bezirk": "Sierre",
+   "plz": [
+    "3963",
+    "3972",
+    "3974",
+    "3975",
+    "3971",
+    "3960",
+    "3976"
+   ],
+   "nachbarn": [
+    "6239",
+    "6109",
+    "792",
+    "6240",
+    "6111",
+    "6254",
+    "6113",
+    "6248",
+    "6116"
+   ]
+  },
+  "6254": {
+   "name": "Noble-Contrée",
+   "amtlich": "Noble-Contrée",
+   "slug": "noble-contree",
+   "kanton": "VS",
+   "bezirk": "Sierre",
+   "plz": [
+    "3972",
+    "3973",
+    "3968"
+   ],
+   "nachbarn": [
+    "6253",
+    "6113",
+    "6248"
+   ]
+  },
+  "6261": {
+   "name": "Arbaz",
+   "amtlich": "Arbaz",
+   "slug": "arbaz",
+   "kanton": "VS",
+   "bezirk": "Sion",
+   "plz": [
+    "1974"
+   ],
+   "nachbarn": [
+    "6082",
+    "6263",
+    "6265"
+   ]
+  },
+  "6263": {
+   "name": "Grimisuat",
+   "amtlich": "Grimisuat",
+   "slug": "grimisuat",
+   "kanton": "VS",
+   "bezirk": "Sion",
+   "plz": [
+    "1971"
+   ],
+   "nachbarn": [
+    "6261",
+    "6082",
+    "6265",
+    "6266"
+   ]
+  },
+  "6265": {
+   "name": "Savièse",
+   "amtlich": "Savièse",
+   "slug": "saviese",
+   "kanton": "VS",
+   "bezirk": "Sion",
+   "plz": [
+    "1965"
+   ],
+   "nachbarn": [
+    "6261",
+    "6082",
+    "6023",
+    "6263",
+    "841",
+    "842",
+    "5411",
+    "6266"
+   ]
+  },
+  "6266": {
+   "name": "Sion",
+   "amtlich": "Sion",
+   "slug": "sion",
+   "kanton": "VS",
+   "bezirk": "Sion",
+   "plz": [
+    "1950",
+    "1967",
+    "1992",
+    "1958",
+    "1962",
+    "1991"
+   ],
+   "nachbarn": [
+    "6082",
+    "6023",
+    "6263",
+    "6238",
+    "6090",
+    "6024",
+    "6246",
+    "6265",
+    "6089",
+    "6267"
+   ]
+  },
+  "6267": {
+   "name": "Veysonnaz",
+   "amtlich": "Veysonnaz",
+   "slug": "veysonnaz",
+   "kanton": "VS",
+   "bezirk": "Sion",
+   "plz": [
+    "1993",
+    "1991"
+   ],
+   "nachbarn": [
+    "6024",
+    "6266"
    ]
   },
   "6282": {
@@ -25314,6 +36340,1242 @@
     "6083",
     "6288",
     "6295"
+   ]
+  },
+  "6404": {
+   "name": "Boudry",
+   "amtlich": "Boudry",
+   "slug": "boudry",
+   "kanton": "NE",
+   "bezirk": "",
+   "plz": [
+    "2017",
+    "2149"
+   ],
+   "nachbarn": [
+    "6408",
+    "6417",
+    "6416",
+    "6413",
+    "6512"
+   ]
+  },
+  "6408": {
+   "name": "Cortaillod",
+   "amtlich": "Cortaillod",
+   "slug": "cortaillod",
+   "kanton": "NE",
+   "bezirk": "",
+   "plz": [
+    "2016"
+   ],
+   "nachbarn": [
+    "6404",
+    "6417"
+   ]
+  },
+  "6413": {
+   "name": "Rochefort",
+   "amtlich": "Rochefort",
+   "slug": "rochefort",
+   "kanton": "NE",
+   "bezirk": "",
+   "plz": [
+    "2019",
+    "2149",
+    "2037"
+   ],
+   "nachbarn": [
+    "6404",
+    "6433",
+    "6423",
+    "6416",
+    "6458",
+    "6487",
+    "6512"
+   ]
+  },
+  "6416": {
+   "name": "Milvignes",
+   "amtlich": "Milvignes",
+   "slug": "milvignes",
+   "kanton": "NE",
+   "bezirk": "",
+   "plz": [
+    "2013",
+    "2014",
+    "2012"
+   ],
+   "nachbarn": [
+    "6404",
+    "6458",
+    "6413"
+   ]
+  },
+  "6417": {
+   "name": "La Grande Béroche",
+   "amtlich": "La Grande Béroche",
+   "slug": "la-grande-beroche",
+   "kanton": "NE",
+   "bezirk": "",
+   "plz": [
+    "2022",
+    "2023",
+    "2024",
+    "2027"
+   ],
+   "nachbarn": [
+    "6404",
+    "5554",
+    "6408",
+    "5563",
+    "5566",
+    "6512"
+   ]
+  },
+  "6421": {
+   "name": "La Chaux-de-Fonds",
+   "amtlich": "La Chaux-de-Fonds",
+   "slug": "la-chaux-de-fonds",
+   "kanton": "NE",
+   "bezirk": "",
+   "plz": [
+    "2300",
+    "2322"
+   ],
+   "nachbarn": [
+    "435",
+    "6423",
+    "6436",
+    "6742",
+    "6422",
+    "441",
+    "6487"
+   ]
+  },
+  "6422": {
+   "name": "Les Planchettes",
+   "amtlich": "Les Planchettes",
+   "slug": "les-planchettes",
+   "kanton": "NE",
+   "bezirk": "",
+   "plz": [
+    "2325"
+   ],
+   "nachbarn": [
+    "6421",
+    "6436"
+   ]
+  },
+  "6423": {
+   "name": "La Sagne",
+   "amtlich": "La Sagne",
+   "slug": "la-sagne",
+   "kanton": "NE",
+   "bezirk": "",
+   "plz": [
+    "2314"
+   ],
+   "nachbarn": [
+    "6433",
+    "6421",
+    "6436",
+    "6437",
+    "6413",
+    "6487"
+   ]
+  },
+  "6432": {
+   "name": "La Brévine",
+   "amtlich": "La Brévine",
+   "slug": "la-brevine",
+   "kanton": "NE",
+   "bezirk": "",
+   "plz": [
+    "2406"
+   ],
+   "nachbarn": [
+    "6435",
+    "6434",
+    "6437",
+    "6512"
+   ]
+  },
+  "6433": {
+   "name": "Brot-Plamboz",
+   "amtlich": "Brot-Plamboz",
+   "slug": "brot-plamboz",
+   "kanton": "NE",
+   "bezirk": "",
+   "plz": [
+    "2318"
+   ],
+   "nachbarn": [
+    "6423",
+    "6437",
+    "6413",
+    "6512"
+   ]
+  },
+  "6434": {
+   "name": "Le Cerneux-Péquignot",
+   "amtlich": "Le Cerneux-Péquignot",
+   "slug": "le-cerneux-pequignot",
+   "kanton": "NE",
+   "bezirk": "",
+   "plz": [
+    "2414"
+   ],
+   "nachbarn": [
+    "6432",
+    "6435",
+    "6436"
+   ]
+  },
+  "6435": {
+   "name": "La Chaux-du-Milieu",
+   "amtlich": "La Chaux-du-Milieu",
+   "slug": "la-chaux-du-milieu",
+   "kanton": "NE",
+   "bezirk": "",
+   "plz": [
+    "2405"
+   ],
+   "nachbarn": [
+    "6432",
+    "6434",
+    "6436",
+    "6437"
+   ]
+  },
+  "6436": {
+   "name": "Le Locle",
+   "amtlich": "Le Locle",
+   "slug": "le-locle",
+   "kanton": "NE",
+   "bezirk": "",
+   "plz": [
+    "2400",
+    "2416"
+   ],
+   "nachbarn": [
+    "6421",
+    "6435",
+    "6423",
+    "6434",
+    "6422",
+    "6437"
+   ]
+  },
+  "6437": {
+   "name": "Les Ponts-de-Martel",
+   "amtlich": "Les Ponts-de-Martel",
+   "slug": "les-ponts-de-martel",
+   "kanton": "NE",
+   "bezirk": "",
+   "plz": [
+    "2316"
+   ],
+   "nachbarn": [
+    "6433",
+    "6432",
+    "6435",
+    "6423",
+    "6436",
+    "6512"
+   ]
+  },
+  "6451": {
+   "name": "Cornaux",
+   "amtlich": "Cornaux",
+   "slug": "cornaux",
+   "kanton": "NE",
+   "bezirk": "",
+   "plz": [
+    "2087",
+    "2072"
+   ],
+   "nachbarn": [
+    "6452",
+    "494",
+    "6513"
+   ]
+  },
+  "6452": {
+   "name": "Cressier",
+   "amtlich": "Cressier (NE)",
+   "slug": "cressier-ne",
+   "kanton": "NE",
+   "bezirk": "",
+   "plz": [
+    "2088",
+    "2072"
+   ],
+   "nachbarn": [
+    "6451",
+    "494",
+    "6513",
+    "6455",
+    "6458"
+   ]
+  },
+  "6455": {
+   "name": "Le Landeron",
+   "amtlich": "Le Landeron",
+   "slug": "le-landeron",
+   "kanton": "NE",
+   "bezirk": "",
+   "plz": [
+    "2525",
+    "2523"
+   ],
+   "nachbarn": [
+    "6452",
+    "494",
+    "723",
+    "6513",
+    "6456"
+   ]
+  },
+  "6456": {
+   "name": "Lignières",
+   "amtlich": "Lignières",
+   "slug": "lignieres",
+   "kanton": "NE",
+   "bezirk": "",
+   "plz": [
+    "2523"
+   ],
+   "nachbarn": [
+    "723",
+    "6513",
+    "6455",
+    "724",
+    "726",
+    "6487"
+   ]
+  },
+  "6458": {
+   "name": "Neuchâtel",
+   "amtlich": "Neuchâtel",
+   "slug": "neuchatel",
+   "kanton": "NE",
+   "bezirk": "",
+   "plz": [
+    "2000",
+    "2067",
+    "2035",
+    "2042",
+    "2034",
+    "2036"
+   ],
+   "nachbarn": [
+    "6452",
+    "6513",
+    "6416",
+    "6413",
+    "6487"
+   ]
+  },
+  "6487": {
+   "name": "Val-de-Ruz",
+   "amtlich": "Val-de-Ruz",
+   "slug": "val-de-ruz",
+   "kanton": "NE",
+   "bezirk": "",
+   "plz": [
+    "2058",
+    "2052",
+    "2054",
+    "2206",
+    "2208",
+    "2057",
+    "2043",
+    "2207",
+    "2065",
+    "2053",
+    "2056",
+    "2067",
+    "2046",
+    "2037",
+    "2063"
+   ],
+   "nachbarn": [
+    "6421",
+    "6423",
+    "6513",
+    "6456",
+    "6458",
+    "724",
+    "441",
+    "6413",
+    "443",
+    "445",
+    "448"
+   ]
+  },
+  "6504": {
+   "name": "La Côte-aux-Fées",
+   "amtlich": "La Côte-aux-Fées",
+   "slug": "la-cote-aux-fees",
+   "kanton": "NE",
+   "bezirk": "",
+   "plz": [
+    "2117"
+   ],
+   "nachbarn": [
+    "6511",
+    "5568",
+    "6512"
+   ]
+  },
+  "6511": {
+   "name": "Les Verrières",
+   "amtlich": "Les Verrières",
+   "slug": "les-verrieres",
+   "kanton": "NE",
+   "bezirk": "",
+   "plz": [
+    "2126"
+   ],
+   "nachbarn": [
+    "6504",
+    "6512"
+   ]
+  },
+  "6512": {
+   "name": "Val-de-Travers",
+   "amtlich": "Val-de-Travers",
+   "slug": "val-de-travers",
+   "kanton": "NE",
+   "bezirk": "",
+   "plz": [
+    "2105",
+    "2127",
+    "2115",
+    "2124",
+    "2114",
+    "2116",
+    "2103",
+    "2123",
+    "2112",
+    "2113"
+   ],
+   "nachbarn": [
+    "6404",
+    "6433",
+    "5556",
+    "5557",
+    "6432",
+    "6504",
+    "6417",
+    "6437",
+    "6511",
+    "5562",
+    "5566",
+    "6413",
+    "5571"
+   ]
+  },
+  "6513": {
+   "name": "Laténa",
+   "amtlich": "Laténa",
+   "slug": "latena",
+   "kanton": "NE",
+   "bezirk": "",
+   "plz": [
+    "2073",
+    "2072",
+    "2068",
+    "2075"
+   ],
+   "nachbarn": [
+    "6451",
+    "6452",
+    "5456",
+    "494",
+    "495",
+    "6455",
+    "6456",
+    "2284",
+    "6458",
+    "6487"
+   ]
+  },
+  "6601": {
+   "name": "Aire-la-Ville",
+   "amtlich": "Aire-la-Ville",
+   "slug": "aire-la-ville",
+   "kanton": "GE",
+   "bezirk": "",
+   "plz": [
+    "1288"
+   ],
+   "nachbarn": [
+    "6607",
+    "6609",
+    "6637",
+    "6638"
+   ]
+  },
+  "6602": {
+   "name": "Anières",
+   "amtlich": "Anières",
+   "slug": "anieres",
+   "kanton": "GE",
+   "bezirk": "",
+   "plz": [
+    "1247"
+   ],
+   "nachbarn": [
+    "6619",
+    "6625",
+    "5723",
+    "5729",
+    "6644"
+   ]
+  },
+  "6603": {
+   "name": "Avully",
+   "amtlich": "Avully",
+   "slug": "avully",
+   "kanton": "GE",
+   "bezirk": "",
+   "plz": [
+    "1237"
+   ],
+   "nachbarn": [
+    "6604",
+    "6609",
+    "6611",
+    "6620",
+    "6627",
+    "6637"
+   ]
+  },
+  "6604": {
+   "name": "Avusy",
+   "amtlich": "Avusy",
+   "slug": "avusy",
+   "kanton": "GE",
+   "bezirk": "",
+   "plz": [
+    "1285"
+   ],
+   "nachbarn": [
+    "6603",
+    "6611",
+    "6627",
+    "6639"
+   ]
+  },
+  "6605": {
+   "name": "Bardonnex",
+   "amtlich": "Bardonnex",
+   "slug": "bardonnex",
+   "kanton": "GE",
+   "bezirk": "",
+   "plz": [
+    "1257"
+   ],
+   "nachbarn": [
+    "6632",
+    "6633",
+    "6641"
+   ]
+  },
+  "6606": {
+   "name": "Bellevue",
+   "amtlich": "Bellevue",
+   "slug": "bellevue",
+   "kanton": "GE",
+   "bezirk": "",
+   "plz": [
+    "1293"
+   ],
+   "nachbarn": [
+    "6615",
+    "6616",
+    "6622",
+    "6623",
+    "6634",
+    "6644"
+   ]
+  },
+  "6607": {
+   "name": "Bernex",
+   "amtlich": "Bernex",
+   "slug": "bernex",
+   "kanton": "GE",
+   "bezirk": "",
+   "plz": [
+    "1233"
+   ],
+   "nachbarn": [
+    "6601",
+    "6609",
+    "6618",
+    "6627",
+    "6631",
+    "6632",
+    "6638",
+    "6639",
+    "6643"
+   ]
+  },
+  "6608": {
+   "name": "Carouge",
+   "amtlich": "Carouge (GE)",
+   "slug": "carouge-ge",
+   "kanton": "GE",
+   "bezirk": "",
+   "plz": [
+    "1227"
+   ],
+   "nachbarn": [
+    "6621",
+    "6628",
+    "6645"
+   ]
+  },
+  "6609": {
+   "name": "Cartigny",
+   "amtlich": "Cartigny",
+   "slug": "cartigny",
+   "kanton": "GE",
+   "bezirk": "",
+   "plz": [
+    "1236"
+   ],
+   "nachbarn": [
+    "6601",
+    "6603",
+    "6607",
+    "6627",
+    "6637"
+   ]
+  },
+  "6610": {
+   "name": "Céligny",
+   "amtlich": "Céligny",
+   "slug": "celigny",
+   "kanton": "GE",
+   "bezirk": "",
+   "plz": [
+    "1298"
+   ],
+   "nachbarn": [
+    "5705",
+    "5707",
+    "5713",
+    "5714",
+    "5717"
+   ]
+  },
+  "6611": {
+   "name": "Chancy",
+   "amtlich": "Chancy",
+   "slug": "chancy",
+   "kanton": "GE",
+   "bezirk": "",
+   "plz": [
+    "1284"
+   ],
+   "nachbarn": [
+    "6603",
+    "6604"
+   ]
+  },
+  "6612": {
+   "name": "Chêne-Bougeries",
+   "amtlich": "Chêne-Bougeries",
+   "slug": "chene-bougeries",
+   "kanton": "GE",
+   "bezirk": "",
+   "plz": [
+    "1224",
+    "1231"
+   ],
+   "nachbarn": [
+    "6613",
+    "6617",
+    "6621",
+    "6640",
+    "6642",
+    "6645"
+   ]
+  },
+  "6613": {
+   "name": "Chêne-Bourg",
+   "amtlich": "Chêne-Bourg",
+   "slug": "chene-bourg",
+   "kanton": "GE",
+   "bezirk": "",
+   "plz": [
+    "1225"
+   ],
+   "nachbarn": [
+    "6612",
+    "6640",
+    "6642"
+   ]
+  },
+  "6614": {
+   "name": "Choulex",
+   "amtlich": "Choulex",
+   "slug": "choulex",
+   "kanton": "GE",
+   "bezirk": "",
+   "plz": [
+    "1244"
+   ],
+   "nachbarn": [
+    "6616",
+    "6617",
+    "6629",
+    "6635",
+    "6636",
+    "6640",
+    "6642"
+   ]
+  },
+  "6615": {
+   "name": "Collex-Bossy",
+   "amtlich": "Collex-Bossy",
+   "slug": "collex-bossy",
+   "kanton": "GE",
+   "bezirk": "",
+   "plz": [
+    "1239"
+   ],
+   "nachbarn": [
+    "6606",
+    "6644"
+   ]
+  },
+  "6616": {
+   "name": "Collonge-Bellerive",
+   "amtlich": "Collonge-Bellerive",
+   "slug": "collonge-bellerive",
+   "kanton": "GE",
+   "bezirk": "",
+   "plz": [
+    "1222",
+    "1245"
+   ],
+   "nachbarn": [
+    "6606",
+    "6614",
+    "6617",
+    "6619",
+    "6622",
+    "6629",
+    "6634",
+    "6644"
+   ]
+  },
+  "6617": {
+   "name": "Cologny",
+   "amtlich": "Cologny",
+   "slug": "cologny",
+   "kanton": "GE",
+   "bezirk": "",
+   "plz": [
+    "1223"
+   ],
+   "nachbarn": [
+    "6614",
+    "6612",
+    "6616",
+    "6621",
+    "6634",
+    "6642"
+   ]
+  },
+  "6618": {
+   "name": "Confignon",
+   "amtlich": "Confignon",
+   "slug": "confignon",
+   "kanton": "GE",
+   "bezirk": "",
+   "plz": [
+    "1232"
+   ],
+   "nachbarn": [
+    "6607",
+    "6631",
+    "6632",
+    "6633"
+   ]
+  },
+  "6619": {
+   "name": "Corsier",
+   "amtlich": "Corsier (GE)",
+   "slug": "corsier-ge",
+   "kanton": "GE",
+   "bezirk": "",
+   "plz": [
+    "1246"
+   ],
+   "nachbarn": [
+    "6602",
+    "6616",
+    "6624",
+    "6629",
+    "6644"
+   ]
+  },
+  "6620": {
+   "name": "Dardagny",
+   "amtlich": "Dardagny",
+   "slug": "dardagny",
+   "kanton": "GE",
+   "bezirk": "",
+   "plz": [
+    "1283"
+   ],
+   "nachbarn": [
+    "6603",
+    "6637",
+    "6638"
+   ]
+  },
+  "6621": {
+   "name": "Genève",
+   "amtlich": "Genève",
+   "slug": "geneve",
+   "kanton": "GE",
+   "bezirk": "",
+   "plz": [
+    "1202",
+    "1207",
+    "1203",
+    "1201",
+    "1205",
+    "1206",
+    "1209",
+    "1204",
+    "1208",
+    "1227"
+   ],
+   "nachbarn": [
+    "6608",
+    "6612",
+    "6617",
+    "6628",
+    "6623",
+    "6634",
+    "6643",
+    "6645"
+   ]
+  },
+  "6622": {
+   "name": "Genthod",
+   "amtlich": "Genthod",
+   "slug": "genthod",
+   "kanton": "GE",
+   "bezirk": "",
+   "plz": [
+    "1294"
+   ],
+   "nachbarn": [
+    "6606",
+    "6616",
+    "6644"
+   ]
+  },
+  "6623": {
+   "name": "Le Grand-Saconnex",
+   "amtlich": "Le Grand-Saconnex",
+   "slug": "le-grand-saconnex",
+   "kanton": "GE",
+   "bezirk": "",
+   "plz": [
+    "1218",
+    "1215"
+   ],
+   "nachbarn": [
+    "6606",
+    "6621",
+    "6630",
+    "6634",
+    "6643"
+   ]
+  },
+  "6624": {
+   "name": "Gy",
+   "amtlich": "Gy",
+   "slug": "gy",
+   "kanton": "GE",
+   "bezirk": "",
+   "plz": [
+    "1251"
+   ],
+   "nachbarn": [
+    "6619",
+    "6626",
+    "6629"
+   ]
+  },
+  "6625": {
+   "name": "Hermance",
+   "amtlich": "Hermance",
+   "slug": "hermance",
+   "kanton": "GE",
+   "bezirk": "",
+   "plz": [
+    "1248"
+   ],
+   "nachbarn": [
+    "6602",
+    "5712",
+    "5729"
+   ]
+  },
+  "6626": {
+   "name": "Jussy",
+   "amtlich": "Jussy",
+   "slug": "jussy",
+   "kanton": "GE",
+   "bezirk": "",
+   "plz": [
+    "1254"
+   ],
+   "nachbarn": [
+    "6624",
+    "6629",
+    "6635"
+   ]
+  },
+  "6627": {
+   "name": "Laconnex",
+   "amtlich": "Laconnex",
+   "slug": "laconnex",
+   "kanton": "GE",
+   "bezirk": "",
+   "plz": [
+    "1287"
+   ],
+   "nachbarn": [
+    "6603",
+    "6604",
+    "6607",
+    "6609",
+    "6639"
+   ]
+  },
+  "6628": {
+   "name": "Lancy",
+   "amtlich": "Lancy",
+   "slug": "lancy",
+   "kanton": "GE",
+   "bezirk": "",
+   "plz": [
+    "1212",
+    "1213"
+   ],
+   "nachbarn": [
+    "6608",
+    "6621",
+    "6631",
+    "6633",
+    "6643"
+   ]
+  },
+  "6629": {
+   "name": "Meinier",
+   "amtlich": "Meinier",
+   "slug": "meinier",
+   "kanton": "GE",
+   "bezirk": "",
+   "plz": [
+    "1252"
+   ],
+   "nachbarn": [
+    "6614",
+    "6616",
+    "6619",
+    "6624",
+    "6626",
+    "6635"
+   ]
+  },
+  "6630": {
+   "name": "Meyrin",
+   "amtlich": "Meyrin",
+   "slug": "meyrin",
+   "kanton": "GE",
+   "bezirk": "",
+   "plz": [
+    "1217",
+    "1216"
+   ],
+   "nachbarn": [
+    "6623",
+    "6638",
+    "6643"
+   ]
+  },
+  "6631": {
+   "name": "Onex",
+   "amtlich": "Onex",
+   "slug": "onex",
+   "kanton": "GE",
+   "bezirk": "",
+   "plz": [
+    "1213"
+   ],
+   "nachbarn": [
+    "6607",
+    "6618",
+    "6628",
+    "6633",
+    "6643"
+   ]
+  },
+  "6632": {
+   "name": "Perly-Certoux",
+   "amtlich": "Perly-Certoux",
+   "slug": "perly-certoux",
+   "kanton": "GE",
+   "bezirk": "",
+   "plz": [
+    "1258"
+   ],
+   "nachbarn": [
+    "6605",
+    "6607",
+    "6618",
+    "6633",
+    "6639"
+   ]
+  },
+  "6633": {
+   "name": "Plan-les-Ouates",
+   "amtlich": "Plan-les-Ouates",
+   "slug": "plan-les-ouates",
+   "kanton": "GE",
+   "bezirk": "",
+   "plz": [
+    "1228"
+   ],
+   "nachbarn": [
+    "6605",
+    "6618",
+    "6628",
+    "6631",
+    "6632",
+    "6641",
+    "6645"
+   ]
+  },
+  "6634": {
+   "name": "Pregny-Chambésy",
+   "amtlich": "Pregny-Chambésy",
+   "slug": "pregny-chambesy",
+   "kanton": "GE",
+   "bezirk": "",
+   "plz": [
+    "1292"
+   ],
+   "nachbarn": [
+    "6606",
+    "6616",
+    "6617",
+    "6621",
+    "6623"
+   ]
+  },
+  "6635": {
+   "name": "Presinge",
+   "amtlich": "Presinge",
+   "slug": "presinge",
+   "kanton": "GE",
+   "bezirk": "",
+   "plz": [
+    "1243"
+   ],
+   "nachbarn": [
+    "6614",
+    "6626",
+    "6629",
+    "6636"
+   ]
+  },
+  "6636": {
+   "name": "Puplinge",
+   "amtlich": "Puplinge",
+   "slug": "puplinge",
+   "kanton": "GE",
+   "bezirk": "",
+   "plz": [
+    "1241"
+   ],
+   "nachbarn": [
+    "6614",
+    "6635",
+    "6640"
+   ]
+  },
+  "6637": {
+   "name": "Russin",
+   "amtlich": "Russin",
+   "slug": "russin",
+   "kanton": "GE",
+   "bezirk": "",
+   "plz": [
+    "1281"
+   ],
+   "nachbarn": [
+    "6601",
+    "6603",
+    "6609",
+    "6620",
+    "6638"
+   ]
+  },
+  "6638": {
+   "name": "Satigny",
+   "amtlich": "Satigny",
+   "slug": "satigny",
+   "kanton": "GE",
+   "bezirk": "",
+   "plz": [
+    "1242"
+   ],
+   "nachbarn": [
+    "6601",
+    "6607",
+    "6620",
+    "6630",
+    "6637",
+    "6643"
+   ]
+  },
+  "6639": {
+   "name": "Soral",
+   "amtlich": "Soral",
+   "slug": "soral",
+   "kanton": "GE",
+   "bezirk": "",
+   "plz": [
+    "1286"
+   ],
+   "nachbarn": [
+    "6604",
+    "6607",
+    "6627",
+    "6632"
+   ]
+  },
+  "6640": {
+   "name": "Thônex",
+   "amtlich": "Thônex",
+   "slug": "thonex",
+   "kanton": "GE",
+   "bezirk": "",
+   "plz": [
+    "1226"
+   ],
+   "nachbarn": [
+    "6614",
+    "6612",
+    "6613",
+    "6636",
+    "6642",
+    "6645"
+   ]
+  },
+  "6641": {
+   "name": "Troinex",
+   "amtlich": "Troinex",
+   "slug": "troinex",
+   "kanton": "GE",
+   "bezirk": "",
+   "plz": [
+    "1256"
+   ],
+   "nachbarn": [
+    "6605",
+    "6633",
+    "6645"
+   ]
+  },
+  "6642": {
+   "name": "Vandoeuvres",
+   "amtlich": "Vandoeuvres",
+   "slug": "vandoeuvres",
+   "kanton": "GE",
+   "bezirk": "",
+   "plz": [
+    "1253"
+   ],
+   "nachbarn": [
+    "6614",
+    "6612",
+    "6613",
+    "6617",
+    "6640"
+   ]
+  },
+  "6643": {
+   "name": "Vernier",
+   "amtlich": "Vernier",
+   "slug": "vernier",
+   "kanton": "GE",
+   "bezirk": "",
+   "plz": [
+    "1214",
+    "1219",
+    "1220"
+   ],
+   "nachbarn": [
+    "6607",
+    "6621",
+    "6628",
+    "6623",
+    "6630",
+    "6631",
+    "6638"
+   ]
+  },
+  "6644": {
+   "name": "Versoix",
+   "amtlich": "Versoix",
+   "slug": "versoix",
+   "kanton": "GE",
+   "bezirk": "",
+   "plz": [
+    "1290"
+   ],
+   "nachbarn": [
+    "6602",
+    "6606",
+    "5708",
+    "6615",
+    "6616",
+    "6619",
+    "6622",
+    "5723"
+   ]
+  },
+  "6645": {
+   "name": "Veyrier",
+   "amtlich": "Veyrier",
+   "slug": "veyrier",
+   "kanton": "GE",
+   "bezirk": "",
+   "plz": [
+    "1234",
+    "1255"
+   ],
+   "nachbarn": [
+    "6608",
+    "6612",
+    "6621",
+    "6633",
+    "6640",
+    "6641"
    ]
   },
   "6702": {
