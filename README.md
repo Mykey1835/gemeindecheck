@@ -1,6 +1,6 @@
 # gemeindecheck.ch
 
-Statische Webseite mit Startseite (Suche und Kantonsauswahl), einer Seite pro Kanton (Karte) und einer pro Gemeinde. Erfasst ist die Deutschschweiz, in Bern, Freiburg, Graubünden und Wallis bis zur Sprachgrenze.
+Statische Webseite mit Startseite (Suche und Kantonsauswahl), einer Seite pro Kanton (Karte) und einer pro Gemeinde. Erfasst sind die Deutschschweiz und der Kanton Jura, in Bern, Freiburg, Graubünden und Wallis bis zur Sprachgrenze.
 
 ## Bauen
 
@@ -17,10 +17,11 @@ Das Ergebnis liegt in `dist/`. Es braucht nur Python, keine weiteren Pakete. Der
 | `python3 holen/strom.py` | ElCom über LINDAS | `daten/strom.json` |
 | `python3 holen/steuern.py` | Dienststelle Steuern Kanton Luzern (PDF, braucht `pdftotext`) | `daten/steuern.json`, Schlüssel `LU` |
 | `python3 holen/wohnen.py` | Prämien vom Bundesamt für Gesundheit, Mieten vom Bundesamt für Statistik | `daten/wohnen.json` |
+| `python3 holen/steuerlast.py` | Eidgenössische Steuerverwaltung, letzte Tabelle für alle Gemeinden von 2018 | `daten/steuerlast.json` |
 | `python3 holen/orte.py` | OpenStreetMap | `daten/orte/`, eine Datei pro Kanton |
 | `python3 holen/grenzen.py` | swisstopo, Bezirke über LINDAS | `daten/gemeinden.json`, `daten/grenzen.json` |
 
-`grenzen.py` läuft nicht automatisch. Einmal im Jahr ab Dezember von Hand starten, wenn Gemeinden fusionieren, danach die anderen Befehle. Welche Gemeinden dabei sind, steht oben in der Datei.
+`grenzen.py` und `steuerlast.py` laufen nicht automatisch. Einmal im Jahr ab Dezember von Hand starten, wenn Gemeinden fusionieren, danach die anderen Befehle. Welche Gemeinden dabei sind, steht oben in der Datei.
 
 Auf GitHub läuft das einmal im Monat von selbst (`.github/workflows/webseite.yml`). Jeder Stand auf `main` wird veröffentlicht.
 

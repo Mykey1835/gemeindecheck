@@ -25315,6 +25315,926 @@
     "6288",
     "6295"
    ]
+  },
+  "6702": {
+   "name": "Boécourt",
+   "amtlich": "Boécourt",
+   "slug": "boecourt",
+   "kanton": "JU",
+   "bezirk": "Delémont",
+   "plz": [
+    "2856",
+    "2857"
+   ],
+   "nachbarn": [
+    "6703",
+    "6808",
+    "6712",
+    "6729",
+    "6810"
+   ]
+  },
+  "6703": {
+   "name": "Bourrignon",
+   "amtlich": "Bourrignon",
+   "slug": "bourrignon",
+   "kanton": "JU",
+   "bezirk": "Delémont",
+   "plz": [
+    "2803"
+   ],
+   "nachbarn": [
+    "6702",
+    "6711",
+    "6712",
+    "6810",
+    "6719"
+   ]
+  },
+  "6704": {
+   "name": "Châtillon",
+   "amtlich": "Châtillon (JU)",
+   "slug": "chatillon-ju",
+   "kanton": "JU",
+   "bezirk": "Delémont",
+   "plz": [
+    "2843"
+   ],
+   "nachbarn": [
+    "6708",
+    "6710",
+    "6729",
+    "6831",
+    "704",
+    "6721"
+   ]
+  },
+  "6706": {
+   "name": "Courchapoix",
+   "amtlich": "Courchapoix",
+   "slug": "courchapoix",
+   "kanton": "JU",
+   "bezirk": "Delémont",
+   "plz": [
+    "2825"
+   ],
+   "nachbarn": [
+    "2611",
+    "6730"
+   ]
+  },
+  "6708": {
+   "name": "Courrendlin",
+   "amtlich": "Courrendlin",
+   "slug": "courrendlin",
+   "kanton": "JU",
+   "bezirk": "Delémont",
+   "plz": [
+    "2830",
+    "2832"
+   ],
+   "nachbarn": [
+    "6704",
+    "6709",
+    "691",
+    "6711",
+    "694",
+    "704",
+    "6721",
+    "6730"
+   ]
+  },
+  "6709": {
+   "name": "Courroux",
+   "amtlich": "Courroux",
+   "slug": "courroux",
+   "kanton": "JU",
+   "bezirk": "Delémont",
+   "plz": [
+    "2823",
+    "2822",
+    "2805"
+   ],
+   "nachbarn": [
+    "2611",
+    "6708",
+    "6711",
+    "2788",
+    "6724",
+    "6730"
+   ]
+  },
+  "6710": {
+   "name": "Courtételle",
+   "amtlich": "Courtételle",
+   "slug": "courtetelle",
+   "kanton": "JU",
+   "bezirk": "Delémont",
+   "plz": [
+    "2852"
+   ],
+   "nachbarn": [
+    "6704",
+    "6711",
+    "6712",
+    "6729",
+    "6721"
+   ]
+  },
+  "6711": {
+   "name": "Delémont",
+   "amtlich": "Delémont",
+   "slug": "delemont",
+   "kanton": "JU",
+   "bezirk": "Delémont",
+   "plz": [
+    "2800",
+    "2806"
+   ],
+   "nachbarn": [
+    "6703",
+    "6708",
+    "6709",
+    "6710",
+    "6712",
+    "6716",
+    "6721",
+    "6724"
+   ]
+  },
+  "6712": {
+   "name": "Develier",
+   "amtlich": "Develier",
+   "slug": "develier",
+   "kanton": "JU",
+   "bezirk": "Delémont",
+   "plz": [
+    "2802"
+   ],
+   "nachbarn": [
+    "6703",
+    "6702",
+    "6710",
+    "6711",
+    "6729"
+   ]
+  },
+  "6713": {
+   "name": "Ederswiler",
+   "amtlich": "Ederswiler",
+   "slug": "ederswiler",
+   "kanton": "JU",
+   "bezirk": "Delémont",
+   "plz": [
+    "2813"
+   ],
+   "nachbarn": [
+    "6718",
+    "6719",
+    "2790"
+   ]
+  },
+  "6715": {
+   "name": "Mervelier",
+   "amtlich": "Mervelier",
+   "slug": "mervelier",
+   "kanton": "JU",
+   "bezirk": "Delémont",
+   "plz": [
+    "2827"
+   ],
+   "nachbarn": [
+    "2612",
+    "708",
+    "6730"
+   ]
+  },
+  "6716": {
+   "name": "Mettembert",
+   "amtlich": "Mettembert",
+   "slug": "mettembert",
+   "kanton": "JU",
+   "bezirk": "Delémont",
+   "plz": [
+    "2806"
+   ],
+   "nachbarn": [
+    "6711",
+    "6718",
+    "6719",
+    "6724"
+   ]
+  },
+  "6718": {
+   "name": "Movelier",
+   "amtlich": "Movelier",
+   "slug": "movelier",
+   "kanton": "JU",
+   "bezirk": "Delémont",
+   "plz": [
+    "2812"
+   ],
+   "nachbarn": [
+    "6713",
+    "6716",
+    "6719",
+    "2790",
+    "6724"
+   ]
+  },
+  "6719": {
+   "name": "Pleigne",
+   "amtlich": "Pleigne",
+   "slug": "pleigne",
+   "kanton": "JU",
+   "bezirk": "Delémont",
+   "plz": [
+    "2807",
+    "2813"
+   ],
+   "nachbarn": [
+    "6703",
+    "6713",
+    "6810",
+    "6716",
+    "6718",
+    "2790"
+   ]
+  },
+  "6721": {
+   "name": "Rossemaison",
+   "amtlich": "Rossemaison",
+   "slug": "rossemaison",
+   "kanton": "JU",
+   "bezirk": "Delémont",
+   "plz": [
+    "2842"
+   ],
+   "nachbarn": [
+    "6704",
+    "6708",
+    "6710",
+    "6711"
+   ]
+  },
+  "6722": {
+   "name": "Saulcy",
+   "amtlich": "Saulcy",
+   "slug": "saulcy",
+   "kanton": "JU",
+   "bezirk": "Delémont",
+   "plz": [
+    "2873"
+   ],
+   "nachbarn": [
+    "6729",
+    "6750",
+    "715",
+    "6758"
+   ]
+  },
+  "6724": {
+   "name": "Soyhières",
+   "amtlich": "Soyhières",
+   "slug": "soyhieres",
+   "kanton": "JU",
+   "bezirk": "Delémont",
+   "plz": [
+    "2805"
+   ],
+   "nachbarn": [
+    "6709",
+    "6711",
+    "2788",
+    "6716",
+    "6718",
+    "2790"
+   ]
+  },
+  "6729": {
+   "name": "Haute-Sorne",
+   "amtlich": "Haute-Sorne",
+   "slug": "haute-sorne",
+   "kanton": "JU",
+   "bezirk": "Delémont",
+   "plz": [
+    "2855",
+    "2854",
+    "2864",
+    "2863",
+    "2853"
+   ],
+   "nachbarn": [
+    "6702",
+    "6704",
+    "6808",
+    "6710",
+    "6712",
+    "6831",
+    "701",
+    "716",
+    "715",
+    "6758",
+    "6722"
+   ]
+  },
+  "6730": {
+   "name": "Val Terbi",
+   "amtlich": "Val Terbi",
+   "slug": "val-terbi",
+   "kanton": "JU",
+   "bezirk": "Delémont",
+   "plz": [
+    "2829",
+    "2824",
+    "2826",
+    "2828"
+   ],
+   "nachbarn": [
+    "2612",
+    "2611",
+    "687",
+    "6706",
+    "6708",
+    "6709",
+    "691",
+    "2615",
+    "2617",
+    "6715",
+    "708",
+    "709"
+   ]
+  },
+  "6741": {
+   "name": "Le Bémont",
+   "amtlich": "Le Bémont (JU)",
+   "slug": "le-bemont-ju",
+   "kanton": "JU",
+   "bezirk": "Les Franches-Montagnes",
+   "plz": [
+    "2360"
+   ],
+   "nachbarn": [
+    "6745",
+    "6751",
+    "6757",
+    "446"
+   ]
+  },
+  "6742": {
+   "name": "Les Bois",
+   "amtlich": "Les Bois",
+   "slug": "les-bois",
+   "kanton": "JU",
+   "bezirk": "Les Franches-Montagnes",
+   "plz": [
+    "2336"
+   ],
+   "nachbarn": [
+    "6421",
+    "435",
+    "6754",
+    "443",
+    "445"
+   ]
+  },
+  "6743": {
+   "name": "Les Breuleux",
+   "amtlich": "Les Breuleux",
+   "slug": "les-breuleux",
+   "kanton": "JU",
+   "bezirk": "Les Franches-Montagnes",
+   "plz": [
+    "2345"
+   ],
+   "nachbarn": [
+    "432",
+    "434",
+    "6754",
+    "437",
+    "6753",
+    "6757",
+    "446",
+    "448"
+   ]
+  },
+  "6745": {
+   "name": "Les Enfers",
+   "amtlich": "Les Enfers",
+   "slug": "les-enfers",
+   "kanton": "JU",
+   "bezirk": "Les Franches-Montagnes",
+   "plz": [
+    "2363",
+    "2353"
+   ],
+   "nachbarn": [
+    "6741",
+    "6751",
+    "6757",
+    "6758",
+    "6759"
+   ]
+  },
+  "6748": {
+   "name": "Les Genevez",
+   "amtlich": "Les Genevez (JU)",
+   "slug": "les-genevez-ju",
+   "kanton": "JU",
+   "bezirk": "Les Franches-Montagnes",
+   "plz": [
+    "2714"
+   ],
+   "nachbarn": [
+    "6750",
+    "6751",
+    "706",
+    "446"
+   ]
+  },
+  "6750": {
+   "name": "Lajoux",
+   "amtlich": "Lajoux (JU)",
+   "slug": "lajoux-ju",
+   "kanton": "JU",
+   "bezirk": "Les Franches-Montagnes",
+   "plz": [
+    "2718"
+   ],
+   "nachbarn": [
+    "6748",
+    "6751",
+    "716",
+    "715",
+    "706",
+    "6758",
+    "6722"
+   ]
+  },
+  "6751": {
+   "name": "Montfaucon",
+   "amtlich": "Montfaucon",
+   "slug": "montfaucon",
+   "kanton": "JU",
+   "bezirk": "Les Franches-Montagnes",
+   "plz": [
+    "2362"
+   ],
+   "nachbarn": [
+    "6808",
+    "6750",
+    "6741",
+    "6745",
+    "6748",
+    "6758",
+    "6759",
+    "446"
+   ]
+  },
+  "6753": {
+   "name": "Muriaux",
+   "amtlich": "Muriaux",
+   "slug": "muriaux",
+   "kanton": "JU",
+   "bezirk": "Les Franches-Montagnes",
+   "plz": [
+    "2338",
+    "2345"
+   ],
+   "nachbarn": [
+    "6754",
+    "6743",
+    "6757",
+    "443",
+    "448"
+   ]
+  },
+  "6754": {
+   "name": "Le Noirmont",
+   "amtlich": "Le Noirmont",
+   "slug": "le-noirmont",
+   "kanton": "JU",
+   "bezirk": "Les Franches-Montagnes",
+   "plz": [
+    "2340"
+   ],
+   "nachbarn": [
+    "6742",
+    "6743",
+    "6753",
+    "6757",
+    "443"
+   ]
+  },
+  "6757": {
+   "name": "Saignelégier",
+   "amtlich": "Saignelégier",
+   "slug": "saignelegier",
+   "kanton": "JU",
+   "bezirk": "Les Franches-Montagnes",
+   "plz": [
+    "2350",
+    "2353",
+    "2354"
+   ],
+   "nachbarn": [
+    "6741",
+    "6754",
+    "6743",
+    "6745",
+    "6753",
+    "6759",
+    "446"
+   ]
+  },
+  "6758": {
+   "name": "Saint-Brais",
+   "amtlich": "Saint-Brais",
+   "slug": "saint-brais",
+   "kanton": "JU",
+   "bezirk": "Les Franches-Montagnes",
+   "plz": [
+    "2364"
+   ],
+   "nachbarn": [
+    "6808",
+    "6729",
+    "6750",
+    "6745",
+    "6751",
+    "6722"
+   ]
+  },
+  "6759": {
+   "name": "Soubey",
+   "amtlich": "Soubey",
+   "slug": "soubey",
+   "kanton": "JU",
+   "bezirk": "Les Franches-Montagnes",
+   "plz": [
+    "2887"
+   ],
+   "nachbarn": [
+    "6808",
+    "6745",
+    "6751",
+    "6757"
+   ]
+  },
+  "6771": {
+   "name": "Alle",
+   "amtlich": "Alle",
+   "slug": "alle",
+   "kanton": "JU",
+   "bezirk": "Porrentruy",
+   "plz": [
+    "2942"
+   ],
+   "nachbarn": [
+    "6781",
+    "6782",
+    "6784",
+    "6810",
+    "6800",
+    "6806"
+   ]
+  },
+  "6774": {
+   "name": "Boncourt",
+   "amtlich": "Boncourt",
+   "slug": "boncourt",
+   "kanton": "JU",
+   "bezirk": "Porrentruy",
+   "plz": [
+    "2926"
+   ],
+   "nachbarn": [
+    "6807"
+   ]
+  },
+  "6778": {
+   "name": "Bure",
+   "amtlich": "Bure",
+   "slug": "bure",
+   "kanton": "JU",
+   "bezirk": "Porrentruy",
+   "plz": [
+    "2915"
+   ],
+   "nachbarn": [
+    "6807",
+    "6783",
+    "6785",
+    "6789",
+    "6809",
+    "6800"
+   ]
+  },
+  "6781": {
+   "name": "Coeuve",
+   "amtlich": "Coeuve",
+   "slug": "coeuve",
+   "kanton": "JU",
+   "bezirk": "Porrentruy",
+   "plz": [
+    "2932"
+   ],
+   "nachbarn": [
+    "6771",
+    "6807",
+    "6783",
+    "6811",
+    "6800",
+    "6806"
+   ]
+  },
+  "6782": {
+   "name": "Cornol",
+   "amtlich": "Cornol",
+   "slug": "cornol",
+   "kanton": "JU",
+   "bezirk": "Porrentruy",
+   "plz": [
+    "2952"
+   ],
+   "nachbarn": [
+    "6771",
+    "6808",
+    "6784",
+    "6810"
+   ]
+  },
+  "6783": {
+   "name": "Courchavon",
+   "amtlich": "Courchavon",
+   "slug": "courchavon",
+   "kanton": "JU",
+   "bezirk": "Porrentruy",
+   "plz": [
+    "2922"
+   ],
+   "nachbarn": [
+    "6807",
+    "6778",
+    "6781",
+    "6800"
+   ]
+  },
+  "6784": {
+   "name": "Courgenay",
+   "amtlich": "Courgenay",
+   "slug": "courgenay",
+   "kanton": "JU",
+   "bezirk": "Porrentruy",
+   "plz": [
+    "2950"
+   ],
+   "nachbarn": [
+    "6771",
+    "6808",
+    "6782",
+    "6790",
+    "6800"
+   ]
+  },
+  "6785": {
+   "name": "Courtedoux",
+   "amtlich": "Courtedoux",
+   "slug": "courtedoux",
+   "kanton": "JU",
+   "bezirk": "Porrentruy",
+   "plz": [
+    "2905"
+   ],
+   "nachbarn": [
+    "6778",
+    "6790",
+    "6809",
+    "6800"
+   ]
+  },
+  "6789": {
+   "name": "Fahy",
+   "amtlich": "Fahy",
+   "slug": "fahy",
+   "kanton": "JU",
+   "bezirk": "Porrentruy",
+   "plz": [
+    "2916"
+   ],
+   "nachbarn": [
+    "6778",
+    "6792",
+    "6809"
+   ]
+  },
+  "6790": {
+   "name": "Fontenais",
+   "amtlich": "Fontenais",
+   "slug": "fontenais",
+   "kanton": "JU",
+   "bezirk": "Porrentruy",
+   "plz": [
+    "2904",
+    "2903",
+    "2902"
+   ],
+   "nachbarn": [
+    "6808",
+    "6784",
+    "6785",
+    "6809",
+    "6800"
+   ]
+  },
+  "6792": {
+   "name": "Grandfontaine",
+   "amtlich": "Grandfontaine",
+   "slug": "grandfontaine",
+   "kanton": "JU",
+   "bezirk": "Porrentruy",
+   "plz": [
+    "2908"
+   ],
+   "nachbarn": [
+    "6789",
+    "6809"
+   ]
+  },
+  "6800": {
+   "name": "Porrentruy",
+   "amtlich": "Porrentruy",
+   "slug": "porrentruy",
+   "kanton": "JU",
+   "bezirk": "Porrentruy",
+   "plz": [
+    "2900"
+   ],
+   "nachbarn": [
+    "6771",
+    "6778",
+    "6781",
+    "6783",
+    "6784",
+    "6785",
+    "6790"
+   ]
+  },
+  "6806": {
+   "name": "Vendlincourt",
+   "amtlich": "Vendlincourt",
+   "slug": "vendlincourt",
+   "kanton": "JU",
+   "bezirk": "Porrentruy",
+   "plz": [
+    "2943"
+   ],
+   "nachbarn": [
+    "6771",
+    "6812",
+    "6781",
+    "6811",
+    "6810"
+   ]
+  },
+  "6807": {
+   "name": "Basse-Allaine",
+   "amtlich": "Basse-Allaine",
+   "slug": "basse-allaine",
+   "kanton": "JU",
+   "bezirk": "Porrentruy",
+   "plz": [
+    "2923",
+    "2925",
+    "2924"
+   ],
+   "nachbarn": [
+    "6774",
+    "6778",
+    "6781",
+    "6783",
+    "6811"
+   ]
+  },
+  "6808": {
+   "name": "Clos du Doubs",
+   "amtlich": "Clos du Doubs",
+   "slug": "clos-du-doubs",
+   "kanton": "JU",
+   "bezirk": "Porrentruy",
+   "plz": [
+    "2882",
+    "2883",
+    "2889",
+    "2885",
+    "2886",
+    "2888",
+    "2884"
+   ],
+   "nachbarn": [
+    "6702",
+    "6782",
+    "6784",
+    "6790",
+    "6729",
+    "6810",
+    "6751",
+    "6758",
+    "6759"
+   ]
+  },
+  "6809": {
+   "name": "Haute-Ajoie",
+   "amtlich": "Haute-Ajoie",
+   "slug": "haute-ajoie",
+   "kanton": "JU",
+   "bezirk": "Porrentruy",
+   "plz": [
+    "2906",
+    "2912",
+    "2907",
+    "2914"
+   ],
+   "nachbarn": [
+    "6778",
+    "6785",
+    "6789",
+    "6790",
+    "6792"
+   ]
+  },
+  "6810": {
+   "name": "La Baroche",
+   "amtlich": "La Baroche",
+   "slug": "la-baroche",
+   "kanton": "JU",
+   "bezirk": "Porrentruy",
+   "plz": [
+    "2954",
+    "2947",
+    "2946",
+    "2953"
+   ],
+   "nachbarn": [
+    "6771",
+    "6703",
+    "6702",
+    "6808",
+    "6782",
+    "6719",
+    "6806"
+   ]
+  },
+  "6811": {
+   "name": "Damphreux-Lugnez",
+   "amtlich": "Damphreux-Lugnez",
+   "slug": "damphreux-lugnez",
+   "kanton": "JU",
+   "bezirk": "Porrentruy",
+   "plz": [
+    "2933"
+   ],
+   "nachbarn": [
+    "6807",
+    "6812",
+    "6781",
+    "6806"
+   ]
+  },
+  "6812": {
+   "name": "Basse-Vendline",
+   "amtlich": "Basse-Vendline",
+   "slug": "basse-vendline",
+   "kanton": "JU",
+   "bezirk": "Porrentruy",
+   "plz": [
+    "2944",
+    "2935"
+   ],
+   "nachbarn": [
+    "6811",
+    "6806"
+   ]
+  },
+  "6831": {
+   "name": "Moutier",
+   "amtlich": "Moutier",
+   "slug": "moutier",
+   "kanton": "JU",
+   "bezirk": "Moutier",
+   "plz": [
+    "2740"
+   ],
+   "nachbarn": [
+    "681",
+    "683",
+    "6704",
+    "690",
+    "692",
+    "6729",
+    "701",
+    "704"
+   ]
   }
  }
 }

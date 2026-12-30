@@ -73,12 +73,12 @@ main h2{font-size:26px;margin:30px 0 12px}
 .map text.me{font-weight:600;fill:var(--on-mark)}
 .map.kanton{max-width:none}
 .map.kanton svg{margin:0 auto;font-size:11px}
-.map.kanton .spaet,.map.kanton .weg{display:none}
-.map.kanton .da{display:inline}
 .map.kanton{position:relative}
-.map.kanton svg.nah{cursor:grab;touch-action:none}
-.map.kanton svg.zieht{cursor:grabbing}
+.map.kanton svg{cursor:grab;user-select:none;-webkit-user-select:none}
+.map.kanton svg.nah{touch-action:none}
+.map.kanton svg.zieht,.map.kanton svg.zieht a{cursor:grabbing}
 .zoom{position:absolute;top:8px;right:8px;display:flex;flex-direction:column;gap:4px}
+@media (max-width:560px){.zoom{position:static;flex-direction:row;justify-content:flex-end;padding:6px;border-top:1px solid var(--rule)}}
 .zoom button{width:42px;height:42px;border:1px solid var(--ink);background:var(--surface);color:var(--ink);font-size:22px;line-height:1;cursor:pointer}
 .zoom button:disabled{opacity:.4;cursor:default}
 .lupe{pointer-events:none}
