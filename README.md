@@ -1,6 +1,6 @@
 # gemeindecheck.ch
 
-Statische Webseite mit einer Seite pro Gemeinde. Start: alle 79 Gemeinden im Kanton Luzern.
+Statische Webseite mit Startseite (Suche und Kantonsauswahl), einer Seite pro Kanton und einer pro Gemeinde. Erfasst sind alle 79 Gemeinden im Kanton Luzern.
 
 ## Bauen
 

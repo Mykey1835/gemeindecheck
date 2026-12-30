@@ -27,6 +27,19 @@ input,select,textarea,button{font:inherit;color:inherit}
 .find input{flex:1;min-width:0;padding:8px 10px;border:1px solid var(--ink);border-right:0;border-radius:0;background:var(--surface)}
 .find button{padding:8px 12px;border:1px solid var(--ink);background:var(--ink);color:var(--surface);cursor:pointer}
 #findmsg{flex-basis:100%;margin:0}
+.start{padding:22px 0 8px}
+.start .intro{margin:14px 0 20px}
+.find.gross{max-width:none;border:3px solid var(--ink);background:var(--mark);padding:10px}
+.find.gross input{font-size:20px;padding:14px;border-width:2px;border-right:0}
+.find.gross button{font-size:18px;font-weight:600;padding:14px 22px}
+@media (max-width:480px){.find.gross{padding:7px}.find.gross input{font-size:18px;padding:14px 10px}.find.gross button{font-size:16px;padding:14px 13px}}
+.start #findmsg{margin-top:10px}
+.kantone{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:0 16px;list-style:none;margin:0;padding:0}
+.kantone li{padding:9px 0;border-bottom:1px solid var(--rule);color:var(--mute);font-size:15px}
+.kantone li:has(a){grid-column:1/-1;border:0;padding:0 0 8px}
+.kantone a{display:flex;justify-content:space-between;align-items:baseline;gap:12px;padding:14px 16px;border:2px solid var(--ink);background:var(--surface);color:var(--ink);font:700 24px/1.2 var(--display);text-decoration:none}
+.kantone a:hover{background:var(--mark);color:var(--on-mark)}
+.kantone small{font:14px var(--body)}
 .head{padding-top:26px}
 .head h1{font-size:clamp(40px,9vw,64px);font-weight:700;letter-spacing:-.01em;overflow-wrap:anywhere}
 .head p{margin:0 0 6px}

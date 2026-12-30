@@ -26,6 +26,13 @@ GEWERKE = [
 ]
 
 
+KANTONE = ["Aargau", "Appenzell Ausserrhoden", "Appenzell Innerrhoden", "Basel-Landschaft", "Basel-Stadt", "Bern", "Freiburg",
+           "Genf", "Glarus", "Graubünden", "Jura", "Luzern", "Neuenburg", "Nidwalden", "Obwalden", "Schaffhausen", "Schwyz",
+           "Solothurn", "St. Gallen", "Tessin", "Thurgau", "Uri", "Waadt", "Wallis", "Zug", "Zürich"]
+# Erfasste Kantone und ihre Seite. «luzern» allein ist die Stadt.
+KANTON_SEITEN = {"Luzern": "kanton-luzern"}
+
+
 def lade(name, ersatz=None):
     pfad = HIER / "daten" / name
     if not pfad.exists() and ersatz is not None:
@@ -118,6 +125,11 @@ def kontakt(p):
             f'<a href="tel:{e(p["tel"].replace(" ", ""))}">{e(p["tel"])}</a> · <a href="{e(p["web"])}">{e(p["web"].split("//")[1])}</a>')
 
 
+def suchfeld(klasse, label=""):
+    return (f'<form class="find{klasse}" id="findform">{label}<input id="gsuche" list="gliste" placeholder="Gemeinde oder PLZ" aria-label="Gemeinde oder PLZ" autocomplete="off">'
+            '<datalist id="gliste"></datalist><button type="submit">Suchen</button></form>\n<p class="mute" id="findmsg" role="status" hidden></p>')
+
+
 class Seite:
     def __init__(self):
         self.konf = lade("seite.json")
@@ -135,7 +147,7 @@ class Seite:
         if len(self.slugs) != len(self.gem) or len(set(self.slugs.values())) != len(self.gem):
             raise SystemExit("Gemeindenamen oder Adressen sind nicht eindeutig")
 
-    def rahmen(self, titel, beschreibung, pfad, kopf, inhalt, fuss_extra="", indexieren=True):
+    def rahmen(self, titel, beschreibung, pfad, kopf, inhalt, fuss_extra="", indexieren=True, suche_oben=True):
         wurzel = "../" if pfad else ""
         impressum = f' · <a href="{wurzel}impressum/">Impressum</a>' if self.konf["impressum"] else ""
         robots = "" if indexieren else '<meta name="robots" content="noindex">\n'
@@ -158,8 +170,7 @@ class Seite:
 <body>
 <header class="top"><div class="wrap">
 <a class="logo" href="{wurzel or "./"}">gemeinde<b>check</b>.ch</a>
-<form class="find" id="findform"><input id="gsuche" list="gliste" placeholder="Gemeinde oder PLZ" aria-label="Gemeinde suchen" autocomplete="off"><datalist id="gliste"></datalist><button type="submit">Suchen</button></form>
-<p class="mute" id="findmsg" role="status" hidden></p>
+{suchfeld("") if suche_oben else ""}
 </div></header>
 <div class="wrap head">{kopf}</div>
 <main class="wrap">
@@ -167,7 +178,7 @@ class Seite:
 <footer>
 <p>Alle Angaben ohne Gewähr. gemeindecheck.ch übernimmt keine Haftung für Richtigkeit, Vollständigkeit und Aktualität der Inhalte. Massgebend sind die Angaben der zuständigen Behörden und Anbieter.</p>
 {fuss_extra}
-<p><a href="{wurzel or "./"}">Alle Gemeinden</a> · <a href="{wurzel}datenschutz/">Datenschutz</a>{impressum}</p>
+<p><a href="{wurzel or "./"}">Startseite</a> · <a href="{wurzel}datenschutz/">Datenschutz</a>{impressum}</p>
 </footer>
 </main>
 <script defer src="{wurzel}gemeinden.js"></script>
@@ -238,7 +249,7 @@ class Seite:
         optionen = "".join(f'<option value="{k}">{t}</option>' for k, t in GEWERKE)
         daten = json.dumps({"name": g["name"], "kwh": list(STUFEN.values()), "netze": [punkte_kwh(n["preis"]) for n in netze], "schweiz": punkte_kwh(self.strom["schweiz"]), "betriebe": betriebe, "partner": {"name": p["name"], "mail": p["mail"]}},
                            ensure_ascii=False, separators=(",", ":")).replace("<", "\\u003c")
-        kopf = f"""<p class="mute">Kanton Luzern · Wahlkreis {e(g["wahlkreis"])} · {", ".join(g["plz"])}</p>
+        kopf = f"""<p class="mute"><a href="../kanton-luzern/">Kanton Luzern</a> · Wahlkreis {e(g["wahlkreis"])} · {", ".join(g["plz"])}</p>
 <h1>{name}</h1>
 <nav class="tabs" aria-label="Bereiche"><a href="#ueberblick">Überblick</a><a href="#strom">Strom</a><a href="#handwerker">Handwerker</a><a href="#foerdergelder">Fördergelder</a></nav>"""
         inhalt = f"""<section class="view" data-tab="ueberblick">
@@ -325,19 +336,33 @@ class Seite:
             f"{g['slug']}/", kopf, inhalt, self.quellen(zusatz))
 
     def startseite(self):
+        def kanton(k):
+            if k in KANTON_SEITEN:
+                return f'<li><a href="{KANTON_SEITEN[k]}/">{k}<small>{len(self.gem)} Gemeinden</small></a></li>'
+            return f"<li>{k}</li>"
+        kopf = ('<div class="start"><h1>Was kostet deine Gemeinde?</h1>'
+                '<p class="intro">Strompreis, Steuerfuss, Fördergelder und Handwerker auf einen Blick.</p>'
+                + suchfeld(" gross") + "</div>")
+        inhalt = ('<h2>Oder wähle deinen Kanton</h2><ul class="kantone">'
+                  + "".join(map(kanton, sorted(KANTONE, key=lambda k: k not in KANTON_SEITEN))) + "</ul>"
+                  '<p class="mute cap">Erfasst ist bisher der Kanton Luzern. Für die grau geschriebenen Kantone gibt es noch keine Daten.</p>')
+        return self.rahmen("gemeindecheck.ch: Strompreis, Steuerfuss und Fördergelder deiner Gemeinde",
+                           f"Gemeinde oder PLZ suchen und Strompreis, Steuerfuss, Fördergelder und Handwerker sehen. Alle {len(self.gem)} Gemeinden im Kanton Luzern.",
+                           "", kopf, inhalt, self.quellen({}), suche_oben=False)
+
+    def kantonsseite(self):
         kreise = {}
         for g in self.gem.values():
             kreise.setdefault(g["wahlkreis"], []).append(g)
         listen = "".join(
             f'<h2>{e(k)}</h2><ul class="liste">'
-            + "".join(f'<li><a href="{g["slug"]}/">{e(g["name"])}</a></li>' for g in sorted(gs, key=lambda g: g["slug"])) + "</ul>"
+            + "".join(f'<li><a href="../{g["slug"]}/">{e(g["name"])}</a></li>' for g in sorted(gs, key=lambda g: g["slug"])) + "</ul>"
             for k, gs in sorted(kreise.items()))
-        kopf = '<p class="mute">Kanton Luzern</p><h1>Was kostet deine Gemeinde?</h1>'
-        inhalt = (f'<p class="intro">Strompreis, Steuerfuss, Fördergelder und Handwerker für alle {len(self.gem)} Gemeinden im Kanton Luzern. '
-                  'Such oben nach Name oder PLZ oder wähle hier.</p>' + listen)
-        return self.rahmen("gemeindecheck.ch: Gemeinden im Kanton Luzern vergleichen",
+        kopf = '<p class="mute"><a href="../">Alle Kantone</a></p><h1>Kanton Luzern</h1>'
+        inhalt = f'<p class="intro">Wähle eine der {len(self.gem)} Gemeinden, geordnet nach Wahlkreis.</p>' + listen
+        return self.rahmen("Kanton Luzern: alle Gemeinden im Vergleich | gemeindecheck.ch",
                            f"Strompreis, Steuerfuss, Fördergelder und Handwerker für alle {len(self.gem)} Gemeinden im Kanton Luzern.",
-                           "", kopf, inhalt, self.quellen({}))
+                           "kanton-luzern/", kopf, inhalt, self.quellen({}))
 
     def datenschutz(self):
         p = self.konf["partner"]
@@ -362,6 +387,7 @@ class Seite:
             ziel.parent.mkdir(parents=True, exist_ok=True)
             ziel.write_text(text, encoding="utf-8")
         ab("index.html", self.startseite())
+        ab("kanton-luzern/index.html", self.kantonsseite())
         ab("datenschutz/index.html", self.datenschutz())
         if self.konf["impressum"]:
             ab("impressum/index.html", self.rahmen(
@@ -373,7 +399,7 @@ class Seite:
         ab("gemeinden.js", "window.GEMEINDEN=" + json.dumps(liste, ensure_ascii=False, separators=(",", ":")) + ";\n")
         adr = self.konf["adresse"]
         ab("sitemap.xml", '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'
-           + "".join(f"<url><loc>{adr}/{p}</loc></url>" for p in [""] + [g["slug"] + "/" for g in self.gem.values()]) + "</urlset>\n")
+           + "".join(f"<url><loc>{adr}/{p}</loc></url>" for p in ["", "kanton-luzern/"] + [g["slug"] + "/" for g in self.gem.values()]) + "</urlset>\n")
         ab("robots.txt", f"User-agent: *\nAllow: /\nSitemap: {adr}/sitemap.xml\n")
         ab("404.html", f'<!DOCTYPE html><html lang="de-CH"><meta charset="utf-8"><meta name="viewport" content="width=device-width"><title>Seite nicht gefunden</title>'
            f'<body style="font:18px/1.5 Arial,sans-serif;margin:15vh auto;max-width:30em;padding:0 16px"><h1>Seite nicht gefunden</h1><p><a href="{adr}/">Zu allen Gemeinden</a></p></body></html>\n')
