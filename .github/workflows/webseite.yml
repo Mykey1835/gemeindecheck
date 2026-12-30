@@ -1,0 +1,41 @@
+name: Webseite
+on:
+  push:
+    branches: [main]
+  schedule:
+    - cron: "23 3 4 * *" # einmal im Monat frische Daten
+  workflow_dispatch:
+permissions:
+  contents: write
+  pages: write
+  id-token: write
+concurrency:
+  group: webseite
+jobs:
+  bauen:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v5
+      - name: Daten auffrischen
+        if: github.event_name != 'push'
+        run: |
+          sudo apt-get update -q && sudo apt-get install -yq poppler-utils
+          # Fällt eine Quelle aus, bleiben ihre bisherigen Daten stehen.
+          for quelle in strom steuern orte; do
+            python3 holen/$quelle.py || echo "::warning::$quelle nicht aufgefrischt"
+          done
+          python3 bauen.py
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add daten
+          git diff --cached --quiet || { git commit -m "Daten aufgefrischt"; git push; }
+      - run: python3 bauen.py
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v4
+        with:
+          path: dist
+      - id: deploy
+        uses: actions/deploy-pages@v4
