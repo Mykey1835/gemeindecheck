@@ -79,6 +79,86 @@ def karte(g, slugs):
             + "".join(formen) + f'<path d="{e(k["d"])}" class="me"/>' + "".join(texte) + "</svg>")
 
 
+def ringe(d):
+    return [[tuple(map(float, p.split(","))) for p in re.split("[LM]", r) if p] for r in d.split("Z") if r]
+
+
+def lage(g_ringe):
+    """Mittelpunkt und Ausdehnung einer Form, für den Vergleich derselben Form auf zwei Karten."""
+    pkt = sorted({p for r in g_ringe for p in r})
+    mx, my = (sum(p[i] for p in pkt) / len(pkt) for i in (0, 1))
+    return mx, my, (sum((x - mx) ** 2 + (y - my) ** 2 for x, y in pkt) / len(pkt)) ** .5, len(pkt)
+
+
+def kantonsformen(gem):
+    """Setzt die Gemeindekarten zu einer Karte zusammen. Jede Karte hat einen eigenen Massstab,
+    gemeinsame Formen verbinden sie. Ergebnis: Nummer -> Ringe, Breite 800."""
+    karten = {nr: {f["name"]: lage(ringe(f["d"])) for f in [{"name": g["name"], "d": g["karte"]["d"]}, *g["karte"]["nachbarn"]]}
+              for nr, g in gem.items()}
+    umrechnung, bekannt = {}, {}  # bekannt: Lage jeder Form auf der gemeinsamen Karte, auch ausserkantonaler
+    while len(umrechnung) < len(gem):
+        for nr, karte_nr in karten.items():
+            if nr in umrechnung:
+                continue
+            gleich = [n for n, l in karte_nr.items() if n in bekannt and bekannt[n][3] == l[3]]
+            if gleich or not umrechnung:
+                # Über die grösste gemeinsame Form umrechnen, das ist am genausten
+                n = max(gleich or karte_nr, key=lambda n: karte_nr[n][2])
+                ax, ay, ag, _ = bekannt.get(n, karte_nr[n])
+                bx, by, bg, _ = karte_nr[n]
+                k = ag / bg
+                dx, dy = ax - k * bx, ay - k * by
+                umrechnung[nr] = (k, dx, dy)
+                for name, (x, y, g, anzahl) in karte_nr.items():
+                    bekannt.setdefault(name, (k * x + dx, k * y + dy, k * g, anzahl))
+                break
+        else:
+            raise SystemExit("Kantonskarte: nicht alle Gemeinden hängen zusammen")
+    formen = {nr: [[(k * x + dx, k * y + dy) for x, y in r] for r in ringe(gem[nr]["karte"]["d"])]
+              for nr, (k, dx, dy) in umrechnung.items()}
+    alle = [p for rs in formen.values() for r in rs for p in r]
+    x0, y0 = min(p[0] for p in alle), min(p[1] for p in alle)
+    m = 796 / (max(p[0] for p in alle) - x0)
+    formen = {nr: [[(m * (x - x0) + 2, m * (y - y0) + 2) for x, y in r] for r in rs] for nr, rs in formen.items()}
+    return formen, max(p[1] for rs in formen.values() for r in rs for p in r) + 2
+
+
+def platz(rs, name, groessen):
+    """Grösste Schrift, mit der der Name in die Form passt: (x, y, Schriftgrösse) oder None."""
+    def strecken(y):
+        xs = sorted(x1 + (y - y1) * (x2 - x1) / (y2 - y1) for r in rs
+                    for (x1, y1), (x2, y2) in zip(r, r[1:] + r[:1]) if (y1 > y) != (y2 > y))
+        return list(zip(xs[::2], xs[1::2]))
+    oben, unten = min(y for r in rs for _, y in r), max(y for r in rs for _, y in r)
+    for gr in groessen:
+        beste, y = None, oben + gr * .5
+        while y < unten - gr * .5:
+            for l, r in strecken(y):
+                for h in (-.4, .4):
+                    l, r = max(((max(l, a), min(r, b)) for a, b in strecken(y + h * gr)), key=lambda t: t[1] - t[0], default=(0, 0))
+                if not beste or r - l > beste[0]:
+                    beste = (r - l, (l + r) / 2, y)
+            y += 1.5
+        if beste and beste[0] >= len(name) * gr * .56:
+            return beste[1], beste[2], gr
+    return None
+
+
+def kantonskarte(gem):
+    formen, hoehe = kantonsformen(gem)
+    flaechen, texte = [], []
+    for nr, rs in formen.items():
+        name = gem[nr]["name"]
+        d = "".join("M" + "L".join(f"{x:.1f},{y:.1f}" for x, y in r) + "Z" for r in rs)
+        flaechen.append(f'<a href="../{gem[nr]["slug"]}/" aria-label="{e(name)}"><path d="{d}"><title>{e(name)}</title></path></a>')
+        # Beschriftung einmal für grosse Bildschirme, einmal für das Handy (dort ist die Karte etwa 2.4-mal kleiner)
+        for klasse, groessen in (("breit", (15, 13, 11.5, 10)), ("schmal", (26, 23))):
+            if t := platz(rs, name, groessen):
+                texte.append(f'<text class="{klasse}" x="{t[0]:.0f}" y="{t[1]:.0f}" font-size="{t[2]}">{e(name)}</text>')
+    return (f'<svg viewBox="0 0 800 {hoehe:.0f}" role="group" aria-label="Karte der Gemeinden im Kanton Luzern">'
+            + "".join(flaechen) + "".join(texte) + "</svg>")
+
+
 def ort_zeile(o):
     adresse = f'{e(o["adresse"])} · ' if o.get("adresse") else ""
     return (f'<div class="shop"><strong>{e(o["titel"])}</strong><span class="km num">{o["km"]:.1f} km</span>'
@@ -355,11 +435,13 @@ class Seite:
         for g in self.gem.values():
             kreise.setdefault(g["wahlkreis"], []).append(g)
         listen = "".join(
-            f'<h2>{e(k)}</h2><ul class="liste">'
+            f'<h3 class="kreis">{e(k)}</h3><ul class="liste">'
             + "".join(f'<li><a href="../{g["slug"]}/">{e(g["name"])}</a></li>' for g in sorted(gs, key=lambda g: g["slug"])) + "</ul>"
             for k, gs in sorted(kreise.items()))
         kopf = '<p class="mute"><a href="../">Alle Kantone</a></p><h1>Kanton Luzern</h1>'
-        inhalt = f'<p class="intro">Wähle eine der {len(self.gem)} Gemeinden, geordnet nach Wahlkreis.</p>' + listen
+        inhalt = (f'<p class="intro">Tippe auf deine Gemeinde.</p><div class="map kanton">{kantonskarte(self.gem)}</div>'
+                  '<p class="mute cap">Gemeindegrenzen vereinfacht. Kleine Gemeinden sind nicht beschriftet, du findest sie in der Liste.</p>'
+                  f'<h2>Alle {len(self.gem)} Gemeinden nach Wahlkreis</h2>' + listen)
         return self.rahmen("Kanton Luzern: alle Gemeinden im Vergleich | gemeindecheck.ch",
                            f"Strompreis, Steuerfuss, Fördergelder und Handwerker für alle {len(self.gem)} Gemeinden im Kanton Luzern.",
                            "kanton-luzern/", kopf, inhalt, self.quellen({}))

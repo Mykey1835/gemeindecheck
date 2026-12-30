@@ -25,7 +25,7 @@ Auf GitHub läuft das einmal im Monat von selbst (`.github/workflows/webseite.ym
 - `daten/foerderung.json`: Fördergelder. Beiträge einer Gemeinde kommen unter `gemeinden`, Schlüssel ist die BFS-Nummer, Wert eine Liste von Sätzen.
 - `daten/zusatz.json`: Einwohner, Schulhinweis und Anlässe einzelner Gemeinden. Vergangene Anlässe verschwinden von selbst.
 - `daten/seite.json`: Webadresse, Impressum (Liste von Zeilen) und Partnerfirma für Offerten (`partner`).
-- `daten/gemeinden.json`: Namen, Wahlkreise und vereinfachte Grenzen für die Karte.
+- `daten/gemeinden.json`: Namen, Wahlkreise und vereinfachte Grenzen. Die Kantonskarte entsteht beim Bauen aus den Gemeindekarten.
 
 ## Offerten von Handwerkern
 

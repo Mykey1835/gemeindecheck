@@ -71,6 +71,12 @@ main h2{font-size:26px;margin:30px 0 12px}
 .map a:hover path,.map a:focus path{fill:var(--rule)}
 .map text{font-family:var(--body);font-weight:600;fill:var(--ink);text-anchor:middle;dominant-baseline:central;pointer-events:none}
 .map text.me{font-weight:600;fill:var(--on-mark)}
+.map.kanton{max-width:none}
+.map.kanton path{stroke-width:1;vector-effect:non-scaling-stroke}
+.map.kanton a:hover path,.map.kanton a:focus path{fill:var(--mark)}
+.map .schmal{display:none}
+@media (max-width:560px){.map .breit{display:none}.map .schmal{display:inline}}
+.kreis{font-size:20px;margin:22px 0 6px}
 .shops{border-top:2px solid var(--ink)}
 .shop{display:grid;grid-template-columns:1fr auto;gap:2px 12px;padding:10px 0;border-bottom:1px solid var(--rule)}
 .shop .km{text-align:right;white-space:nowrap}
